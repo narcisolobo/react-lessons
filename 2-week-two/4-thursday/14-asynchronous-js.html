@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Asynchronous JavaScript: Callbacks, Promises, and async/await</title>
+    <link rel="stylesheet" href="../../../css/pico.amber.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>
+        Asynchronous JavaScript:<br />Callbacks, Promises, and
+        <code>async/await</code>
+      </h1>
+
+      <p>
+        Goal: Understand what asynchronous programming is, why it's essential
+        for web development (especially with APIs), and learn the core concepts
+        of Promises and <code>async/await</code> for handling non-blocking
+        operations in JavaScript, building on your existing knowledge of
+        callbacks.
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Introduction: The Need for Asynchronous Code</h2>
+      <p>
+        Up until now, most of the JavaScript code you've written has been
+        synchronous (or "blocking"). This means that each line of code executes
+        one after the other, and the program waits for a task to complete before
+        moving on to the next.
+      </p>
+
+      <p>
+        However, many operations in web development are
+        <strong>asynchronous</strong> (or "non-blocking"). These are tasks that
+        take an unpredictable amount of time to complete, such as:
+      </p>
+
+      <ul>
+        <li>Fetching data from an API (like our Pokémon API!)</li>
+        <li>Reading a file from your computer.</li>
+        <li>Waiting for a timer to finish (setTimeout).</li>
+      </ul>
+      <p>
+        If these tasks were synchronous, your entire web page would freeze
+        ("hang") until the operation completed, making your application
+        unresponsive.
+        <strong>
+          Asynchronous JavaScript allows your program to start a long-running
+          task, continue executing other code, and then come back to handle the
+          result of the long-running task once it's finished.
+        </strong>
+      </p>
+
+      <p>Think of it like ordering food at a restaurant:</p>
+
+      <ul>
+        <li>
+          <code>Synchronous:</code> You tell the waiter your order, and you both
+          stand there silently staring at each other until the food arrives.
+          Nothing else happens. (Bad UX!)
+        </li>
+        <li>
+          <code>Asynchronous:</code> You tell the waiter your order, they go to
+          the kitchen, and you can continue talking with your friends, checking
+          your phone, etc. When the food is ready, the waiter brings it back to
+          you. (Good UX!)
+        </li>
+      </ul>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Quick Recap: Callback Functions</h2>
+      <p>
+        You're already familiar with <strong>callback functions</strong>. You've
+        learned that a callback is simply a function passed into another
+        function as an argument, and then called later by that function. You've
+        seen them used with array methods like <code>.map()</code>,
+        <code>.filter()</code>, or <code>.forEach()</code>.
+      </p>
+
+      <p>
+        A common example of a callback used for asynchronous behavior is with
+        <code>setTimeout</code>. The <code>setTimeout</code> method starts a
+        timer and then allows the rest of your script to run before executing
+        its callback function after the specified delay.
+      </p>
+
+      <p>Example (using <code>setTimeout</code>):</p>
+      <pre><code>console.log("Start of script");
+
+setTimeout(function() { // This is the callback function
+  console.log("This message appears after 2 seconds");
+}, 2000); // 2000 milliseconds = 2 seconds
+
+console.log("End of script");
+// Output:
+// Start of script
+// End of script
+// (2 seconds later)
+// This message appears after 2 seconds</code></pre>
+
+      <p>
+        Notice how "End of script" printed before the
+        <code>setTimeout</code> callback. The <code>setTimeout</code> function
+        started its timer and immediately allowed the rest of the script to run.
+      </p>
+
+      <h3>The Problem with Callbacks (Callback Hell):</h3>
+      <p>
+        While simple callbacks are fine, things can get messy when you have
+        multiple nested asynchronous operations that depend on each other. This
+        often leads to deeply indented, hard-to-read code known as "callback
+        hell" or the "pyramid of doom." This problem is one of the main reasons
+        Promises were introduced.
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Promises: A Better Way to Handle Asynchronous Operations</h2>
+      <p>
+        <strong>Promises</strong> were introduced in JavaScript to provide a
+        more structured and manageable way to work with asynchronous code,
+        helping to avoid callback hell. A Promise is an object representing the
+        eventual completion (or failure) of an asynchronous operation and its
+        resulting value.
+      </p>
+
+      <p>A Promise can be in one of three states:</p>
+
+      <ol>
+        <li>
+          <strong><code>pending</code>:</strong> The initial state; the
+          operation has not yet completed.
+        </li>
+        <li>
+          <strong><code>fulfilled</code> (or <code>resolved</code>):</strong>
+          The operation completed successfully, and the Promise has a resulting
+          value.
+        </li>
+        <li>
+          <strong><code>rejected</code>:</strong> The operation failed, and the
+          Promise has a reason for the failure (an error).
+        </li>
+      </ol>
+      <p>You interact with a Promise using specific methods:</p>
+
+      <ul>
+        <li>
+          <code>.then()</code>: Used to handle the successful
+          (<code>fulfilled</code>) result of a Promise. You chain
+          <code>.then()</code> calls for sequential asynchronous operations.
+        </li>
+        <li>
+          <code>.catch()</code>: Used to handle errors (<code>rejected</code>)
+          that occur at any point in the Promise chain.
+        </li>
+        <li>
+          <code>.finally()</code>: Used to execute code regardless of whether
+          the Promise was fulfilled or rejected (e.g., to clean up resources
+          like hiding a loading spinner).
+        </li>
+      </ul>
+      <p>Example:</p>
+      <pre><code>// Simulate an asynchronous operation that might succeed or fail
+function fetchDataPromise(success) {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      if (success) {
+        resolve("Data fetched successfully!"); // Promise fulfilled
+      } else {
+        reject("Failed to fetch data."); // Promise rejected
+      }
+    }, 1000);
+  });
+}
+
+console.log("Fetching data...");
+
+// Using .then() and .catch()
+fetchDataPromise(true) // Try with true, then with false
+  .then(data => {
+    console.log("Success:", data);
+    return "Processed " + data; // Return value for next .then()
+  })
+  .then(processedData => {
+    console.log("Processed:", processedData);
+  })
+  .catch(error => {
+    console.error("Error:", error);
+  })
+  .finally(() => {
+    console.log("Fetch attempt finished."); // Always runs
+  });
+
+console.log("Continuing with other tasks...");</code></pre>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>
+        <code>async/await</code>: Making Asynchronous Code Look Synchronous
+      </h2>
+      <p>
+        While Promises greatly improve asynchronous code,
+        <code>async/await</code>
+        (introduced in ES2017) provides a way to write Promise-based
+        asynchronous code that looks and behaves more like synchronous code,
+        making it even easier to read and maintain. It's essentially "syntactic
+        sugar" over Promises.
+      </p>
+
+      <ul>
+        <li>
+          The <code>async</code> keyword is placed before a function declaration
+          to denote that the function will perform asynchronous operations and
+          will always return a Promise.
+        </li>
+        <li>
+          The <code>await</code> keyword can only be used inside an
+          <code>async</code> function. It pauses the execution of the
+          <code>async</code> function until the Promise it's "awaiting" resolves
+          (either fulfills or rejects).
+        </li>
+      </ul>
+      <p>Example:</p>
+      <pre><code>async function fetchGreeting() { // This function is asynchronous
+  console.log("Inside async function: Starting fetch...");
+  try {
+    // await pauses execution until the Promise from fetchDataPromise resolves
+    const response = await fetchDataPromise(true); // Try with true, then with false
+    console.log("Inside async function: Response received:", response);
+    return response;
+  } catch (error) {
+    console.error("Inside async function: Error caught:", error);
+    throw error; // Re-throw the error to be caught by a higher-level .catch() or another try/catch
+  } finally {
+    console.log("Inside async function: Fetch process complete.");
+  }
+}
+
+console.log("Calling async function...");
+fetchGreeting()
+  .then(result => console.log("Result from async function:", result))
+  .catch(err => console.log("Error from async function call:", err));
+console.log("Script continues after calling async function...");</code></pre>
+
+      <p>
+        Notice how <code>await</code> makes the code read more linearly, even
+        though it's still non-blocking. Error handling with
+        <code>async/await</code> is typically done using
+        <code>try...catch</code> blocks, just like synchronous code.
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Connecting to APIs: The Next Step</h2>
+      <p>
+        In the lesson "JSON: The Language of Web Data", you explored the raw
+        JSON data from the PokéAPI in your browser:
+        <a href="https://pokeapi.co/api/v2/pokemon?limit=20"
+          >https://pokeapi.co/api/v2/pokemon?limit=20</a
+        >.
+      </p>
+
+      <p>
+        In the very next lesson, we will use these asynchronous concepts &ndash;
+        specifically <code>fetch</code> combined with
+        <code>async/await</code> &ndash; to retrieve this Pokémon data directly
+        into your React application and display it!
+      </p>
+    </div>
+  </body>
+</html>

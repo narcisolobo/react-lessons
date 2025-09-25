@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dynamic Segments: Matching Flexible URLs</title>
+    <link rel="stylesheet" href="../../../css/pico.amber.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Dynamic Segments: Matching Flexible URLs</h1>
+      <p>
+        <strong>Goal:</strong> Understand how to use dynamic URL segments
+        (:param) in Route paths to match flexible URL patterns and solve the
+        problem of handling many similar pages with a single route definition.
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+      <h2>Introduction: Solving the Blank Page Problem</h2>
+      <p>
+        In the last lesson, you successfully set up your
+        <code>/products</code> index route. However, when you clicked on the
+        product links (e.g., "Gizmo Model 100" linking to
+        <code>/products/1</code>), you encountered a blank page and a "No routes
+        matched" warning in your console. This happened because while your
+        <code>Link</code>
+        components correctly changed the URL, you hadn't actually defined a
+        <code>Route</code> that specifically matched patterns like
+        <code>/products/1</code> or <code>/products/2</code>.
+      </p>
+
+      <p>
+        Creating a separate <code>Route</code> for every single product (e.g.,
+        <code> Route path="/products/1" </code>,
+        <code>Route path="/products/2"</code>, and so on) would be inefficient
+        and impossible for a large or dynamic number of products. This is where
+        <strong>dynamic segments</strong> come in!
+      </p>
+
+      <p>
+        Dynamic segments allow you to define a single <code>Route</code> that
+        matches a <em>pattern</em> of URLs, where a part of the URL is a
+        variable value. This is incredibly powerful for pages like product
+        details, user profiles, or blog posts.
+      </p>
+
+      <h2>Step 1: Create a Placeholder Component for Product Details</h2>
+      <p>
+        First, let's create a simple component that will serve as the
+        destination for our dynamic product pages. For now, it will just display
+        a generic message.
+      </p>
+
+      <ol>
+        <li>
+          <strong>Create <code>src/pages/ProductDetails.jsx</code>:</strong>
+          <pre><code>// src/pages/ProductDetails.jsx
+
+function ProductDetails() {
+  return (
+    &lt;section&gt;
+      &lt;h1&gt;Product Details&lt;/h1&gt;
+      &lt;p&gt;This is the page for a specific product.&lt;/p&gt;
+    &lt;/section&gt;
+  );
+}
+
+export default ProductDetails;</code></pre>
+        </li>
+      </ol>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Step 2: Add a Dynamic Nested Route in <code>App.jsx</code></h2>
+      <p>
+        Now, we'll modify the <code>/products</code> route to include a dynamic
+        segment for the product ID.
+      </p>
+
+      <ol>
+        <li>
+          <strong>Update <code>src/App.jsx</code>:</strong>
+
+          <ul>
+            <li>Import the new <code>ProductDetails</code> component.</li>
+            <li>
+              Inside your existing
+              <code>&lt;Route path=&quot;/products&quot;&gt;</code> (the parent
+              route), add a new nested <code>Route</code>.
+            </li>
+            <li>
+              <strong>Dynamic Segment:</strong> Use a colon (<code>:</code>)
+              followed by a name (e.g., <code>:productId</code>). This tells
+              React Router that this part of the URL is a placeholder for a
+              variable value that it should capture.
+            </li>
+          </ul>
+          <pre><code>// src/App.jsx (updated)
+import '@picocss/pico/css/pico.min.css';
+import { Routes, Route } from 'react-router';
+import HomePage from './pages/HomePage';
+import AboutPage from './pages/AboutPage';
+import Products from './pages/Products';
+import ProductDetails from './pages/ProductDetails'; // NEW: Import ProductDetails
+import Nav from './components/Nav';
+
+function App() {
+  return (
+    &lt;&gt;
+      &lt;Nav /&gt;
+      &lt;div className=&quot;container&quot;&gt;
+        &lt;Routes&gt;
+          &lt;Route path=&quot;/&quot; element={&lt;HomePage /&gt;} /&gt;
+          &lt;Route path=&quot;/about&quot; element={&lt;AboutPage /&gt;} /&gt;
+          &lt;Route path=&quot;/products&quot;&gt;
+            &lt;Route index element={&lt;Products /&gt;} /&gt;
+            {/* NEW: Dynamic Nested Route */}
+            {/* This route will now match patterns like /products/1, /products/2, /products/anything-else */}
+            &lt;Route path=&quot;:productId&quot; element={&lt;ProductDetails /&gt;} /&gt;
+          &lt;/Route&gt;
+        &lt;/Routes&gt;
+      &lt;/div&gt;
+    &lt;/&gt;
+  );
+}
+
+export default App;</code></pre>
+          <p>Explanation:</p>
+
+          <ul>
+            <li>
+              The parent <code>Route path="/products"</code> acts as a base.
+            </li>
+            <li>
+              The nested <code>Route path=":productId"</code> means that
+              anything after <code>/products/</code> will be captured as a
+              parameter named <code>productId</code>. So,
+              <code>/products/1</code> will match,
+              <code>/products/GizmoPro</code> will match, etc., and the
+              <code>ProductDetails</code> component will render.
+            </li>
+          </ul>
+        </li>
+      </ol>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Your Turn:</h2>
+      <ol>
+        <li>
+          <strong>Create <code>src/pages/ProductDetails.jsx</code></strong> as
+          shown above.
+        </li>
+        <li>
+          <strong>Update your <code>src/App.jsx</code></strong>
+          <ul>
+            <li>Import <code>ProductDetails</code></li>
+            <li>
+              Add the new dynamic nested <code>Route</code> inside your existing
+              <code>/products</code> route.
+            </li>
+          </ul>
+        </li>
+        <li><strong>Run your app</strong> (<code>npm run dev</code>).</li>
+        <li>
+          <strong>Navigate to the "Products" page</strong> (e.g., via your
+          navbar).
+        </li>
+        <li>
+          <strong>Click on any of the product links</strong> (e.g., "Gizmo Model
+          100").
+          <ul>
+            <li>
+              You should now see the "Product Details" page render (instead of a
+              blank page)!
+            </li>
+            <li>
+              Observe how the URL changes to <code>/products/1</code>,
+              <code>/products/2</code>, etc., and the
+              <code>ProductDetails</code> component is displayed for each.
+            </li>
+          </ul>
+        </li>
+      </ol>
+      <p>
+        You've now successfully implemented a dynamic route that matches a
+        pattern of URLs, making your application much more flexible! In the next
+        lesson, you'll learn how to actually get the
+        <code>productId</code> value from the URL and use it in your
+        <code>ProductDetails</code> component.
+      </p>
+    </div>
+  </body>
+</html>

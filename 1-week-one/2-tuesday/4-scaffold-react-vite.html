@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Scaffolding a React App Using Vite</title>
+  </head>
+  <body>
+    <h1>📦 Scaffolding a React App Using Vite</h1>
+    <p>
+      <strong>Goal:</strong> Set up a new React project using Vite, clean up
+      boilerplate, and run a development server.
+    </p>
+
+    <h2>📘 Intro</h2>
+    <p>
+      React is a library. To use it, we need a project that can bundle our code
+      and run a development server. There are a few tools for this — we’ll use
+      one of the fastest: <strong>Vite</strong> (pronounced “veet”).
+    </p>
+
+    <p>Vite gives us:</p>
+    <ul>
+      <li>A modern development server with hot module reload</li>
+      <li>A fast, minimal project scaffold</li>
+      <li>A way to write React code using JSX</li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🧰 Prerequisites</h2>
+    <p>Make sure you have <strong>Node.js</strong> installed.</p>
+    <p>Open a terminal and run:</p>
+    <pre><code>node -v</code></pre>
+    <p>
+      You should see a version number like <code>v18.17.0</code>. If you don’t,
+      download Node here:
+      <a href="https://nodejs.org" target="_blank">https://nodejs.org</a>
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>⚙️ Step-by-Step: Create Your App</h2>
+    <p>
+      Open a terminal, navigate to the folder where you want to create your
+      project, and run:
+    </p>
+    <pre><code>npm create vite@latest</code></pre>
+
+    <p>You may see this prompt:</p>
+    <pre><code>Need to install the following packages:
+create-vite@6.5.0
+Ok to proceed? (y)</code></pre>
+    <p>
+      <strong>✅ Type <code>y</code> and press Enter to continue.</strong>
+    </p>
+
+    <h3>🧱 When prompted:</h3>
+    <ul>
+      <li><strong>Project name?</strong> → <code>my-first-react-app</code></li>
+      <li><strong>Framework?</strong> → <code>React</code></li>
+    </ul>
+
+    <h3>🧬 Variant? You'll see two options for JavaScript:</h3>
+    <pre><code>JavaScript
+JavaScript + SWC</code></pre>
+    <ul>
+      <li>
+        <strong>JavaScript</strong>: Default setup with Babel. Stable and
+        beginner-friendly.
+      </li>
+      <li>
+        <strong>JavaScript + SWC</strong>: Uses a faster compiler written in
+        Rust. Not necessary for small projects.
+      </li>
+    </ul>
+    <p><strong>Choose: JavaScript</strong> (the first option)</p>
+
+    <p>Now, move into the project and install dependencies:</p>
+    <pre><code>cd my-first-react-app
+npm install</code></pre>
+
+    <p>Start the development server:</p>
+    <pre><code>npm run dev</code></pre>
+
+    <p>
+      Open the local address that appears (usually
+      <code>http://localhost:5173</code>).
+    </p>
+    <p>You should see the default Vite + React welcome screen.</p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🧹 Clean Up the Boilerplate</h2>
+    <ol>
+      <li>Open the project in your code editor (VS Code recommended)</li>
+      <li>
+        Inside <code>src/</code>, delete:
+        <ul>
+          <li><code>assets/</code></li>
+          <li><code>App.css</code></li>
+          <li><code>index.css</code> (optional)</li>
+        </ul>
+      </li>
+      <li>Replace everything inside <code>App.jsx</code> with:</li>
+    </ol>
+
+    <pre><code>function App() {
+  return &lt;h1&gt;Hello, world!&lt;/h1&gt;;
+}
+
+export default App;</code></pre>
+
+    <p>Make sure <code>main.jsx</code> looks like this:</p>
+    <pre><code>import React from 'react';
+import ReactDOM from 'react-dom/client';
+import App from './App.jsx';
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  &lt;React.StrictMode&gt;
+    &lt;App /&gt;
+  &lt;/React.StrictMode&gt;
+);</code></pre>
+
+    <p>
+      Refresh your browser — you should now see “Hello, world!” on the page.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>✅ Recap</h2>
+    <p>By now, you should:</p>
+    <ul>
+      <li>Know how to scaffold a new React project with Vite</li>
+      <li>Be able to run the dev server</li>
+      <li>Understand where to write your React code</li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🧪 Your Turn</h2>
+    <p>
+      Try scaffolding a new Vite + React app from scratch without looking at the
+      steps. Clean up the boilerplate and get it to display a custom message
+      instead of “Hello, world!”.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>📚 Optional Further Reading</h2>
+    <ul>
+      <li>
+        <a href="https://vitejs.dev/guide/" target="_blank"
+          >Vite Official Guide</a
+        >
+      </li>
+      <li>
+        <a
+          href="https://react.dev/learn/start-a-new-react-project"
+          target="_blank"
+          >React: Start a New Project</a
+        >
+      </li>
+      <li>
+        <a
+          href="https://developer.mozilla.org/en-US/docs/Learn/Server-side/Node_server_without_framework"
+          target="_blank"
+          >MDN: Node.js Intro</a
+        >
+      </li>
+      <li>
+        <a
+          href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules"
+          target="_blank"
+          >MDN: JavaScript Modules</a
+        >
+      </li>
+    </ul>
+  </body>
+</html>

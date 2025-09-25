@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Understanding Parent and Child Components</title>
+    <link rel="stylesheet" href="../../css/pico.amber.min.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Lesson 2: Understanding Parent and Child Components</h1>
+
+      <h2>Goal</h2>
+      <p>
+        Understand how to structure React applications using parent and child
+        components and how data flows between them using props.
+      </p>
+
+      <h2>Intro</h2>
+      <p>
+        As your React applications grow, you'll quickly realize that putting all
+        your code into one giant component makes things messy and hard to
+        manage. React encourages you to break your UI into smaller, reusable
+        pieces called <strong>components</strong>. These components can then be
+        nested inside each other, creating a
+        <strong>parent-child relationship</strong>.
+      </p>
+
+      <p>Think of it like a house:</p>
+      <ul>
+        <li>
+          Your entire application might be one big house (<code>App</code>
+          component).
+        </li>
+        <li>
+          Inside that house, you might have rooms, like a
+          <code>PokemonList</code> component.
+        </li>
+        <li>
+          And inside the <code>PokemonList</code> room, you have individual
+          pieces of furniture, like a <code>PokemonCard</code> component for
+          each Pokemon.
+        </li>
+      </ul>
+
+      <p>This modular approach makes your code:</p>
+      <ul>
+        <li>
+          <strong>Easier to read and understand</strong>: Each component has a
+          single, clear responsibility.
+        </li>
+        <li>
+          <strong>Reusable</strong>: You can use the same
+          <code>PokemonCard</code> component multiple times in different parts
+          of your app.
+        </li>
+        <li>
+          <strong>Easier to debug</strong>: If something breaks, you often know
+          which specific component to look at.
+        </li>
+      </ul>
+
+      <h2>Data Flow: Passing Props from Parent to Child</h2>
+      <p>
+        In React, data primarily flows in one direction:
+        <strong>downwards</strong> from parent components to child components.
+        This happens using <strong>props</strong>.
+      </p>
+
+      <p>
+        A parent component renders a child component and passes data to it as
+        attributes. These attributes then become the <code>props</code> object
+        inside the child component.
+      </p>
+
+      <h2>Introducing Our Pokemon Data</h2>
+      <p>
+        For the next few lessons, we'll work with some fun Pokemon data.
+        <li>
+          Create a new file named <code>pokemonData.js</code> in your project's
+        </li>
+        <code>src</code> folder (or a new data subfolder if you prefer) and
+        paste the following array into it:
+      </p>
+      <pre><code>// pokemonData.js
+export const pokemonData = [
+  { id: 1, name: "Bulbasaur", types: ["grass", "poison"], caught: false },
+  { id: 2, name: "Charmander", types: ["fire"], caught: false },
+  { id: 3, name: "Squirtle", types: ["water"], caught: false },
+  { id: 4, name: "Pikachu", types: ["electric"], caught: true },
+  { id: 5, name: "Jigglypuff", types: ["normal", "fairy"], caught: false },
+  { id: 6, name: "Snorlax", types: ["normal"], caught: false },
+  { id: 7, name: "Gengar", types: ["ghost", "poison"], caught: true },
+  { id: 8, name: "Eevee", types: ["normal"], caught: false },
+  { id: 9, name: "Mewtwo", types: ["psychic"], caught: true },
+  { id: 10, name: "Magikarp", types: ["water"], caught: false }
+];</code></pre>
+
+      <h2>
+        Building <code>PokemonList</code> (Parent) and
+        <code>PokemonCard</code> (Child)
+      </h2>
+      <p>
+        Now, let's put parent-child components and the <code>map()</code> method
+        into action with our Pokemon data!
+      </p>
+
+      <ol>
+        <li>
+          <strong
+            >Create <code>PokemonCard.jsx</code> (The Child Component):</strong
+          >
+          <p>
+            This component will be responsible for displaying the details of a
+            single Pokemon. It will accept a <code>pokemon</code> object as a
+            prop.
+          </p>
+          <pre><code>// src/components/PokemonCard.jsx
+function PokemonCard({ pokemon }) { // Accepts 'pokemon' as a prop
+  return (
+    &lt;div
+      className=&quot;pokemon-card&quot;
+      style={{
+        border: &quot;1px solid #ccc&quot;,
+        padding: &quot;10px&quot;,
+        margin: &quot;10px&quot;,
+        borderRadius: &quot;8px&quot;,
+      }}&gt;
+      &lt;h3&gt;
+        {pokemon.name} - #{pokemon.id}
+      &lt;/h3&gt;
+      &lt;p&gt;Type(s): {pokemon.types.join(&quot;, &quot;)}&lt;/p&gt;
+      &lt;p&gt;Status: {pokemon.caught ? &quot;Caught!&quot; : &quot;Not Caught&quot;}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default PokemonCard;</code></pre>
+        </li>
+        <li>
+          <strong
+            >Create <code>PokemonList.jsx</code> (The Parent Component):</strong
+          >
+          <p>
+            <li>
+              This component will import our <code>pokemonData</code> and then
+            </li>
+            <code>map()</code> over it to render a list of
+            <code>PokemonCard</code> components. It will pass each individual
+            <code>pokemon</code> object down to <code>PokemonCard</code> as a
+            prop.
+          </p>
+          <pre><code>// src/PokemonList.jsx
+<li>import { pokemonData } from "./pokemonData"; // Adjust path if you put it in a 'data' folder</li>
+import PokemonCard from "./PokemonCard";
+
+function PokemonList() {
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;My Pokedex&lt;/h1&gt;
+      &lt;div
+        className=&quot;pokemon-grid&quot;
+        style={{
+          display: &quot;grid&quot;,
+          gridTemplateColumns: &quot;repeat(auto-fit, minmax(200px, 1fr))&quot;,
+          gap: &quot;20px&quot;,
+        }}&gt;
+        <li>{pokemonData.map((pokemon) =&gt; (</li>
+          &lt;PokemonCard key={pokemon.id} pokemon={pokemon} /&gt;
+        ))}
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default PokemonList;
+</code></pre>
+        </li>
+        <li>
+          <strong
+            >Render <code>PokemonList</code> in <code>App.jsx</code>:</strong
+          >
+          <p>
+            Finally, open your <code>App.jsx</code> and render your new
+            <code>PokemonList</code> component there.
+          </p>
+          <pre><code>// src/App.jsx
+import PokemonList from "./PokemonList"; // Adjust path if needed
+
+function App() {
+  return (
+    &lt;div className=&quot;App&quot;&gt;
+      &lt;PokemonList /&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default App;
+</code></pre>
+        </li>
+      </ol>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>A Note on Component Design: Separating Concerns</h2>
+      <p>
+        As you start building larger React applications, you'll find that
+        components often fall into two general categories based on their primary
+        responsibility:
+      </p>
+
+      <ol>
+        <li>
+          <strong>Components that manage data and logic</strong>: These
+          components often hold <code>state</code>, fetch data, and contain the
+          "brains" of your application. In our example,
+          <code>PokemonList</code> will eventually become this type of component
+          as we add filtering and update logic.
+        </li>
+        <li>
+          <strong>Components that primarily display UI</strong>: These
+          components receive data solely through <code>props</code> and are
+          responsible for rendering that data to the screen. They don't usually
+          manage their own complex state (unless it's purely UI-related, like
+          showing/hiding a tooltip). Our <code>PokemonCard</code> is a perfect
+          example of this &ndash; it just takes a <code>pokemon</code> prop and
+          displays it.
+        </li>
+      </ol>
+
+      <h2>This separation helps make your components:</h2>
+      <ul>
+        <li>
+          <strong>More focused</strong>: Each component does one thing well.
+        </li>
+        <li>
+          <strong>More reusable</strong>: UI-displaying components can be used
+          with different data sources.
+        </li>
+        <li>
+          <strong>Easier to test and maintain</strong>: Logic is separated from
+          presentation.
+        </li>
+      </ul>
+      <p>
+        This is a common and powerful way to think about structuring your React
+        applications.
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Recap</h2>
+      <p>
+        In this lesson, you learned how to create parent and child components in
+        React and pass data between them using props. You also explored the
+        importance of separating concerns between logic and presentation for
+        scalable, maintainable code.
+      </p>
+
+      <h2>Your Turn:</h2>
+      <ul>
+        <li>Create the <code>pokemonData.js</code> file and paste the data.</li>
+        <li>
+          Create the <code>PokemonCard.jsx</code> and
+          <code>PokemonList.jsx</code> components as shown.
+        </li>
+        <li>
+          Update your <code>App.jsx</code> to render <code>PokemonList</code>.
+        </li>
+        <li>
+          Run your app (<code>npm start</code>) and observe your list of
+          Pokemon! Open React DevTools to see the component tree (<code
+            >PokemonList</code
+          >
+          parent, <code>PokemonCard</code> children) and inspect the
+          <code>pokemon</code> prop being passed to each card.
+        </li>
+      </ul>
+      <p>
+        You've now successfully built a parent-child component structure and
+        used <code>map()</code> to dynamically render a list of data in React.
+        This is a foundational pattern you'll use constantly.
+      </p>
+    </div>
+  </body>
+</html>

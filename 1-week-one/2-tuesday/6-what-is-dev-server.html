@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>What’s a Development Server?</title>
+  </head>
+  <body>
+    <h1>🧪 What’s a Development Server?</h1>
+    <p>
+      <strong>Goal:</strong> Understand what a development server is, why it’s
+      necessary for React projects, and what benefits it provides during
+      development.
+    </p>
+
+    <h2>📘 Intro</h2>
+    <p><em>And why do I need to run one?</em></p>
+    <p>
+      If you're new to working with tools like React and Vite, you might wonder
+      why you can't just double-click <code>index.html</code> and start coding.
+      This lesson explains what a dev server does — and why it’s essential.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🚧 Your App, But Supercharged</h2>
+    <p>
+      A <strong>development server</strong> is a special tool that runs your
+      React app while you work on it.
+    </p>
+    <p>
+      It watches your files, reloads your browser when you make changes, and
+      gives you helpful error messages when things go wrong.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>⚡ Powered by Vite</h2>
+    <p>
+      When you run <code>npm run dev</code>, Vite starts a development server.
+      It handles:
+    </p>
+    <ul>
+      <li>Compiling your JSX</li>
+      <li>Bundling your JavaScript</li>
+      <li>Reloading the browser when files change (aka “hot module reload”)</li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🧁 Why Not Just Open index.html?</h2>
+    <p>
+      React apps use features like <code>import</code> and JSX that the browser
+      doesn’t understand directly.
+    </p>
+    <p>
+      The dev server compiles these features into plain JavaScript the browser
+      <em>can</em> run. If you just open <code>index.html</code> in a browser,
+      it won’t work.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>✅ Recap</h2>
+    <ul>
+      <li>A dev server makes your app run locally while you build it</li>
+      <li>You start it with <code>npm run dev</code></li>
+      <li>It compiles your code, serves your files, and helps you debug</li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🧪 Your Turn</h2>
+    <p>Open your React project and run:</p>
+    <pre><code>npm run dev</code></pre>
+    <p>
+      Watch the terminal output and see what URL it gives you (usually something
+      like <code>http://localhost:5173</code>). Then, try making a small change
+      in your app to see the dev server update it live.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>📚 Optional Further Reading</h2>
+    <ul>
+      <li>
+        <a
+          href="https://vitejs.dev/guide/#scaffolding-your-first-vite-project"
+          target="_blank"
+          >Vite Official Guide: Scaffolding</a
+        >
+      </li>
+      <li>
+        <a
+          href="https://developer.mozilla.org/en-US/docs/Learn/Server-side/First_steps/Introduction"
+          target="_blank"
+          >MDN: Introduction to Servers</a
+        >
+      </li>
+      <li>
+        <a
+          href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules"
+          target="_blank"
+          >MDN: JavaScript Modules</a
+        >
+      </li>
+    </ul>
+  </body>
+</html>

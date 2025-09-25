@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registration Form - Phase 1</title>
+    <link rel="stylesheet" href="../../css/pico.amber.min.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Assignment: Building Your First Controlled Form</h1>
+      <p><strong>Goal:</strong> Understand how controlled components work in React by building a basic form that captures and displays live input values using state and event handling.</p>
+
+      <h2>Intro</h2>
+      <p>
+        Alright everyone, we've just leveled up our React skills by learning
+        about <strong>Controlled Components</strong>. You now have the
+        superpower to take full command of your form inputs, making your
+        applications smarter and more interactive. This isn't just theory; it's
+        a fundamental building block for almost every real-world web application
+        you'll ever build!
+      </p>
+
+      <p>
+        To solidify this crucial concept, we're embarking on an exciting
+        <strong>three-phase</strong> project, all to be completed today! Think
+        of it as climbing a mountain:
+      </p>
+
+      <ul>
+        <li>
+          <strong>Phase 1 (Right now!)</strong>: We'll tackle the base camp,
+          getting the core controlled input mechanism working.
+        </li>
+        <li>
+          <strong>Phase 2 (Next!)</strong>: We'll ascend to the next level,
+          adding more diverse input types to our form.
+        </li>
+        <li>
+          <strong>Phase 3 (Finally!)</strong>: We'll reach the summit,
+          implementing crucial front-end validations to make our form robust and
+          user-friendly.
+        </li>
+      </ul>
+      <p>Let's dive into Phase 1!</p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Phase 1: The Basic Two-Input Controlled Form</h2>
+      <p>
+        For this first phase, your mission is to create a simple form that truly
+        demonstrates the power of controlled components.
+      </p>
+
+      <p><strong>Your Task</strong>:</p>
+
+      <ol>
+        <li>
+          <strong>Create a New React Component</strong>: Set up a new functional
+          component named <code>RegistrationForm.jsx</code>.
+        </li>
+        <li>
+          <strong>State Management</strong>: Inside this component, use the
+          <code>useState</code> hook to manage the values for two input fields:
+          <ul>
+            <li><code>username</code> (initialized as an empty string)</li>
+            <li><code>email</code> (initialized as an empty string)</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Build the Form Structure</strong>:
+          <ul>
+            <li>Start with a standard <code>&lt;form&gt;</code> element.</li>
+            <li>
+              <strong>Important Note on <code>&lt;form&gt;</code></strong
+              >: In traditional HTML, forms often have an
+              <code>action</code> attribute that specifies where to send the
+              form data (e.g., to a server URL). However, with React controlled
+              components, we intercept the submission ourselves using
+              JavaScript. This means you <strong>do not need</strong> an
+              <code>action</code> prop on your <code>&lt;form&gt;</code> tag.
+            </li>
+            <li>
+              Your form tag will also have an <code>onSubmit</code> prop. For
+              now, you can leave its value empty or set it to <code>null</code>,
+              as we'll define the submission handler function later in Step 5.
+              <pre><code>&lt;form onSubmit={/* We&apos;ll add this later! */}&gt;
+  {/* Your inputs and other form elements will go here */}
+&lt;/form&gt;</code></pre>
+            </li>
+            <li>
+              Inside the form, create two
+              <code>&lt;input type=&quot;text&quot;&gt;</code> elements, one for
+              "Username" and one for "Email." Use
+              <code>&lt;label&gt;</code> elements for good accessibility.
+            </li>
+            <li>
+              <strong>Crucially</strong>: Make these inputs
+              <strong>controlled</strong>.
+              <ul>
+                <li>
+                  The <code>value</code> prop of each input should be tied to
+                  its corresponding state variable (<code>username</code> or
+                  <code>email</code>).
+                </li>
+                <li>
+                  Each input needs an <code>onChange</code> event handler that
+                  updates its respective state variable using
+                  <code>event.target.value</code>. For example:
+                  <pre><code>&lt;label&gt;
+  Username:
+  &lt;input
+    type=&quot;text&quot;
+    value={username}
+    onChange={(e) =&gt; setUsername(e.target.value)}
+  /&gt;
+&lt;/label&gt;</code></pre>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Live Feedback Display</strong>:
+          <ul>
+            <li>
+              Below the submit button, add a <code>&lt;p&gt;</code> element (or
+              two separate ones).
+            </li>
+            <li>
+              Display the current values of your <code>username</code> and
+              <code>email</code> state variables in these <code>p</code> tags.
+              For example:
+              <pre><code>&lt;p&gt;Current Username: {username}&lt;/p&gt;
+&lt;p&gt;Current Email: {email}&lt;/p&gt;</code></pre>
+            </li>
+            <li>
+              <strong>The Magic</strong>: As you type in your input fields,
+              watch these <code>p</code> tags update live! This visual feedback
+              is your proof that your inputs are truly "controlled" by React
+              state.
+            </li>
+            <li>
+              <strong>Don't Forget React DevTools!</strong> Open your browser's
+              developer console (<kbd>F12</kbd> or right-click -> Inspect) and
+              navigate to the "Components" tab. Select your
+              <code>RegistrationForm</code> component. You should see its
+              <code>state</code> values (<code>username</code> and
+              <code>email</code>) updating live there as well! This is a
+              powerful way to inspect your component's internal data.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Handle Form Submission</strong>:
+          <ul>
+            <li>
+              Below your input fields, add a submit button:
+              <code
+                >&lt;button
+                type=&quot;submit&quot;&gt;Register&lt;/button&gt;</code
+              >.
+            </li>
+            <li>
+              Now, let's define the <code>handleSubmit</code> function that you
+              will link to your <code>&lt;form&gt;</code>'s
+              <code>onSubmit</code> prop. Add this function inside your
+              <code>RegistrationForm</code> component, just before the
+              <code>return</code> statement:
+              <pre><code>const handleSubmit = (event) => {
+  // The very first thing you do in a form submission handler
+  // is prevent the browser's default behavior (which is to reload the page).
+  event.preventDefault();
+
+  // For this phase, we'll just alert the collected data.
+  // In real apps, you'd send this data to a server or process it.
+  alert(`Submitted Username: ${username}\nSubmitted Email: ${email}`);
+
+  // Optional: You could clear the form fields after submission
+  // setUsername('');
+  // setEmail('');
+};</code></pre>
+            </li>
+            <li>
+              Finally, connect this function to your form:
+              <pre><code>&lt;form onSubmit={handleSubmit}&gt;
+  {/* ...your inputs... */}
+  &lt;button type=&quot;submit&quot;&gt;Register&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+            </li>
+          </ul>
+        </li>
+      </ol>
+
+      <h2>🌟 Bonus Challenge: Generic Handler!</h2>
+      <p>
+        If you're feeling confident and want to explore a slightly more advanced
+        (but very common!) pattern, try to refactor your state and handler to
+        use a single state object instead of two separate
+        <code>useState</code> calls.
+      </p>
+
+      <p><strong>How to approach it:</strong></p>
+
+      <ol>
+        <li>
+          Single State Object:
+          <pre><code>const [formData, setFormData] = useState({
+  username: '',
+  email: ''
+});</code></pre>
+        </li>
+        <li>
+          <strong>Generic <code>onChange</code> Handler</strong>: This function
+          will update the correct property in your <code>formData</code> object
+          based on the input's <code>name</code> attribute.
+          <pre><code>const handleChange = (event) => {
+  const { name, value } = event.target; // Destructure 'name' and 'value' from the input
+  setFormData(prevFormData => ({
+    ...prevFormData, // Keep all existing formData properties
+    [name]: value    // Update only the property that matches the input's 'name'
+  }));
+};</code></pre>
+          <div
+            style="
+              background-color: #d4eddc;
+              padding: 2rem;
+              border: 2px dashed #ccc;
+              margin-block: 1.5rem;
+            ">
+            <p style="color: #13161e">
+              🌈 <strong>The More You Know: Computed Property Names</strong>
+            </p>
+            <p style="color: #13161e">
+              In the <code>setFormData</code> call above, you see
+              <code>[name]: value</code>. The square brackets around
+              <code>name</code> are not for an array! This is a JavaScript
+              feature called <strong>Computed Property Names</strong>.
+            </p>
+
+            <p style="color: #13161e">
+              It means that the key (or property name) of the object you're
+              creating (<code>{ [name]: value }</code>) is not literally "name".
+              Instead, JavaScript will compute its value from the variable
+              <code>name</code> (which holds the string from
+              <code>event.target.name</code>, like "username" or "email").
+            </p>
+
+            <p style="color: #13161e">
+              So, if <code>name</code> is "username", then
+              <code>{ [name]: value }</code> becomes
+              <code> { username: value } </code>. This allows you to dynamically
+              set object keys, which is
+              <strong>super useful for generic handlers</strong>.
+            </p>
+          </div>
+        </li>
+        <li>
+          <strong>Update your Inputs:</strong>
+          <ul>
+            <li>
+              Give each input a <code>name</code> prop that matches its
+              corresponding key in your <code>formData</code> state object
+              (<code>name="username"</code>, <code>name="email"</code>).
+            </li>
+            <li>
+              Both inputs will now share the same <code>value</code> prop (e.g.,
+              <code>value={formData.username}</code>) and the same
+              <code>onChange</code> handler
+              (<code>onChange={handleChange}</code>).
+            </li>
+          </ul>
+        </li>
+      </ol>
+      <p>
+        This is a powerful pattern that becomes very handy when your forms have
+        many inputs! If you get this working, update your
+        <code>alert()</code> in <code>handleSubmit</code> to use
+        <code>formData.username</code> and <code>formData.email</code>.
+      </p>
+    </div>
+
+      <h2>Recap</h2>
+      <p>
+        This initial phase directly applies the core mechanics of controlled
+        components and introduces the fundamental way we handle form submissions
+        in React. By seeing your state update live in the <code>p</code> tags
+        and in DevTools, you'll gain a deep intuitive understanding of how data
+        flows from your input, into React's state, and back to update the UI.
+        This is the foundation for all the cool things we'll do in phases 2 and
+        3!
+      </p>
+
+      <h2>Optional Further Reading</h2>
+      <ul>
+        <li><a href="https://reactjs.org/docs/forms.html" target="_blank">React Forms - Official Docs</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form" target="_blank">MDN: &lt;form&gt; Element</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Object_initializer#computed_property_names" target="_blank">MDN: Computed Property Names</a></li>
+      </ul>
+    </div>
+  </body>
+</html>

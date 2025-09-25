@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>JavaScript Destructuring Exercises</title>
+  </head>
+  <body>
+    <h1>🧠 JavaScript Destructuring Exercises</h1>
+    <p>
+      <strong>Goal:</strong> Practice and reinforce your understanding of
+      JavaScript object and array destructuring through hands-on exercises.
+    </p>
+
+    <h2>📘 Introduction</h2>
+    <p>
+      In the previous lessons, you've explored the syntax and use cases of
+      destructuring in JavaScript. This set of exercises will give you the
+      opportunity to apply those concepts and deepen your practical
+      understanding.
+    </p>
+    <p>
+      These activities cover object and array destructuring, default values,
+      nested structures, and even function parameters. Let’s solidify your
+      skills!
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <!-- Lesson Content Begins -->
+
+    <h2>Exercise 1: Basic Object Destructuring</h2>
+    <h3>Goal:</h3>
+    <p>Practice destructuring properties from a simple object.</p>
+    <ol>
+      <li>
+        <h3>Given the following <code>book</code> object:</h3>
+        <pre><code>const book = {
+  title: "The Hitchhiker's Guide to the Galaxy",
+  author: "Douglas Adams",
+  year: 1979,
+  genre: "Science Fiction"
+};</code></pre>
+      </li>
+      <li>
+        <h3>Task:</h3>
+        <p>
+          Destructure the <code>title</code> and <code>author</code> properties
+          into separate variables.
+        </p>
+      </li>
+      <li>
+        <h3>Verify:</h3>
+        <p>
+          <code>console.log()</code> both <code>title</code> and
+          <code>author</code> to ensure they hold the correct values.
+        </p>
+      </li>
+    </ol>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>Exercise 2: Destructuring with Default Values</h2>
+    <h3>Goal:</h3>
+    <p>Understand how to provide default values when destructuring.</p>
+    <ol>
+      <li>
+        <h3>Given the following <code>userProfile</code> object:</h3>
+        <pre><code>const userProfile = {
+  username: "codergal",
+  email: "codergal@example.com"
+  // bio property is missing
+};</code></pre>
+      </li>
+      <li>
+        <h3>Task:</h3>
+        <p>
+          Destructure the <code>username</code>, <code>email</code>, and
+          <code>bio</code> properties. If <code>bio</code> is not present,
+          provide a default value of <code>"No bio available."</code>.
+        </p>
+      </li>
+      <li>
+        <h3>Verify:</h3>
+        <p><code>console.log()</code> all three variables.</p>
+      </li>
+    </ol>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>Exercise 3: Destructuring Nested Objects</h2>
+    <h3>Goal:</h3>
+    <p>
+      Practice destructuring properties from an object nested within another
+      object.
+    </p>
+    <ol>
+      <li>
+        <h3>Given the following <code>developer</code> object:</h3>
+        <pre><code>const developer = {
+  name: "Alice",
+  skills: {
+    frontend: ["HTML", "CSS", "JavaScript", "React"],
+    backend: ["Node.js", "Python"]
+  },
+  experience: 5
+};</code></pre>
+      </li>
+      <li>
+        <h3>Task:</h3>
+        <p>
+          Destructure the <code>name</code> property and the
+          <code>frontend</code> array from the nested
+          <code>skills</code> object.
+        </p>
+      </li>
+      <li>
+        <h3>Verify:</h3>
+        <p>
+          <code>console.log()</code> <code>name</code> and the
+          <code>frontend</code> array.
+        </p>
+      </li>
+    </ol>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>Exercise 4: Destructuring in Function Parameters (Object)</h2>
+    <h3>Goal:</h3>
+    <p>Apply object destructuring directly in function parameters.</p>
+    <ol>
+      <li>
+        <h3>Task:</h3>
+        <p>
+          Create a function called <code>printProductDetails</code> that takes
+          an object as an argument.
+        </p>
+      </li>
+      <li>
+        <h3>Inside the function:</h3>
+        <p>
+          Use destructuring in the function parameters to access the
+          <code>productName</code>, <code>price</code>, and
+          <code>stock</code> properties.
+        </p>
+      </li>
+      <li>
+        <h3>Test with this object:</h3>
+        <pre><code>const product = {
+  productName: "Laptop",
+  price: 1200,
+  stock: 50
+};
+printProductDetails(product);</code></pre>
+      </li>
+    </ol>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>Exercise 5: Basic Array Destructuring</h2>
+    <h3>Goal:</h3>
+    <p>Practice basic array destructuring.</p>
+    <ol>
+      <li>
+        <h3>Given the following <code>rgbColors</code> array:</h3>
+        <pre><code>const rgbColors = [255, 0, 128];</code></pre>
+      </li>
+      <li>
+        <h3>Task:</h3>
+        <p>
+          Destructure into <code>red</code>, <code>green</code>, and
+          <code>blue</code> variables.
+        </p>
+      </li>
+      <li>
+        <h3>Verify:</h3>
+        <p><code>console.log()</code> each variable to confirm the values.</p>
+      </li>
+    </ol>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>Exercise 6: Skipping Elements in Array Destructuring</h2>
+    <h3>Goal:</h3>
+    <p>Learn how to skip elements when destructuring an array.</p>
+    <ol>
+      <li>
+        <h3>Given the following <code>data</code> array:</h3>
+        <pre><code>const data = ["apple", "banana", "cherry", "date"];</code></pre>
+      </li>
+      <li>
+        <h3>Task:</h3>
+        <p>
+          Destructure to get only the first (<code>"apple"</code>) and third
+          (<code>"cherry"</code>) elements.
+        </p>
+      </li>
+      <li>
+        <h3>Verify:</h3>
+        <p>
+          <code>console.log()</code> the variables holding "apple" and "cherry".
+        </p>
+      </li>
+    </ol>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>Exercise 7: Swapping Variables with Array Destructuring</h2>
+    <h3>Goal:</h3>
+    <p>Discover a concise use case for array destructuring.</p>
+    <ol>
+      <li>
+        <h3>Given the following variables:</h3>
+        <pre><code>let a = 10;
+let b = 5;</code></pre>
+      </li>
+      <li>
+        <h3>Task:</h3>
+        <p>
+          Use array destructuring to swap the values without a temporary
+          variable.
+        </p>
+      </li>
+      <li>
+        <h3>Verify:</h3>
+        <p>
+          <code>console.log()</code> <code>a</code> and <code>b</code> after the
+          swap.
+        </p>
+      </li>
+    </ol>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>Exercise 8: Combined Object and Array Destructuring</h2>
+    <h3>Goal:</h3>
+    <p>Combine object and array destructuring in a more complex scenario.</p>
+    <ol>
+      <li>
+        <h3>Given the following <code>restaurant</code> object:</h3>
+        <pre><code>const restaurant = {
+  name: "Taste of Italy",
+  location: "123 Main St",
+  menu: {
+    appetizers: ["Garlic Bread", "Calamari"],
+    mainCourses: ["Pasta Carbonara", "Pizza Margherita", "Steak"],
+    desserts: ["Tiramisu", "Panna Cotta"]
+  },
+  rating: 4.5
+};</code></pre>
+      </li>
+      <li>
+        <h3>Task:</h3>
+        <ul>
+          <li>
+            Destructure the <code>name</code> property from
+            <code>restaurant</code>.
+          </li>
+          <li>
+            Destructure the <code>mainCourses</code> array from the
+            <code>menu</code> object.
+          </li>
+          <li>
+            Destructure the first two main courses into <code>dish1</code> and
+            <code>dish2</code>.
+          </li>
+        </ul>
+      </li>
+      <li>
+        <h3>Verify:</h3>
+        <p>
+          <code>console.log()</code> <code>name</code>, <code>dish1</code>, and
+          <code>dish2</code>.
+        </p>
+      </li>
+    </ol>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🔁 Recap</h2>
+    <p>
+      You practiced object and array destructuring, default values, nesting,
+      skipping values, function parameters, and combining techniques. Each is a
+      valuable tool for writing cleaner and more expressive JavaScript.
+    </p>
+
+    <h2>✏️ Your Turn</h2>
+    <p>
+      Create your own destructuring exercise: Write a nested object or array,
+      and try destructuring some values from it. Bonus: include a function that
+      takes destructured parameters!
+    </p>
+
+    <h2>📚 Optional Further Reading</h2>
+    <ul>
+      <li>
+        <a
+          href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment"
+          target="_blank"
+          >MDN: Destructuring Assignment</a
+        >
+      </li>
+      <li>
+        <a
+          href="https://javascript.info/destructuring-assignment"
+          target="_blank"
+          >JavaScript.info: Destructuring</a
+        >
+      </li>
+    </ul>
+  </body>
+</html>

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Assignment: Build Your Own Todo List!</title>
+    <link rel="stylesheet" href="../../../css/pico.amber.min.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Assignment: Build Your Own Todo List!</h1>
+      <div
+        style="
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 2rem;
+          margin-block: 2rem;
+        ">
+        <figure>
+          <img
+            src="./images/show-all.png"
+            alt="Todo list: show all"
+            style="display: block; width: 100%" />
+          <figcaption>Todo list: show all todos</figcaption>
+        </figure>
+        <figure>
+          <img
+            src="./images/show-incomplete-only.png"
+            alt="Todo list: show incomplete only"
+            style="display: block; width: 100%" />
+          <figcaption>Todo list: show incomplete only</figcaption>
+        </figure>
+      </div>
+      <hr style="border-top: 1px solid darkgray" />
+      <h2>Due: End of Day Monday</h2>
+
+      <p>
+        You've spent the week mastering fundamental React concepts like
+        components, props, state, rendering lists, filtering, and the crucial
+        "Lifting State Up" pattern.
+      </p>
+
+      <p>
+        <strong
+          >This assignment serves as your primary preparation for the upcoming
+          assessment.</strong
+        >
+        If you successfully build this Todo List app and understand its
+        underlying patterns, you'll be in an excellent position to do well on
+        the assessment.
+      </p>
+
+      <p>
+        Your task is to build a classic, essential application: a
+        <strong>Todo List</strong>! This assignment will be a direct application
+        of everything you learned today in our Moviedex lessons. You'll be
+        "remixing" those patterns to build your own version of the app shown in
+        the screenshots above.
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h3>Important Note on Styling:</h3>
+      <p>
+        This assignment is focused on
+        <strong> React functionality and component architecture </strong>, not
+        CSS styling. You are
+        <strong>
+          not required to match the visual design of the screenshots exactly </strong
+        >. Your primary goal is to make the app functional and readable,
+        demonstrating your mastery of the React concepts.
+      </p>
+
+      <p>
+        You are free to do as much or as little styling as you are comfortable
+        with, and to style the project to your own aesthetics. This is not a
+        styling challenge!
+      </p>
+
+      <p>
+        Here are some approaches you could take for styling, based on what
+        you've learned:
+      </p>
+
+      <ul>
+        <li>
+          <strong>Global CSS file:</strong> Using <code>index.css</code> or
+          <code>App.css</code> to define styles.
+        </li>
+        <li>
+          <strong>Inline style props:</strong> Using
+          <code>style={{backgroundColor: &apos;blue&apos;}}</code> directly in
+          your JSX.
+        </li>
+        <li>
+          <strong>CSS Modules:</strong> If you prefer, using
+          <code>.module.css</code> files for scoped styles.
+        </li>
+        <li>
+          <strong>Bootstrap:</strong> You can link to Bootstrap via a CDN in the
+          <code> &lt;head&gt; </code> of your <code>index.html</code> file to
+          get quick styling.
+        </li>
+      </ul>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h3>Getting Started:</h3>
+      <ol>
+        <li>
+          <strong>Start a New React Project:</strong> If you haven't already,
+          create a fresh React project using Vite:
+          <pre><code>npm create vite@latest my-todo-list
+cd my-todo-list
+npm install
+npm run dev</code></pre>
+        </li>
+        <li>
+          <strong>Initial Todo Data:</strong>
+
+          <ul>
+            <li>
+              Your Todo List should start empty. Your main application component
+              (e.g., <code>App.jsx</code> or a new <code>TodoListApp.jsx</code>)
+              should initialize its <code>todos</code> state as an empty array:
+              <code> const [todos, setTodos] = useState([]); </code>.
+            </li>
+            <li>All todos will be added by the user through your form.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Prepare Resources (Images/Icons):</strong>
+
+          <ul>
+            <li>
+              <strong>
+                You will be provided with a zip file containing two screenshots
+                and the <code>trash.svg</code> icon.
+              </strong>
+            </li>
+            <li>Extract this zip file.</li>
+            <li>
+              Place the <code>trash.svg</code> file into your
+              <code>src/assets</code> folder (or wherever you prefer to keep
+              static assets like icons).
+            </li>
+            <li>
+              <strong>Hint for Usage:</strong> To use this SVG as the
+              <code>src</code> for an <code>&lt;img&gt;</code> tag within your
+              React component, you'll need to
+              <strong>import it at the top of your component file</strong> like
+              any other module. Research how to import local SVG or image files
+              in a React component for use in an <code>&lt;img&gt;</code> tag's
+              <code>src</code>
+              attribute.
+            </li>
+          </ul>
+        </li>
+      </ol>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h3>Todo List Features to Implement:</h3>
+      <p>
+        Your Todo List app must implement all the functionalities shown in the
+        screenshots above and discussed in today's lessons:
+      </p>
+
+      <ol>
+        <li>
+          <strong>Display Todos:</strong>
+
+          <ul>
+            <li>Your app should display a list of todos.</li>
+            <li>
+              Each todo should have its own card or list item showing its text
+              and a checkbox indicating its completion status.
+            </li>
+            <li>
+              <strong>Hint:</strong> Apply patterns from "Rendering Lists in
+              React: The Power of <code>.map()</code> and the
+              <code>key</code> Prop" and "Understanding Parent and Child
+              Components."
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Add Todo (with Validations!):</strong>
+
+          <ul>
+            <li>Include a controlled input field and an "Add Todo" button.</li>
+            <li>
+              When the form is submitted, a new todo item should be added to the
+              list. Each new todo should have a unique ID, the text from the
+              input, and initially be <code>completed: false</code>.
+            </li>
+            <li>The input field should clear after submission.</li>
+            <li>
+              <strong>Front-end Validations:</strong>
+              <ul>
+                <li>The todo text field is <strong>required</strong>.</li>
+                <li>
+                  It must have a
+                  <strong>minimum length of 2 characters</strong>.
+                </li>
+                <li>
+                  If validation fails, display clear error messages below the
+                  input field. The form should <strong>not</strong> add the todo
+                  if there are any validation errors.
+                </li>
+              </ul>
+            </li>
+            <li>
+              <strong>Hint:</strong> Refer to "Building a Moviedex: Displaying &
+              Adding Movies" for controlled forms and "Phase 3: Front-end
+              Validations" from your earlier forms assignment. Remember to
+              manage error states, conditionally render messages, and prevent
+              submission if invalid.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Toggle Todo Completion Status:</strong>
+
+          <ul>
+            <li>
+              Next to each todo item's text, include a
+              <strong>checkbox</strong>.
+            </li>
+            <li>
+              Clicking this checkbox should toggle the
+              <code>completed</code> status of that specific todo (from
+              <code>true</code> to <code>false</code>, or <code>false</code> to
+              <code>true</code>).
+            </li>
+            <li>
+              The visual representation of the todo (e.g., text styling) should
+              update to reflect its <code>completed</code> status.
+            </li>
+            <li>
+              Hint: This is a "Lifting State Up" scenario. For handling the
+              <code>onChange</code> event of a checkbox, remember that it works
+              slightly differently than a text input (<code
+                >event.target.value</code
+              >
+              vs. <code>event.target.checked</code>). You might need to consult
+              online resources like <code>react.dev</code> to understand how to
+              get the <code>checked</code> status from the event object for a
+              checkbox.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Delete Todo:</strong>
+
+          <ul>
+            <li>
+              Next to each todo item, include a "Delete" button (using the trash
+              icon).
+            </li>
+            <li>
+              Clicking this button should permanently remove that todo from the
+              list.
+            </li>
+            <li>
+              Hint: Another "Lifting State Up" example. Refer to "Interacting
+              Upwards: Lifting State Up (Part 2 - Deleting Data)."
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Filter Todos (View All / Hide Complete):</strong>
+
+          <ul>
+            <li>
+              Include a button (or toggle) at the top of the app that allows the
+              user to switch between:
+            </li>
+            <li>Showing all todos (both complete and incomplete).</li>
+            <li>
+              Showing <strong>only incomplete</strong> todos (hiding complete
+              ones).
+            </li>
+            <li>
+              The button's text should clearly indicate its current state (e.g.,
+              "View All" vs. "Hide Complete").
+            </li>
+            <li>
+              <strong>Hint:</strong> Revisit "Dynamic Display: Filtering Lists
+              with <code>.filter()</code> and State."
+            </li>
+          </ul>
+        </li>
+      </ol>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h3>Visual Guide:</h3>
+      <p>
+        Please refer to the screenshots above for how the finished Todo List app
+        should generally look and function:
+      </p>
+
+      <ul>
+        <li>
+          <code>show-all.png</code>: Shows the app with all todos visible.
+        </li>
+        <li>
+          <code>show-incomplete-only</code>.png: Shows the app with only
+          incomplete todos visible.
+        </li>
+      </ul>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <p>
+        <strong
+          >Good luck, future React developer! This assignment is designed to let
+          your React skills soar!</strong
+        >
+      </p>
+    </div>
+  </body>
+</html>

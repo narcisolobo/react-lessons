@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Using Images in React</title>
+  </head>
+  <body>
+    <h1>🖼️ Using Images in React</h1>
+    <p>
+      <strong>Goal:</strong> Learn how to display images in React components
+      using both remote URLs and local file imports, and understand why certain
+      methods don't work.
+    </p>
+
+    <h2>📘 Intro</h2>
+    <p>
+      In plain HTML, it's common to use relative file paths in image tags.
+      However, React uses a build system (like Vite or Webpack) that changes how
+      assets are handled. This lesson will show you the correct ways to add
+      images in a React app and explain why some traditional methods don’t work
+      as expected.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🌐 Option 1: Use Remote Images</h2>
+    <p>
+      This is the easiest way to include an image. Use a URL to a hosted image:
+    </p>
+    <pre><code>&lt;img src="https://placecats.com/200/200/" alt="a kitten" /&gt;</code></pre>
+
+    <p>No need to import anything — the image loads from the web.</p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🗂️ Option 2: Use Local Images (Imported)</h2>
+    <p>
+      If you want to include your own image file in the project, place it in the
+      <code>src/assets/</code> folder and import it:
+    </p>
+
+    <pre><code>import kitten from './assets/kitten.jpg';
+
+function ProfileCard() {
+  return &lt;img src=&#123;kitten&#125; alt="Kitten" /&gt;;
+}</code></pre>
+
+    <p>
+      This tells the Vite bundler to include the image properly when your app is
+      built.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🚫 What Doesn't Work</h2>
+    <p>You can’t use raw relative paths like this in JSX:</p>
+    <pre><code>&lt;img src="./assets/kitten.jpg" /&gt; // 🚫 Won't work</code></pre>
+
+    <p>
+      Browsers can’t resolve the file without it being processed by the React
+      build system. That’s why we import it instead.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>✅ Recap</h2>
+    <ul>
+      <li>Use <code>src="..."</code> for web-hosted images</li>
+      <li>Use <code>import</code> when referencing local image files</li>
+      <li>React/Vite will take care of bundling local images for you</li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🧪 Your Turn</h2>
+    <ol>
+      <li>
+        Find an image online and display it using its URL in an
+        <code>&lt;img&gt;</code> tag.
+      </li>
+      <li>Add a local image to <code>src/assets/</code> in your React app.</li>
+      <li>Import the image and render it inside a component using JSX.</li>
+      <li>
+        Make sure your app still builds and displays both images correctly.
+      </li>
+    </ol>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>📚 Optional Further Reading</h2>
+    <ul>
+      <li>
+        <a
+          href="https://react.dev/learn/adding-images-fonts-and-files"
+          target="_blank"
+          >React Docs: Adding Images, Fonts, and Files</a
+        >
+      </li>
+      <li>
+        <a href="https://vitejs.dev/guide/assets.html" target="_blank"
+          >Vite Guide: Static Asset Handling</a
+        >
+      </li>
+      <li>
+        <a
+          href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img"
+          target="_blank"
+          >MDN: &lt;img&gt; - The Image Embed Element</a
+        >
+      </li>
+    </ul>
+  </body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Assignment: Recreate the Sir Pounce-a-Lot Layout</title>
+  </head>
+  <body>
+    <h1>🎯 Assignment: Recreate the "Sir Pounce-a-Lot" Layout</h1>
+    <p>
+      <strong>Goal:</strong> Recreate the layout shown in the wireframe using
+      React functional components, JSX, and CSS Modules.
+    </p>
+
+    <h2>📘 Intro</h2>
+    <p>
+      This assignment brings together several skills you've learned so far —
+      writing JSX, breaking an interface into reusable components, and applying
+      styles with CSS Modules. You'll recreate a fun and structured layout
+      featuring a fictional cat profile. This mirrors common patterns you'll use
+      when building real-world React UIs.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>📁 File & Folder Structure</h2>
+    <pre><code>src/
+├── components/
+│   ├── Header.jsx
+│   ├── Footer.jsx
+│   ├── ProfileCard.jsx
+│   ├── ProfileCard.module.css
+│   └── Sidebar.jsx
+├── App.jsx
+├── main.jsx
+└── assets/
+    └── pounce.jpg
+</code></pre>
+
+    <p>
+      💡 Note: You can create as many <code>.module.css</code> files as you need
+      — each component can (and should) have its own CSS Module for styling.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>📋 Requirements</h2>
+    <ul>
+      <li>Create a component called <code>ProfileCard</code> with:</li>
+      <ul>
+        <li>A local image of a cat (use <code>pounce.jpg</code>)</li>
+        <li>A title heading: "Sir Pounce-a-Lot"</li>
+        <li>A short paragraph of hardcoded text below the image</li>
+      </ul>
+      <li>
+        Create a <code>Sidebar</code> component that lists links to 5 other
+        fictional cats
+      </li>
+      <li>Display both the ProfileCard and Sidebar side-by-side</li>
+      <li>
+        Create a <code>Header</code> component that includes a page title styled
+        in a blue banner
+      </li>
+      <li>
+        Create a <code>Footer</code> component at the bottom with the text:
+        “Meowspace 2025”
+      </li>
+      <li>Use CSS Modules for all component styling</li>
+      <li>
+        Wrap each component in a parent element, and structure them inside
+        <code>App.jsx</code>
+      </li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🎨 Styling Tips</h2>
+    <ul>
+      <li>
+        Use <code>display: flex</code> to lay out the card and sidebar
+        horizontally
+      </li>
+      <li>
+        Style the card with padding, border-radius, and a subtle background
+        color
+      </li>
+      <li>The sidebar should have a light border</li>
+      <li>
+        The header and footer should span full width and have background colors
+      </li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🧪 Bonus Challenge (Optional)</h2>
+    <ul>
+      <li>Add hover effects to the sidebar links</li>
+      <li>Make the layout responsive using media queries</li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>📸 Reference Layout</h2>
+    <p>
+      Please refer to the wireframe image provided in class. Your version
+      doesn’t have to be pixel-perfect, but it should match the structure and
+      flow of the layout. Feel free to have fun with it!
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>✅ Recap</h2>
+    <p>By completing this assignment, you’ll practice how to:</p>
+    <ul>
+      <li>Use JSX to build structured interfaces</li>
+      <li>Break your UI into reusable components</li>
+      <li>Use CSS Modules to style each component independently</li>
+      <li>Organize a small React project</li>
+      <li>Work with image assets</li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>✅ Submission Checklist</h2>
+    <ul>
+      <li>[ ] App loads without errors</li>
+      <li>[ ] CSS Modules are used for styling</li>
+      <li>[ ] File and folder structure matches the guide</li>
+      <li>[ ] Layout resembles the wireframe</li>
+      <li>[ ] Local image is imported correctly</li>
+      <li>[ ] Code is neatly formatted and easy to read</li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>📚 Optional Further Reading</h2>
+    <ul>
+      <li>
+        <a href="https://react.dev/learn/your-first-component" target="_blank"
+          >React Docs: Your First Component</a
+        >
+      </li>
+      <li>
+        <a
+          href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_modules"
+          target="_blank"
+          >MDN: CSS Modules</a
+        >
+      </li>
+      <li>
+        <a
+          href="https://developer.mozilla.org/en-US/docs/Web/CSS/flex"
+          target="_blank"
+          >MDN: CSS Flexbox</a
+        >
+      </li>
+      <li>
+        <a
+          href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img"
+          target="_blank"
+          >MDN: &lt;img&gt; Element</a
+        >
+      </li>
+    </ul>
+  </body>
+</html>

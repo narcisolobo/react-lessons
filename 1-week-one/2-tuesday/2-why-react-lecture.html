@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Why React? – Lecture Demo</title>
+  </head>
+  <body>
+    <h1>Why React?</h1>
+    <p>
+      <strong>Goal: </strong>Understand why React is useful by comparing a plain
+      JavaScript implementation of a UI with a React implementation,
+      highlighting React's advantages in building maintainable, reusable, and
+      interactive components.
+    </p>
+
+    <h2>Intro</h2>
+    <p>Today’s live lecture focused on the question:</p>
+    <blockquote>
+      <em
+        >“If you can build web apps with plain JavaScript, why learn React?”</em
+      >
+    </blockquote>
+
+    <p>
+      We explored this by comparing two versions of the same app — one written
+      in plain JavaScript, and one written in React.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>Plain JavaScript Version</h2>
+    <pre><code>
+// plain js
+function handlePoke() {
+  pokeCount++;
+  pokeSpan.innerText = pokeCount;
+}
+
+// get root
+const root = document.getElementById('root');
+
+// create card add add to root
+const card = document.createElement('div');
+card.classList.add('card');
+root.appendChild(card);
+
+// create card header and add to card
+const cardHeader = document.createElement('div');
+cardHeader.classList.add('card-header', 'flex');
+card.appendChild(cardHeader);
+
+// create avatar and add to card header
+const avatarContainer = document.createElement('div');
+avatarContainer.classList.add('avatar', 'flex', 'absolute');
+cardHeader.appendChild(avatarContainer);
+const avatar = document.createElement('img');
+avatar.src = './person-circle.svg';
+avatar.alt = 'person-circle';
+avatarContainer.appendChild(avatar);
+
+// create card body and add to card
+const cardBody = document.createElement('div');
+cardBody.classList.add('card-body');
+card.appendChild(cardBody);
+
+// create card title and add to card body
+const cardTitle = document.createElement('h3');
+cardTitle.classList.add('card-title');
+cardTitle.innerText = 'Narciso Lobo';
+cardBody.appendChild(cardTitle);
+
+// create card text and add to card body
+const cardText = document.createElement('p');
+cardText.innerText =
+  'Lorem, ipsum dolor sit amet consectetur adipisicing elit. Fugiat, consequuntur beatae modi dicta eveniet.';
+cardBody.appendChild(cardText);
+
+// create card footer and add to card
+const cardFooter = document.createElement('div');
+cardFooter.classList.add('card-footer');
+card.appendChild(cardFooter);
+
+// create poke paragraph and add to footer
+const pokeParagraph = document.createElement('p');
+pokeParagraph.innerText = 'pokes: ';
+cardFooter.appendChild(pokeParagraph);
+
+// create poke span and add to paragraph
+const pokeSpan = document.createElement('span');
+let pokeCount = 0;
+pokeSpan.innerText = pokeCount;
+pokeParagraph.appendChild(pokeSpan);
+
+// create poke button and add to footer
+const pokeButton = document.createElement('button');
+pokeButton.innerText = 'poke';
+pokeButton.classList.add('btn');
+pokeButton.addEventListener('click', handlePoke);
+cardFooter.appendChild(pokeButton);
+  </code></pre>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>React Version</h2>
+    <pre><code>
+// Card.jsx
+import { useState } from 'react';
+import PersonCircle from './PersonCircle';
+
+function Card({ name }) {
+  const [pokes, setPokes] = useState(0);
+  const handlePoke = () => {
+    setPokes((prevPokes) => prevPokes + 1);
+  };
+
+  return (
+    &lt;div className="card"&gt;
+      &lt;div className="card-header flex"&gt;
+        &lt;div className="avatar flex absolute"&gt;
+          &lt;PersonCircle size={80} /&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div className="card-body"&gt;
+        &lt;h3 className="card-title"&gt;{name}&lt;/h3&gt;
+        &lt;p&gt;
+          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Fugiat,
+          consequuntur beatae modi dicta eveniet.
+        &lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div className="card-footer"&gt;
+        &lt;p&gt;
+          pokes: &lt;span&gt;{pokes}&lt;/span&gt;
+        &lt;/p&gt;
+        &lt;button className="btn" onClick={handlePoke}&gt;
+          poke
+        &lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default Card;
+
+// App.jsx
+import './App.css';
+import Card from "./components/Card";
+
+function App() {
+  return (
+    &lt;div&gt;
+      &lt;Card name='Narciso Lobo' /&gt;
+      &lt;Card name='Janelle Monae' /&gt;
+    &lt;/div&gt;
+  )
+}
+
+export default App;
+  </code></pre>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>Recap</h2>
+    <ul>
+      <li>
+        React simplifies UI code with declarative syntax and built-in state
+        handling.
+      </li>
+      <li>
+        Plain JavaScript requires more manual DOM manipulation and boilerplate.
+      </li>
+      <li>React enables reusable, composable components.</li>
+      <li>React apps tend to be easier to scale and maintain over time.</li>
+    </ul>
+
+    <h2>Your Turn</h2>
+    <ol>
+      <li>
+        Convert a simple DOM-based UI (like a counter) from plain JavaScript to
+        React.
+      </li>
+      <li>
+        Create a React component with a button and local state. Add styling with
+        classes.
+      </li>
+      <li>
+        Think of a UI element you use every day (e.g. a search bar, a form).
+        Sketch out what parts of it might be separate components.
+      </li>
+    </ol>
+
+    <h2>Optional Further Reading</h2>
+    <ul>
+      <li>
+        <a href="https://react.dev/learn/thinking-in-react" target="_blank"
+          >React – Thinking in React</a
+        >
+      </li>
+      <li>
+        <a
+          href="https://developer.mozilla.org/en-US/docs/Web/Web_Components"
+          target="_blank"
+          >MDN – Web Components</a
+        >
+      </li>
+      <li>
+        <a
+          href="https://developer.mozilla.org/en-US/docs/Learn/Tools_and_testing/Client-side_JavaScript_frameworks/Introduction"
+          target="_blank"
+          >MDN – Client-Side Frameworks Introduction</a
+        >
+      </li>
+    </ul>
+  </body>
+</html>

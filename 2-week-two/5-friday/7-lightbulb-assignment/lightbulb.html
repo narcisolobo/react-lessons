@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lightbulb Control Panel - Mastering useReducer</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Lightbulb Control Panel - Mastering <code>useReducer</code></h1>
+      <div
+        style="
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+          gap: 1.5rem;
+          margin-bottom: 1.5rem;
+        ">
+        <figure>
+          <img src="./lightbulb-files/lightbulb-off.png" alt="Lightbulb off" />
+          <figcaption>Lightbulb off, increase and decrease disabled</figcaption>
+        </figure>
+        <figure>
+          <img
+            src="./lightbulb-files/lightbulb-on-min-level.png"
+            alt="Lightbulb on" />
+          <figcaption>
+            Lightbulb on, minimum brightness, decrease disabled
+          </figcaption>
+        </figure>
+        <figure>
+          <img
+            src="./lightbulb-files/lightbulb-on.png"
+            alt="Lightbulb on, increase and decrease normal" />
+          <figcaption>Lightbulb on, increase and decrease normal</figcaption>
+        </figure>
+        <figure>
+          <img
+            src="./lightbulb-files/brightness-max-level.png"
+            alt="Brightness max level" />
+          <figcaption>Brightness max level</figcaption>
+        </figure>
+      </div>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <p>
+        You've just learned about the <code>useReducer</code> hook, a powerful
+        alternative to <code>useState</code> for managing more complex state
+        logic. This assignment will give you hands-on practice building a
+        simple, yet interactive, lightbulb control panel.
+      </p>
+
+      <p>
+        Your task is to implement the lightbulb's behavior using
+        <code>useReducer</code>, handling its on/off status and brightness level
+        through a series of actions.
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Important Note on Styling:</h2>
+      <p>
+        This assignment is focused on React functionality and
+        <code>useReducer</code>
+        implementation, not advanced CSS styling. You are not required to match
+        the visual design of the screenshots exactly. Your primary goal is to
+        make the app functional and readable, demonstrating your mastery of
+        <code>useReducer</code>.
+      </p>
+
+      <p>
+        You are free to do as much or as little styling as you are comfortable
+        with, and to style the project to your own aesthetics.
+      </p>
+
+      <p>
+        Here are some approaches you could take for styling, based on what
+        you've learned (the screenshots above use Bootstrap):
+      </p>
+
+      <ul>
+        <li>
+          Global CSS file: Using <code>index.css</code> or
+          <code>App.css</code> to define styles.
+        </li>
+        <li>
+          Inline style props: Using
+          <code>style={{backgroundColor: &apos;blue&apos;}}</code> directly in
+          your JSX.
+        </li>
+        <li>
+          CSS Modules: If you prefer, using <code>.module.css</code> files for
+          scoped styles.
+        </li>
+        <li>
+          Bootstrap: You can link to Bootstrap via a CDN in the
+          <code>&lt;head&gt;</code> of your <code>index.html</code> file to get
+          quick styling.
+        </li>
+        <li>
+          Pico CSS: A minimal CSS framework that provides quick, clean styling
+          with semantic HTML.
+        </li>
+      </ul>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Getting Started:</h2>
+      <ol>
+        <li>
+          <strong>Start a New React Project:</strong>
+          <ul>
+            <li>
+              If you haven't already, create a fresh React project using Vite:
+            </li>
+          </ul>
+
+          <pre><code>npm create vite@latest lightbulb-control
+cd lightbulb-control
+npm install
+npm run dev</code></pre>
+        </li>
+        <li>
+          <strong>Prepare Lightbulb Images:</strong>
+
+          <ul>
+            <li>
+              You will be provided with a zip file containing the necessary
+              lightbulb images (<code>light-on.png</code>,
+              <code>light-off.png</code>).
+            </li>
+            <li>Extract this zip file.</li>
+            <li>
+              Place the <code>light-on.png</code> and
+              <code>light-off.png</code> files into your
+              <code>src/assets</code> folder (or wherever you prefer to keep
+              static assets).
+            </li>
+            <li>
+              Hint for Usage: Remember to import these images at the top of your
+              component file and use them as the <code>src</code> for an
+              <code>&lt;img&gt;</code> tag, conditionally based on the
+              <code>isOn</code>
+              state.
+            </li>
+          </ul>
+        </li>
+      </ol>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Core Features to Implement (Tiered Challenges):</h2>
+      <p>
+        This assignment is structured into progressive levels. Start with the
+        Base Level, then challenge yourself with the Jam-Master and Maestro
+        levels!
+      </p>
+
+      <h3>Base Level (Required):</h3>
+      <p>
+        <strong>Goal:</strong> Implement the basic on/off toggle and brightness
+        adjustment.
+      </p>
+      <ol>
+        <li>
+          Create <code>LightBulb.jsx</code> Component: This will be your main
+          component.
+        </li>
+        <li>
+          Define <code>initialState</code>: Your state should track two pieces
+          of information: <code>isOn</code> (boolean) and
+          <code>brightness</code> (number). Initialize <code>isOn</code> to
+          <code>false</code> and <code>brightness</code> to <code>0</code>.
+        </li>
+        <li>
+          Define <code>lightBulbReducer</code>: Create your
+          <code>reducer</code> function. It should handle at least three action
+          types:
+          <ul>
+            <li>
+              <code>'TOGGLE'</code>: Toggles the <code>isOn</code> status.
+            </li>
+            <li>
+              <code>'INCREASE'</code>: Increases the <code>brightness</code> by
+              <code>1</code>.
+            </li>
+            <li>
+              <code>'DECREASE'</code>: Decreases the <code>brightness</code> by
+              <code>1</code>.
+            </li>
+          </ul>
+        </li>
+        <li>
+          Implement <code>useReducer</code>: Use the
+          <code>useReducer</code> hook in your <code>LightBulb</code> component
+          with your <code>lightBulbReducer</code> and <code>initialState</code>.
+        </li>
+        <li>
+          Display Status: Show the current <code>isOn</code> status (e.g., "ON"
+          or "OFF") and <code>brightness</code> level.
+        </li>
+        <li>
+          Display Image: Conditionally display <code>light-on.png</code> or
+          <code>light-off.png</code> based on the <code>isOn</code> state.
+        </li>
+        <li>
+          Basic Controls: Add buttons to <code>dispatch</code> the
+          <code>'TOGGLE'</code>, <code>'INCREASE'</code>, and
+          <code>'DECREASE'</code> actions.
+        </li>
+      </ol>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h3>🌟 Jam-Master Bonus:</h3>
+      <p>
+        <strong>Goal:</strong> Add more realistic behavior and control
+        constraints to the lightbulb.
+      </p>
+
+      <ol>
+        <li>
+          <strong>Smart Toggle:</strong>
+          <ul>
+            <li>
+              When the bulb is toggled off, reset its <code>brightness</code> to
+              <code>0</code> in your reducer's <code>'TOGGLE'</code> action.
+            </li>
+            <li>
+              When the bulb is toggled on, set its brightness to 1 (or a minimum
+              value) in your reducer's 'TOGGLE' action.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Cap Brightness:</strong>
+          <ul>
+            <li>
+              Define <code>MAX_BRIGHTNESS</code> (e.g., <code>10</code>) and
+              <code>MIN_BRIGHTNESS</code> (e.g., <code>1</code>) constants.
+            </li>
+            <li>
+              In your reducer's <code>'INCREASE'</code> action, use
+              <code>Math.min()</code> to ensure brightness doesn't go above
+              <code>MAX_BRIGHTNESS</code>.
+            </li>
+            <li>
+              In your reducer's <code>'DECREASE'</code> action, use
+              <code>Math.max()</code> to ensure brightness doesn't go below
+              <code>MIN_BRIGHTNESS</code>.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Disable Buttons:</strong>
+          <ul>
+            <li>
+              Conditionally disable the "DECREASE" button if the bulb is
+              <code>!isOn</code> OR if <code>brightness</code> is at
+              <code>MIN_BRIGHTNESS</code>.
+            </li>
+            <li>
+              Conditionally disable the "INCREASE" button if the bulb is
+              <code>!isOn</code> OR if <code>brightness</code> is at
+              <code>MAX_BRIGHTNESS</code>.
+            </li>
+            <li>
+              <strong>Hint:</strong> Use the disabled HTML attribute on the
+              buttons, passing a boolean condition.
+            </li>
+          </ul>
+        </li>
+      </ol>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h3>✨ Maestro Bonus:</h3>
+      <p>
+        <strong>Goal:</strong> Make the lightbulb&rsquo;s state persistent
+        across page refreshes.
+      </p>
+      <ol>
+        <li>
+          <strong>Persist State to <code>localStorage</code>:</strong>
+          <ul>
+            <li>
+              You'll need to save the <code>isOn</code> and
+              <code>brightness</code> values to <code>localStorage</code>
+              whenever they change.
+            </li>
+            <li>
+              You'll also need to load these values from
+              <code>localStorage</code> when the component first mounts.
+            </li>
+            <li>
+              <strong>Hint:</strong> The <code>useEffect</code> hook is perfect
+              for this. When should you save (dependencies for
+              <code>useEffect</code>)? When should you load (empty dependency
+              array <code>[]</code>)?
+            </li>
+            <li>
+              <strong>Hint:</strong> <code>localStorage</code> only stores
+              strings, so remember to use <code>JSON.stringify()</code> when
+              saving and <code>JSON.parse()</code> when loading.
+            </li>
+            <li>
+              <strong>Hint:</strong> When loading, you'll need to provide an
+              initial state to <code>useReducer</code> that comes from
+              <code>localStorage</code> if available, otherwise fall back to
+              your default <code>initialBulbState</code>. The
+              <code>useReducer</code> hook can take an optional third argument
+              (an "initializer function") to compute the initial state lazily,
+              which is ideal for <code>localStorage</code> loading. Research:
+              "React <code>useReducer</code> lazy initialization" or "React
+              <code>useReducer</code> <code>localStorage</code>."
+            </li>
+          </ul>
+        </li>
+      </ol>
+      <h2>Visual Guide:</h2>
+      <p>
+        Please refer to the screenshots above for how the finished Lightbulb
+        Control Panel should generally look and function:
+      </p>
+
+      <ul>
+        <li>
+          <code>light-bulb-off.png</code>: Shows the lightbulb off, with
+          brightness 0.
+        </li>
+        <li>
+          <code>light-bulb-on.png</code>: Shows the lightbulb on, with
+          brightness 4, and "INCREASE" and "DECREASE" buttons enabled.
+        </li>
+        <li>
+          <code>lightbulb-on-min-level.png</code>: Shows the lightbulb on,
+          brightness at minimum (1), and the "DECREASE" button disabled.
+        </li>
+        <li>
+          <code>brightness-max-level.png</code>: Shows the lightbulb on,
+          brightness at maximum (10), and the "INCREASE" button disabled.
+        </li>
+      </ul>
+      <h2>Your Turn:</h2>
+
+      <ul>
+        <li>Start a new React project.</li>
+        <li>
+          Implement the <code>LightBulb.jsx</code> component and its
+          <code>lightBulbReducer</code>.
+        </li>
+        <li>Work through the Base Level features first.</li>
+        <li>Then, tackle the Jam-Master bonus for more realistic behavior.</li>
+        <li>
+          Finally, challenge yourself with the Maestro bonus to persist the
+          state.
+        </li>
+        Use React DevTools to observe your
+        <code>state</code>
+        changes and
+        <code>dispatch</code>
+        actions!
+      </ul>
+      <p>
+        This assignment will solidify your understanding of
+        <code>useReducer</code> and its power in managing complex component
+        state!
+      </p>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Introduction to Nested Routes: The index Route</title>
+    <link rel="stylesheet" href="../../../css/pico.amber.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Introduction to Nested Routes: The <code>index</code> Route</h1>
+      <p>
+        <strong>Goal:</strong> Understand the concept of nested
+        <code>Route</code> components and the role of the
+        <code>index</code> prop, while encountering the behavior of
+        <code>Link</code> components when no specific <code>Route</code> matches
+        the URL.
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Introduction: Building Hierarchical Navigation</h2>
+      <p>
+        You've learned how to map individual URLs like <code>/</code> and
+        <code>/about</code> to specific components. But what if your application
+        has a more complex, hierarchical structure?
+      </p>
+
+      <p>
+        Imagine our company, Gizmos, Inc., makes several "gizmo" products. Each
+        product should have its own dedicated page (e.g.,
+        <code>/products/1</code>, <code>/products/2</code>), but they all share
+        a common structure (e.g., they display product details). Instead of
+        creating a separate, hardcoded <code>Route</code> for each individual
+        product, React Router allows us to create flexible patterns using nested
+        routes.
+      </p>
+
+      <p>This approach offers several benefits:</p>
+
+      <ul>
+        <li>
+          <strong>Modularity:</strong> Related routes are grouped together.
+        </li>
+        <li>
+          <strong>Shared Layouts:</strong> Parent routes can render a common
+          layout for all their nested children.
+        </li>
+        <li>
+          <strong>Dynamic Data:</strong> (We'll get to this in later lessons,
+          but it's a key benefit!)
+        </li>
+      </ul>
+      <p>Let's explore how to implement this!</p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>
+        Step 1: Create the Products Index Page with <code>Link</code> Components
+      </h2>
+      <p>
+        First, we'll create a component that will serve as the "Products"
+        landing page, listing out all our hypothetical gizmos. We'll use
+        <code>Link</code> components to navigate within our SPA.
+      </p>
+
+      <ol>
+        <li>
+          <strong>Create <code>src/pages/Products.jsx</code>:</strong>
+          <pre><code>// src/pages/Products.jsx
+import { Link } from 'react-router';
+
+function Products() {
+  return (
+    &lt;section&gt;
+      &lt;h1&gt;Our Amazing Gizmos&lt;/h1&gt;
+      &lt;p&gt;Click on a product to see its details:&lt;/p&gt;
+      &lt;ul&gt;
+        &lt;li&gt;
+          &lt;Link to=&quot;/products/1&quot;&gt;Gizmo Model 100&lt;/Link&gt;
+        &lt;/li&gt;
+        &lt;li&gt;
+          &lt;Link to=&quot;/products/2&quot;&gt;Gizmo Pro 2000&lt;/Link&gt;
+        &lt;/li&gt;
+        &lt;li&gt;
+          &lt;Link to=&quot;/products/3&quot;&gt;Gizmo Mini-X&lt;/Link&gt;
+        &lt;/li&gt;
+        &lt;li&gt;
+          &lt;Link to=&quot;/products/4&quot;&gt;Gizmo Ultra-Max&lt;/Link&gt;
+        &lt;/li&gt;
+        &lt;li&gt;
+          &lt;Link to=&quot;/products/5&quot;&gt;Gizmo Eco-Lite&lt;/Link&gt;
+        &lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/section&gt;
+  );
+}
+
+export default Products;</code></pre>
+        </li>
+      </ol>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Step 2: Define Your Nested Index Route</h2>
+      <p>
+        Now, let's add a route for our main <code>/products</code> page. We'll
+        use a nested <code>Route</code> with an <code>index</code> prop.
+      </p>
+
+      <ol>
+        <li>
+          <strong>Update <code>src/App.jsx</code>:</strong>
+
+          <ul>
+            <li>Import the new <code>Products</code> component.</li>
+            <li>
+              Add a new <code>Route</code> within your existing
+              <code>Routes</code> that has <code>path="/products"</code>.
+            </li>
+            <li>
+              Inside this <code>/products</code> <code>Route</code>, add another
+              <code>Route</code> with the <code>index</code>
+              prop.
+            </li>
+          </ul>
+          <pre><code>// src/App.jsx (updated)
+import '@picocss/pico/css/pico.min.css';
+import { Routes, Route } from 'react-router';
+import HomePage from './pages/HomePage';
+import AboutPage from './pages/AboutPage';
+import Products from './pages/Products'; // NEW: Import Products
+import Nav from './components/Nav';
+
+function App() {
+  return (
+    &lt;&gt;
+      &lt;Nav /&gt;
+      &lt;div className=&quot;container&quot;&gt;
+        &lt;Routes&gt;
+          &lt;Route path=&quot;/&quot; element={&lt;HomePage /&gt;} /&gt;
+          &lt;Route path=&quot;/about&quot; element={&lt;AboutPage /&gt;} /&gt;
+          {/* NEW: Nested Route for /products */}
+          &lt;Route path=&quot;/products&quot;&gt;
+            {/* The &apos;index&apos; prop makes this route match the parent&apos;s path exactly (&quot;/products&quot;) */}
+            &lt;Route index element={&lt;Products /&gt;} /&gt;
+          &lt;/Route&gt;
+        &lt;/Routes&gt;
+      &lt;/div&gt;
+    &lt;/&gt;
+  );
+}
+
+export default App;</code></pre>
+          <p>Explanation of <code>index</code> prop:</p>
+
+          <ul>
+            <li>
+              When a <code>Route</code> has nested <code>Routes</code>, React
+              Router needs to know what component to render when the parent's
+              path is matched exactly.
+            </li>
+            <li>
+              The <code>index</code> prop tells React Router: "When the URL is
+              precisely <code>/products</code> (the parent's path), render this
+              element. Don't look for any further sub-paths." It's like the
+              default or "home" route within a nested group.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Update <code>src/components/Nav.jsx</code>:</strong>
+          <p>
+            Add a new <code>NavLink</code> to your navigation bar so users can
+            easily get to the Products page.
+          </p>
+          <pre><code>// src/components/Nav.jsx (updated)
+import { NavLink } from 'react-router';
+
+function Nav() {
+  return (
+    &lt;div className=&quot;container&quot;&gt;
+      &lt;nav&gt;
+        &lt;ul&gt;
+          &lt;li&gt;
+            &lt;strong&gt;Gizmos, Inc.&lt;/strong&gt;
+          &lt;/li&gt;
+        &lt;/ul&gt;
+        &lt;ul&gt;
+          &lt;li&gt;
+            &lt;NavLink to=&quot;/&quot; end&gt;Home&lt;/NavLink&gt;
+          &lt;/li&gt;
+          &lt;li&gt;
+            &lt;NavLink to=&quot;/about&quot;&gt;About Us&lt;/NavLink&gt;
+          &lt;/li&gt;
+          {/* NEW: Products NavLink */}
+          &lt;li&gt;
+            &lt;NavLink to=&quot;/products&quot;&gt;Products&lt;/NavLink&gt;
+          &lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/nav&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default Nav;</code></pre>
+        </li>
+        <li>
+          <strong>Test the Products Index Route and Its Links:</strong>
+
+          <ul>
+            <li>Run your app (<code>npm run dev</code>).</li>
+            <li>
+              Click the "Products" link in your navbar. You should see the "Our
+              Amazing Gizmos" page.
+            </li>
+            <li>
+              Now, click on any of the product links (e.g., "Gizmo Model 100")
+              on that page.
+            </li>
+            <li>
+              You should see a <strong>blank page</strong>. This happens because
+              while you're linking to <code>/products/1</code>, you haven't
+              actually defined a <code>Route</code> that matches that specific
+              URL pattern yet! This is a "silent failure" in the UI. Open the
+              console in your browser's DevTools, to see
+              <code>No routes matched location "/products/1"</code>. We will
+              address how to handle these unmatched routes (e.g., displaying a
+              "404 Page Not Found" message) in a coming lesson.
+            </li>
+          </ul>
+        </li>
+      </ol>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Your Turn:</h2>
+
+      <ul>
+        <li>Implement the <code>Products.jsx</code> component.</li>
+        <li>
+          Update <code>App.jsx</code> and <code>Nav.jsx</code> to set up the
+          <code>/products</code> route with its <code>index</code> route.
+        </li>
+        <li>Test the <code>/products</code> route via the navbar.</li>
+        <li>
+          Click the product links on the Products page and observe the blank
+          page and the console warning.
+        </li>
+      </ul>
+      <p>
+        You've now set up your first nested route and encountered the challenge
+        of routing to dynamic sub-paths!
+      </p>
+    </div>
+  </body>
+</html>

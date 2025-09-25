@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Introduction to the Context API</title>
+    <link rel="stylesheet" href="../../../css/pico.amber.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Introduction to the Context API</h1>
+      <p>
+        <strong>Goal:</strong> Understand the problem of "prop drilling" and how
+        React's Context API provides a solution for efficiently sharing state
+        (or any value) across components without explicit prop passing.
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Introduction: The Problem of "Prop Drilling"</h2>
+      <p>
+        You've learned that data flows downwards in React: from parent
+        components to child components via <code>props</code>. This
+        "unidirectional data flow" is a core principle of React and makes your
+        applications predictable.
+      </p>
+
+      <p>
+        However, as your application grows, you might encounter a situation
+        called "prop drilling" (sometimes called "prop tunneling" or "threading
+        props"). This happens when:
+      </p>
+
+      <p>
+        You have a piece of state or a function that needs to be accessed by a
+        deeply nested component.
+      </p>
+      You end up passing that prop through many intermediate components, even
+      though those intermediate components don't actually use the prop
+      themselves &ndash; they just pass it along to their children. Why is prop
+      drilling a problem?
+
+      <ul>
+        <li>
+          <strong>Code Clutter:</strong> Your component signatures become long
+          and messy with props that aren't directly relevant to that component's
+          logic.
+        </li>
+        <li>
+          <strong>Maintenance Headache:</strong> If you need to change the name
+          of a prop, or add/remove one, you might have to update many files in
+          the middle of the component tree, even if they don't care about the
+          prop's value.
+        </li>
+        <li>
+          <strong>Reduced Reusability:</strong> Intermediate components become
+          less reusable because they are tightly coupled to specific props they
+          just pass through.
+        </li>
+        <li>
+          <strong>Debugging Difficulty:</strong> Tracing where a prop comes from
+          or why it's changing can be harder across many layers.
+        </li>
+      </ul>
+      <h3>Example of Prop Drilling:</h3>
+
+      <p>
+        Imagine a <code>User</code> component at the top, and a
+        <code>UserProfilePicture</code> component nested many levels deep,
+        needing the <code>userAvatarUrl</code>.
+      </p>
+      <pre><code>// App.jsx
+function App() {
+  const user = { name: "Alice", avatar: "avatar.jpg" };
+  return &lt;PageLayout user={user} /&gt;; // Pass 'user'
+}
+
+// PageLayout.jsx
+function PageLayout({ user }) { // Receives 'user', just passes it
+  return &lt;Sidebar user={user} /&gt;; // Passes 'user'
+}
+
+// Sidebar.jsx
+function Sidebar({ user }) { // Receives 'user', just passes it
+  return &lt;UserPanel user={user} /&gt;; // Passes 'user'
+}
+
+// UserPanel.jsx
+function UserPanel({ user }) { // Receives 'user', just passes it
+  return &lt;UserProfilePicture avatarUrl={user.avatar} /&gt;; // Extracts and passes avatarUrl
+}
+
+// UserProfilePicture.jsx (Finally uses the prop!)
+function UserProfilePicture({ avatarUrl }) {
+  return (
+    &lt;img
+      src={avatarUrl}
+      alt=&quot;User Avatar&quot;
+      style={{ borderRadius: &apos;50%&apos;, width: &apos;50px&apos;, height: &apos;50px&apos; }}
+    /&gt;
+  );
+}</code></pre>
+      <p>
+        As you can see, the <code>user</code> data (or at least its
+        <code>avatar</code> property) is drilled through
+        <code>PageLayout</code>, <code>Sidebar</code>, and
+        <code>UserPanel</code> just to reach <code>UserProfilePicture</code>.
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>The Solution: React Context API</h2>
+      <p>
+        The <strong>React Context API</strong> provides a way to share values
+        (like state, functions, or any data) that can be considered "global" for
+        a tree of React components. It allows you to "teleport" data to
+        components deeper in the tree, making it available without explicitly
+        passing props through every single level.
+      </p>
+
+      <p><strong>When to use Context:</strong></p>
+
+      <p>Context is best suited for data that is:</p>
+
+      <ul>
+        <li>
+          Considered <strong>global</strong> or semi-global to many components
+          in your application.
+        </li>
+        <li>
+          Updated infrequently, or whose updates don't cause
+          <strong>re-rendering</strong> performance issues for many consumers
+          (as all components consuming that Context will re-render when the
+          Context <code>value</code> changes).
+        </li>
+      </ul>
+      <p>
+        For <strong>very complex global state</strong> with frequent, intricate
+        updates (which we will explore in a future module), dedicated state
+        management libraries like Redux or Zustand often provide more powerful
+        tools and optimizations. However, for many common scenarios, Context is
+        perfectly capable and built right into React!
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Core Context API Components and Hooks</h2>
+      <p>Using the Context API involves three main pieces:</p>
+
+      <ol>
+        <li>
+          <code>createContext()</code>:
+
+          <ul>
+            <li>
+              This function from React is used to
+              <strong>create a Context object</strong>.
+            </li>
+            <li>
+              When you create it, you can provide a default value. This default
+              value is used if a component tries to consume the Context without
+              a corresponding <code>Provider</code> above it in the tree, or if
+              the <code>Provider</code> doesn't supply a <code>value</code>.
+            </li>
+          </ul>
+          <pre><code>// src/contexts/UserContext.js
+import { createContext } from 'react';
+
+// Create a Context object with a default value (e.g., null for no user)
+const UserContext = createContext(null);
+export default UserContext;</code></pre>
+        </li>
+        <li>
+          <code>Context.Provider</code>:
+
+          <ul>
+            <li>
+              Every Context object comes with a <code>Provider</code> React
+              component.
+            </li>
+            <li>
+              The <code>Provider</code> is placed higher up in your component
+              tree. It <strong>provides</strong> the value to all components
+              nested within it (its "consumers").
+            </li>
+            <li>
+              It takes a <code>value</code> prop, which is the data you want to
+              make available to the consumers.
+            </li>
+            <li>
+              When the <code>value</code> prop changes, all consuming components
+              will re-render.
+            </li>
+          </ul>
+          <pre><code>// src/App.jsx (or a component higher up)
+import UserContext from './contexts/UserContext';
+// ...
+function App() {
+  const user = { name: "Alice", avatar: "avatar.jpg" }; // The data we want to share
+
+  return (
+    // All components inside this Provider can access the 'user' value
+    &lt;UserContext.Provider value={user}&gt;
+      {/* Your application&apos;s components */}
+      {/* ... Components that would consume the user context ... */}
+    &lt;/UserContext.Provider&gt;
+  );
+}</code></pre>
+        </li>
+        <li>
+          <code>useContext()</code>:
+
+          <ul>
+            <li>
+              This is a <strong>React Hook</strong> that allows a functional
+              component to <strong>consume</strong> (read) a value provided by a
+              Context.
+            </li>
+            <li>
+              You pass the Context object itself (e.g.,
+              <code>ThemeContext</code>, <code>UserContext</code>) as the
+              argument to <code>useContext()</code>.
+            </li>
+            <li>
+              It then returns the current <code>value</code> from the nearest
+              <code>Context.Provider</code> of that Context object located above
+              it in the component tree.
+            </li>
+          </ul>
+          <pre><code>// src/components/UserProfilePicture.jsx (a deeply nested component)
+import { useContext } from 'react'; // Don't forget useContext!
+import UserContext from '../contexts/UserContext'; // Import the Context object
+
+function UserProfilePicture() {
+  const user = useContext(UserContext); // Consume the 'user' value directly!
+
+  // Check if user exists before trying to access properties
+  if (!user) {
+    return &lt;p&gt;User data not available.&lt;/p&gt;;
+  }
+
+  return (
+    &lt;img
+      src={user.avatar}
+      alt={user.name}
+      style={{ borderRadius: &apos;50%&apos;, width: &apos;50px&apos;, height: &apos;50px&apos; }}
+    /&gt;
+  );
+}
+</code></pre>
+        </li>
+      </ol>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Simple Example: A Basic Theme Toggle</h2>
+      <p>
+        Now, let's build a practical example to demonstrate how to avoid prop
+        drilling using Context. We'll use a common scenario: a global theme
+        toggle (light/dark mode). This example will use
+        <code>ThemeContext</code> to simplify the code, but the principles apply
+        directly to the prop drilling problem shown above!
+      </p>
+
+      <ol>
+        <li>
+          <strong>Create <code>src/contexts/ThemeContext.js</code></strong
+          >:
+          <pre><code>// src/contexts/ThemeContext.js
+
+import { createContext } from 'react';
+const ThemeContext = createContext('light'); // Default theme is 'light'
+export default ThemeContext;</code></pre>
+        </li>
+        <li>
+          <strong>Create <code>src/components/ThemeButton.jsx</code>:</strong>
+          <p>
+            This component will directly consume the <code>ThemeContext</code>.
+          </p>
+          <pre><code>// src/components/ThemeButton.jsx
+
+import { useContext } from 'react';
+import ThemeContext from '../contexts/ThemeContext'; // Adjust path as needed
+
+function ThemeButton() {
+  const theme = useContext(ThemeContext); // Read the current theme from context
+
+  return (
+    &lt;button
+      style={{
+        background: theme === &apos;dark&apos; ? &apos;#555&apos; : &apos;#eee&apos;,
+        color: theme === &apos;dark&apos; ? &apos;#eee&apos; : &apos;#333&apos;,
+        padding: &apos;10px&apos;,
+        borderRadius: &apos;5px&apos;,
+      }}&gt;
+      Current Theme: {theme.toUpperCase()}
+    &lt;/button&gt;
+  );
+}
+export default ThemeButton;
+</code></pre>
+        </li>
+        <li>
+          <strong
+            >Create an Intermediate Component
+            (<code>ContentArea.jsx</code>):</strong
+          >
+          <p>
+            This component will simply render its children and not pass the
+            <code>theme</code> prop.
+          </p>
+          <pre><code>// src/components/ContentArea.jsx
+
+import ThemeButton from './ThemeButton'; // Import the consumer component
+
+function ContentArea() {
+  // No 'theme' prop needed here!
+  return (
+    &lt;div
+      style={{ border: &apos;1px dashed gray&apos;, padding: &apos;20px&apos;, marginTop: &apos;20px&apos; }}&gt;
+      &lt;h3&gt;This is a Content Area&lt;/h3&gt;
+      &lt;p&gt;It doesn&apos;t care about the theme, but its child does!&lt;/p&gt;
+      &lt;ThemeButton /&gt; {/* Render ThemeButton, no &apos;theme&apos; prop passed */}
+    &lt;/div&gt;
+  );
+}
+export default ContentArea;
+</code></pre>
+        </li>
+        <li>
+          <strong
+            >Set up <code>ThemeContext.Provider</code> in
+            <code>App.jsx</code>:</strong
+          >
+          <p>
+            <code>App.jsx</code> will manage the actual <code>theme</code> state
+            and provide it through the <code>Provider</code>. It will also have
+            a button to toggle the theme.
+          </p>
+          <pre><code>// src/App.jsx
+
+import { useState } from 'react';
+import ThemeContext from './contexts/ThemeContext'; // Import the Context object
+import ContentArea from './components/ContentArea'; // Import the intermediate component
+
+function App() {
+  const [theme, setTheme] = useState('light'); // State to manage the theme
+
+  const toggleTheme = () => {
+    setTheme((prevTheme) => (prevTheme === 'light' ? 'dark' : 'light'));
+  };
+
+  return (
+    // Provide the 'theme' state to the entire context tree
+    &lt;ThemeContext.Provider value={theme}&gt;
+      &lt;div
+        style={{
+          padding: &apos;20px&apos;,
+          background: theme === &apos;dark&apos; ? &apos;#333&apos; : &apos;#fff&apos;,
+          color: theme === &apos;dark&apos; ? &apos;#fff&apos; : &apos;#333&apos;,
+          minHeight: &apos;100vh&apos;,
+        }}&gt;
+        &lt;h1&gt;Context API Example: Theme Toggle&lt;/h1&gt;
+        &lt;button
+          onClick={toggleTheme}
+          style={{ marginBottom: &apos;20px&apos;, padding: &apos;10px&apos; }}&gt;
+          Toggle Theme
+        &lt;/button&gt;
+        &lt;ContentArea /&gt;
+        {/* ContentArea (and its children) can now consume ThemeContext */}
+      &lt;/div&gt;
+    &lt;/ThemeContext.Provider&gt;
+  );
+}
+
+export default App;
+</code></pre>
+        </li>
+      </ol>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Your Turn:</h2>
+
+      <ol>
+        <li><strong>Create a new React project</strong>.</li>
+        <li>
+          <strong>Create <code>src/contexts/ThemeContext.js</code></strong> as
+          shown.
+        </li>
+        <li>
+          <strong>
+            Create <code>src/components/ThemeButton.jsx</code> and
+            <code>src/components/ContentArea.jsx</code>
+          </strong>
+          as shown.
+        </li>
+        <li>
+          <strong>Modify your <code>src/App.jsx</code></strong> to manage the
+          <code>theme</code> state, provide it via
+          <code>ThemeContext.Provider</code>, and render
+          <code>ContentArea</code>.
+        </li>
+        <li>
+          <strong>Run your app</strong> (<code>npm run dev</code>) and test the
+          "Toggle Theme" button. Observe how <code>ThemeButton</code> updates,
+          even though the <code>theme</code> prop is no longer passed through
+          <code>ContentArea</code>.
+        </li>
+        <li>
+          <strong>Use React DevTools:</strong> Select
+          <code>ThemeButton</code> in the Components tab. Notice that
+          <code>theme</code> is not listed under "props" but is available via
+          "Context". Observe how <code>ContentArea</code> does not receive the
+          <code>theme</code> prop.
+        </li>
+      </ol>
+      <p>
+        You've now successfully used the Context API to share state across
+        components, directly solving the problem of prop drilling for global
+        settings like themes!
+      </p>
+    </div>
+  </body>
+</html>

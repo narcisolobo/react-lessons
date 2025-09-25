@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Extracting URL Parameters with useParams</title>
+    <link rel="stylesheet" href="../../../css/pico.amber.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Extracting URL Parameters with <code>useParams</code></h1>
+      <p>
+        Goal: Learn how to access and use the dynamic values extracted from the
+        URL segments within your components using the
+        <code>useParams</code> hook.
+      </p>
+
+      <h2>Introduction: Knowing Which Product is Which!</h2>
+      <p>
+        In the last lesson, you successfully set up a dynamic route that allows
+        your <code>ProductDetails</code> component to render for any URL like
+        <code>/products/1</code>, <code>/products/2</code>, or even
+        <code>/products/super-gizmo</code>. That's powerful!
+      </p>
+
+      <p>
+        However, your <code>ProductDetails</code> component currently just
+        displays a generic "This is the page for a specific product." It doesn't
+        actually know which product it's supposed to be showing. To make this
+        page truly useful, we need to extract the dynamic part of the URL (like
+        "1" or "super-gizmo") and use it to display the correct content.
+      </p>
+
+      <p>This is where React Router's <code>useParams</code> hook comes in.</p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Understanding the <code>useParams</code> Hook</h2>
+      <p>
+        The <code>useParams</code> hook allows your component to read the
+        dynamic segments from the current URL. It's a fundamental tool for
+        building detail pages in your SPAs.
+      </p>
+
+      <p>
+        <strong>How <code>useParams</code> Works:</strong>
+      </p>
+
+      <ul>
+        <li>
+          When you call <code>useParams()</code> inside a component that's
+          rendered by a dynamic <code>Route</code> (like our
+          <code
+            >&lt;Route path=&quot;:productId&quot; element={&lt;ProductDetails
+            /&gt;} /&gt;</code
+          >), it returns an <strong>object</strong>.
+        </li>
+        <li>
+          This object contains <strong>key-value pairs.</strong>
+          <ul>
+            <li>
+              The key is the name you gave to your dynamic segment in the
+              <code>Route</code>'s path (e.g., <code>productId</code> from
+              <code>:productId</code>).
+            </li>
+            <li>
+              The <strong>value</strong> is the actual segment extracted from
+              the current URL.
+            </li>
+          </ul>
+        </li>
+      </ul>
+      <p>
+        For instance, if the current URL in your browser is
+        <code>/products/123</code>, and your Route's path is
+        "<code>:productId</code>", then calling <code>useParams()</code> inside
+        the component rendered by that route will return an object like
+        <code> { productId: "123" } </code>.
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Step 1: Accessing Parameters in <code>ProductDetails.jsx</code></h2>
+      <p>
+        There are a couple of ways to access the parameters from the object
+        returned by <code>useParams()</code>. You're likely already familiar
+        with the first one from your JavaScript fundamentals:
+      </p>
+
+      <ol>
+        <li>
+          <strong>Using Destructuring (Common Practice):</strong>
+          <p>
+            This is the most common and often preferred way to get specific
+            parameters because it's concise and directly gives you a variable
+            with the parameter's name.
+          </p>
+          <pre><code>const { productId } = useParams(); // Destructures productId from the object returned by useParams()</code></pre>
+          <p>
+            If your route had multiple dynamic segments (e.g.,
+            <code>/users/:userId/posts/:postId</code>), you could destructure
+            both: <code>const { userId, postId } = useParams();</code>.
+          </p>
+        </li>
+        <li>
+          <strong>Accessing Without Destructuring (Alternative):</strong>
+          <p>
+            You can also get the full object returned by
+            <code>useParams()</code> and then access its properties using dot
+            notation, just like any other object:
+          </p>
+          <pre><code>const params = useParams(); // params will be an object like { productId: "123" }
+const productId = params.productId; // Access the property</code></pre>
+          <p>
+            Both methods achieve the same result. Destructuring is generally
+            preferred for readability and brevity in React.
+          </p>
+        </li>
+      </ol>
+      <p>
+        Now, let's use useParams in your src/pages/ProductDetails.jsx to display
+        the dynamic ID:
+      </p>
+      <pre><code>// src/pages/ProductDetails.jsx (updated)
+import { useParams } from 'react-router'; // NEW: Import useParams
+
+function ProductDetails() {
+  const { productId } = useParams(); // Get the value of the :productId segment from the URL
+
+  return (
+    &lt;section&gt;
+      &lt;h1&gt;Product Details&lt;/h1&gt;
+      &lt;p&gt;This is the page for Product ID: &lt;strong&gt;{productId}&lt;/strong&gt;.&lt;/p&gt;
+    &lt;/section&gt;
+  );
+}
+
+export default ProductDetails;</code></pre>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Step 2: Test Your Dynamic Pages!</h2>
+      <p>
+        Now that <code>ProductDetails</code> is accessing the
+        <code>productId</code> from the URL, let's see it in action!
+      </p>
+
+      <ol>
+        <li><strong>Run your app</strong> (<code>npm run dev</code>).</li>
+        <li>
+          <strong>Navigate to the "Products" page</strong> (e.g., via your
+          navbar).
+        </li>
+        <li>
+          <strong>Click on different product links</strong> (e.g., "Gizmo Model
+          100", "Gizmo Pro 2000").
+          <ul>
+            <li>
+              You should now see the specific <code>productId</code> displayed
+              on the "Product Details" page for each link you click!
+            </li>
+          </ul>
+        </li>
+      </ol>
+
+      <h3>What's Next? (Connecting to Real Data)</h3>
+      <p>
+        You've successfully extracted a dynamic ID from the URL! In a
+        real-world, full-stack application, this <code>productId</code> (e.g.,
+        "100" from <code>/products/100</code>) would be essential. It's the
+        unique identifier you would use to:
+      </p>
+
+      <ul>
+        <li>
+          Make an <strong>API call</strong> to your backend server (e.g.,
+          <code>GET /api/products/100</code>).
+        </li>
+        <li>
+          Query a database on the server side to retrieve all the specific
+          details (name, price, image, description, etc.) for
+          <em>that particular product.</em>
+        </li>
+        <li>
+          Once the data is fetched, you would then display it dynamically within
+          your <code>ProductDetails</code> component. You'll learn about making
+          API calls in upcoming lessons!
+        </li>
+      </ul>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Your Turn:</h2>
+
+      <ul>
+        <li>
+          Update your <code>src/pages/ProductDetails.jsx</code> to import
+          <code>useParams</code> and use it to display the
+          <code>productId</code> from the URL.
+        </li>
+        <li>
+          Test your dynamic product links thoroughly, ensuring the correct ID is
+          displayed for each.
+        </li>
+      </ul>
+      <p>
+        You now have a powerful way to create flexible detail pages in your
+        React applications!
+      </p>
+    </div>
+  </body>
+</html>

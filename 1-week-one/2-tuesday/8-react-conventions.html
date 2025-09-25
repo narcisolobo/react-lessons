@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Conventions in React</title>
+  </head>
+  <body>
+    <h1>📘 Conventions in React</h1>
+    <p>
+      <strong>Goal:</strong> Learn the common naming, file organization, and
+      code structure conventions used in React to write clear, scalable, and
+      maintainable code.
+    </p>
+
+    <h2>📘 Intro</h2>
+    <p>
+      When working with React, it's important to follow a set of conventions
+      that help keep your code organized, readable, and easy to scale. Just like
+      grammar rules in a language, React conventions guide how you name,
+      structure, and reuse your components.
+    </p>
+    <p>
+      In this lesson, you'll learn best practices around naming components,
+      organizing project files, exporting and importing code, and writing clean
+      return statements.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🔤 1. Component Naming</h2>
+    <ul>
+      <li>
+        Use <strong>PascalCase</strong>: <code>InfoCard</code>, not
+        <code>infocard</code> or <code>info_card</code>
+      </li>
+      <li>Components must start with a capital letter</li>
+      <li>
+        Filenames usually match component names: <code>InfoCard.jsx</code>
+      </li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>📁 2. Project Structure (Early Stage)</h2>
+    <p>
+      As your app grows, you’ll want to keep components in their own folder:
+    </p>
+    <pre><code>my-first-react-app/
+├── src/
+│   ├── components/
+│   │   └── InfoCard.jsx
+│   ├── App.jsx
+│   └── main.jsx
+</code></pre>
+
+    <p>
+      We’ll discuss some of these default files and directories in a later
+      lesson.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>📤 3. Exporting and Importing Components</h2>
+    <p>
+      Each component should use <code>export default</code> so it can be reused
+      in other files.
+    </p>
+    <p>Example:</p>
+    <pre><code>// InfoCard.jsx
+function InfoCard() {
+  return (
+    &lt;div className="card"&gt;
+      &lt;h2&gt;Reusable Component&lt;/h2&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default InfoCard;
+</code></pre>
+
+    <p>Then import it into <code>App.jsx</code> like this:</p>
+    <pre><code>import InfoCard from './components/InfoCard';</code></pre>
+
+    <p>You can omit the <code>.jsx</code> extension when importing.</p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🧼 4. Clean Return Structure</h2>
+    <p>
+      React components must return a <strong>single parent element</strong>.
+      That can be a <code>&lt;div&gt;</code> or a special wrapper called a
+      <strong>fragment</strong>.
+    </p>
+
+    <pre><code>function MyComponent() {
+  return (
+    &lt;&gt;
+      &lt;Header /&gt;
+      &lt;Main /&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+
+    <p>
+      Fragments use <code>&lt;&gt;&lt;/&gt;</code> instead of a
+      <code>&lt;div&gt;</code>, and they do <strong>not</strong> add an extra
+      element to the HTML.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🔁 5. Reusability Mindset</h2>
+    <p>
+      Each component should focus on a single piece of UI. If it gets too long
+      or tries to do too many things, split it into smaller components.
+    </p>
+    <p>
+      Don’t be afraid to create lots of components — that’s how React works
+      best!
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🧪 Your Turn</h2>
+    <p>
+      Refactor your existing app so that the <code>InfoCard</code> component
+      lives in its own file:
+    </p>
+    <ol>
+      <li>Create a new folder: <code>src/components</code></li>
+      <li>
+        Move your <code>InfoCard</code> component into a new file:
+        <code>InfoCard.jsx</code>
+      </li>
+      <li>Add <code>export default InfoCard</code> to the end of the file</li>
+      <li>
+        In <code>App.jsx</code>, remove the <code>InfoCard</code> function and
+        import it instead:
+      </li>
+    </ol>
+
+    <pre><code>import InfoCard from './components/InfoCard';</code></pre>
+
+    <p>Test your app — it should work exactly the same!</p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>✅ Recap</h2>
+    <ul>
+      <li>Use PascalCase for component names and filenames</li>
+      <li>Start each component with a capital letter</li>
+      <li>Export components using <code>export default</code></li>
+      <li>Wrap your JSX return in a single parent element or fragment</li>
+      <li>Keep your components small and focused</li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>📚 Optional Further Reading</h2>
+    <ul>
+      <li>
+        <a href="https://react.dev/learn/your-first-component" target="_blank"
+          >React Docs: Your First Component</a
+        >
+      </li>
+      <li>
+        <a href="https://reactjs.org/docs/jsx-in-depth.html" target="_blank"
+          >React Docs: JSX In Depth</a
+        >
+      </li>
+      <li>
+        <a
+          href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/export"
+          target="_blank"
+          >MDN: export</a
+        >
+      </li>
+      <li>
+        <a
+          href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules"
+          target="_blank"
+          >MDN: JavaScript Modules</a
+        >
+      </li>
+    </ul>
+  </body>
+</html>

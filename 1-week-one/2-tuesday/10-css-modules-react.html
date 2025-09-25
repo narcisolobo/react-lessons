@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Styling in React with CSS Modules</title>
+  </head>
+  <body>
+    <h1>🧶 Styling in React with CSS Modules</h1>
+    <p>
+      <strong>Goal:</strong> Learn how to use CSS Modules in React to apply
+      scoped styles to individual components and avoid global style conflicts.
+    </p>
+
+    <h2>📘 Intro</h2>
+    <p>
+      In plain HTML and CSS, styles can leak from one part of your app into
+      another — especially when many elements share common class names. React
+      apps can avoid this problem by using CSS Modules. This approach allows
+      each component to have its own scoped styles, meaning your designs stay
+      predictable and conflict-free.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🎨 What Are CSS Modules?</h2>
+    <p>
+      CSS Modules let you write regular CSS, but scope it to a specific
+      component. This means class names won't accidentally clash with styles
+      from other components.
+    </p>
+
+    <p>
+      Instead of one big global stylesheet, each component can have its own CSS
+      file:
+    </p>
+    <pre><code>ProfileCard.jsx
+ProfileCard.module.css</code></pre>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🛠 How to Use a CSS Module</h2>
+    <p>
+      Create a CSS file with the name <code>ComponentName.module.css</code>. For
+      example:
+    </p>
+    <pre><code>/* ProfileCard.module.css */
+.card {
+  border: 2px solid #ccc;
+  padding: 1rem;
+  border-radius: 8px;
+}</code></pre>
+
+    <p>Then import it in your component file:</p>
+    <pre><code>import styles from './ProfileCard.module.css';
+
+function ProfileCard() {
+  return &lt;div className={styles.card}&gt;...&lt;/div&gt;;
+}</code></pre>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>📛 Hyphenated Class Names</h2>
+    <p>
+      If your CSS class name has a hyphen (e.g. <code>.card-title</code>), you
+      must use square bracket notation to access it:
+    </p>
+    <pre><code>&lt;h2 className=&#123;styles["card-title"]&#125;&gt;Ada Lovelace&lt;/h2&gt;</code></pre>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>✅ Recap</h2>
+    <ul>
+      <li>CSS Modules let you scope styles to individual components</li>
+      <li>
+        Import the module as <code>styles</code> and use
+        <code>styles.className</code>
+      </li>
+      <li>Use square brackets for hyphenated class names</li>
+      <li>Great for avoiding global style collisions</li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🧪 Your Turn</h2>
+
+    <h3>1. Style Your Existing Component</h3>
+    <p>
+      Create a <code>ProfileCard.module.css</code> file and add styles like:
+    </p>
+    <pre><code>.card {
+  border: 2px solid #ccc;
+  padding: 1rem;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+}</code></pre>
+
+    <h3>2. Add a Styled Title</h3>
+    <pre><code>.title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #333;
+}</code></pre>
+
+    <h3>3. Style the Image</h3>
+    <p>Make your image round and cute:</p>
+    <pre><code>.avatar {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  object-fit: cover;
+}</code></pre>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>📚 Optional Further Reading</h2>
+    <ul>
+      <li>
+        <a
+          href="https://react.dev/learn/styling-your-components"
+          target="_blank"
+          >React Docs: Styling Your Components</a
+        >
+      </li>
+      <li>
+        <a href="https://vitejs.dev/guide/features.html#css" target="_blank"
+          >Vite Docs: CSS Features</a
+        >
+      </li>
+      <li>
+        <a
+          href="https://developer.mozilla.org/en-US/docs/Web/CSS"
+          target="_blank"
+          >MDN Web Docs: CSS Reference</a
+        >
+      </li>
+    </ul>
+  </body>
+</html>

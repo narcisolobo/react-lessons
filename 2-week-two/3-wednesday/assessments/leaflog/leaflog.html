@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Assessment: LeafLog - Your Personal Plant Care Planter!</title>
+    <link rel="stylesheet" href="../../../../../css/pico.amber.min.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Assessment: LeafLog - Your Personal Plant Care Planter!</h1>
+      <div
+        style="
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+          gap: 2rem;
+          margin-block: 2rem;
+        ">
+        <figure>
+          <img
+            src="./leaflog-files/leaflog-all-plants.png"
+            alt="LeafLog - All Plants"
+            style="display: block; width: 100%" />
+          <figcaption>LeafLog - All plants</figcaption>
+        </figure>
+        <figure>
+          <img
+            src="./leaflog-files/leaflog-unwatered-only.png"
+            alt="LeafLog - Unwatered Plants"
+            style="display: block; width: 100%" />
+          <figcaption>LeafLog - Unwatered plants</figcaption>
+        </figure>
+        <figure>
+          <img
+            src="./leaflog-files/leaflog-validations.png"
+            alt="LeafLog - Validations"
+            style="display: block; width: 100%" />
+          <figcaption>LeafLog - Validations</figcaption>
+        </figure>
+        <figure>
+          <img
+            src="./leaflog-files/leaflog-empty.png"
+            alt="LeafLog - no plants"
+            style="display: block; width: 100%" />
+          <figcaption>LeafLog - no plants</figcaption>
+        </figure>
+      </div>
+      <hr style="border-top: 1px solid darkgray" />
+      <p>
+        Welcome to your next significant React challenge! You've successfully
+        navigated the complexities of state, props, component composition, list
+        rendering, conditional rendering, and interactive lists. Now, it's time
+        to build a personal plant care tracker.
+      </p>
+
+      <p>
+        <strong>This is your assessment for Intro to React</strong>. Your task
+        is to create <strong>LeafLog</strong>, an application that allows users
+        to manage their plants, as depicted in the screenshots above. This
+        assessment will test your mastery of component structure, state
+        management, list rendering, conditional rendering, and data interaction
+        from the past two weeks.
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+      <h2>Assessment Rules & Guidelines:</h2>
+      <ul>
+        <li>
+          <strong>Time Limit:</strong> You have 5 hours to complete this
+          assessment.
+        </li>
+
+        <li>
+          <strong>Requirements for Passing:</strong> A score of
+          <strong> 75% (9 out of 12 points) </strong> or higher is required to
+          pass this assessment.
+        </li>
+
+        <li>
+          <strong>Open-Book Assessment - What You ARE Allowed To Do:</strong>
+
+          <ul>
+            <li>
+              Refer to all class materials, slides, notes, and past assignments.
+            </li>
+            <li>
+              Use online resources (e.g., MDN, W3Schools, Stack Overflow).
+            </li>
+            <li>Look up syntax, examples, and documentation.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>What You are NOT Allowed To Do:</strong>
+
+          <ul>
+            <li>Ask other students for help.</li>
+            <li>Collaborate with your classmates.</li>
+            <li>
+              Use AI tools like ChatGPT, Google Gemini, or GitHub Copilot.
+            </li>
+          </ul>
+        </li>
+
+        <li>
+          <strong>Important Advice for Your Success:</strong>
+          <ul>
+            <li>
+              <strong>Take a deep breath</strong> — you&rsquo;ve been learning
+              and practicing these skills every day. You know more than you
+              think!
+            </li>
+            <li>
+              If a particular feature is slowing you down significantly,
+              <strong>skip it</strong>
+              and come back to it later. Sometimes, working on another feature
+              can give you new insight or help you debug a previous one. Focus
+              on getting the core functionality working first.
+            </li>
+            <li>
+              <strong>Remember:</strong> You can ask your instructors for help
+              if you get stuck. We can&rsquo;t give you the answers, but we can
+              <strong> point you in the right direction </strong>. There&rsquo;s
+              no penalty for asking a question. You&rsquo;ve got this.
+            </li>
+            <li>
+              <strong>Check the Rubric</strong>: Before you submit your
+              assessment, take a moment to
+              <strong>review the rubric page carefully</strong>. Use it as a
+              checklist to ensure you've addressed all requirements and best
+              practices. This will help you catch any last-minute details!
+            </li>
+          </ul>
+        </li>
+      </ul>
+      <hr style="border-top: 1px solid darkgray" />
+      <h2>Important Note on Styling:</h2>
+      <p>
+        This assignment is focused on
+        <strong> React functionality and component architecture </strong>, not
+        CSS styling. You are
+        <strong>
+          not required to match the visual design of the screenshots exactly </strong
+        >. Your primary goal is to make the app functional and readable,
+        demonstrating your mastery of the React concepts.
+      </p>
+
+      <p>
+        You are free to do as much or as little styling as you are comfortable
+        with, and to style the project to your own aesthetics. This is not a
+        styling challenge!
+      </p>
+
+      <p>
+        Here are some approaches you could take for styling, based on what
+        you've learned:
+      </p>
+
+      <ul>
+        <li>
+          <strong>Global CSS file:</strong> Using <code>index.css</code> or
+          <code>App.css</code> to define styles.
+        </li>
+        <li>
+          <strong>Inline style props:</strong> Using
+          <code>style={{backgroundColor: &apos;blue&apos;}}</code> directly in
+          your JSX.
+        </li>
+        <li>
+          <strong>CSS Modules:</strong> If you prefer, using
+          <code>.module.css</code> files for scoped styles.
+        </li>
+        <li>
+          <strong>Bootstrap:</strong> You can link to Bootstrap via a CDN in the
+          <code> &lt;head&gt; </code> of your <code>index.html</code> file to
+          get quick styling.
+        </li>
+      </ul>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h3>Getting Started:</h3>
+      <ol>
+        <li>
+          <strong>Start a New React Project:</strong> If you haven't already,
+          create a fresh React project using Vite:
+          <pre><code>npm create vite@latest leaflog
+cd leaflog
+npm install
+npm run dev</code></pre>
+        </li>
+        <li>
+          <strong>Initial Plant Data:</strong>
+
+          <ul>
+            <li>
+              Your LeafLog app should start with an
+              <strong>empty</strong> list of plants. Your main application
+              component (e.g., <code>App.jsx</code> or a new
+              <code>LeafLog.jsx</code>) should initialize its
+              <code>plants</code> state as an empty array:
+              <code>const [plants, setPlants] = useState([]);</code>.
+            </li>
+            <li>All plants will be added by the user through your form.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Prepare Icons:</strong>
+
+          <ul>
+            <li>
+              <strong>
+                You will be provided with a zip file containing the screenshots
+                and the necessary icon SVG file
+                (<code>sprout.svg</code>)</strong
+              >.
+            </li>
+            <li>Extract this zip file.</li>
+            <li>
+              Place the <code>sprout.svg</code> file into your
+              <code>src/assets</code> folder (or wherever you prefer to keep
+              static assets).
+            </li>
+            <li>
+              <strong>Hint for Usage:</strong> To use this SVG as the
+              <code>src</code> for an <code>&lt;img&gt;</code> tag within your
+              React component, you'll need to import them at the top of your
+              component file like any other module. Research how to import local
+              SVG or image files in a React component for use in an
+              <code>&lt;img&gt;</code> tag's <code>src</code> attribute.
+            </li>
+          </ul>
+        </li>
+        <hr style="border-top: 1px solid darkgray" />
+      </ol>
+
+      <h2>LeafLog Features to Implement:</h2>
+      <p>
+        Your LeafLog app must implement all the functionalities shown in the
+        screenshots above and discussed in your lessons:
+      </p>
+
+      <ol>
+        <li>
+          <strong>Display Plants:</strong>
+
+          <ul>
+            <li>Your app should display a list of plants.</li>
+            <li>
+              Each plant should have its own card or list item showing its plant
+              type, location, a "watered" status indicator, and buttons for
+              "Mark as watered/Mark as unwatered" and "Delete plant."
+            </li>
+            <li>
+              The message "Your LeafLog is empty. Add a plant above." should be
+              displayed when the list is empty, as shown in
+              <code>leaflog-empty.png</code>.
+            </li>
+            <li>
+              Hint: Apply patterns from "Rendering Lists in React: The Power of
+              <code>.map()</code> and the <code>key</code> Prop" and
+              "Understanding Parent and Child Components."
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Add Plant:</strong>
+
+          <ul>
+            <li>
+              Include two controlled input fields: one for "<strong
+                >Plant type</strong
+              >" (text input) and one for "<strong>Location</strong>" (text
+              input). Provide an "Add Plant" button.
+            </li>
+            <li>
+              When the form is submitted, a new plant object should be added to
+              the list. Each new plant should have a unique ID, the plant type
+              and location from the inputs, and initially be
+              <code>watered: false</code>.
+            </li>
+            <li>The input fields should clear after submission.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Front-end Validations:</strong>
+          <ul>
+            <li>
+              Both the "Plant type" and "Location" fields are
+              <strong>required</strong>.
+            </li>
+            <li>
+              Both fields must have a
+              <strong>minimum length of 2 characters</strong>.
+            </li>
+            <li>
+              If validation fails (as shown in
+              <code>leaflog-validations.png</code>), display clear error
+              messages below the respective input fields. The form should
+              <strong>not</strong> add the plant if there are any validation
+              errors.
+            </li>
+            <li>
+              Hint: Refer to "Building a Moviedex: Displaying & Adding Movies"
+              for controlled forms and "Phase 3: Front-end Validations" from
+              your earlier forms assignment. Remember to manage error states,
+              conditionally render messages, and prevent submission if
+              <code>isValid</code> is <code>false</code>.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Toggle Watered Status:</strong>
+
+          <ul>
+            <li>
+              Each plant card should have a button to toggle its
+              <code>watered</code> status.
+            </li>
+            <li>
+              Clicking this button should toggle the
+              <code>watered</code> status of that specific plant (from
+              <code>true</code> to <code>false</code>, or <code>false</code> to
+              <code>true</code>).
+            </li>
+            <li>
+              The button's text should update dynamically (e.g., "Mark as
+              watered" if <code>watered: false</code>, "Mark as unwatered" if
+              <code>watered: true</code>).
+            </li>
+            <li>
+              The visual indication of a plant being watered (e.g., changing its
+              background color, a text message like "This plant has been
+              watered.") is <strong>up to you</strong>! Feel free to implement
+              the visual change in a way that best reflects your own aesthetic.
+            </li>
+            <li>
+              <strong>Hint:</strong> This is a "Lifting State Up" scenario.
+              Refer to "Interacting Upwards: Lifting State Up (Part 1 - Updating
+              Data)."
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Delete Plant:</strong>
+
+          <ul>
+            <li>Each plant card should have a "Delete plant" button.</li>
+            <li>
+              Clicking this button should permanently remove that plant from the
+              list.
+            </li>
+            <li>
+              <strong>Hint:</strong> Another "Lifting State Up" example. Refer
+              to "Interacting Upwards: Lifting State Up (Part 2 - Deleting
+              Data)."
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Filter Plants (View All / Hide Watered):</strong>
+
+          <ul>
+            <li>
+              Include a toggle switch or button that allows the user to switch
+              between:
+              <ul>
+                <li>
+                  Showing <strong>all</strong> plants (both watered and
+                  unwatered).
+                </li>
+                <li>
+                  Showing <strong>only unwatered</strong> plants (hiding watered
+                  ones).
+                </li>
+              </ul>
+            </li>
+            <li>
+              The toggle/button's label should clearly indicate its current
+              state (e.g., "View all" vs. "Show unwatered").
+            </li>
+            <li>
+              <strong>Hint:</strong> Revisit "Dynamic Display: Filtering Lists
+              with
+              <code>.filter()</code>
+              and State."
+            </li>
+          </ul>
+        </li>
+      </ol>
+
+      <hr style="border-top: 1px solid darkgray" />
+      <h2>Visual Guide:</h2>
+      <p>
+        Please refer to the screenshots above for how the finished LeafLog app
+        should generally look and function:
+      </p>
+
+      <ul>
+        <li>
+          <code>leaflog-all-plants.png</code>: Shows the app with all plants
+          visible and the "Hide watered" option.
+        </li>
+        <li>
+          <code>leaflog-unwatered-only.png</code>: Shows the app with only
+          unwatered plants visible and the "View all" option.
+        </li>
+        <li>
+          <code>leaflog-validations.png</code>: Demonstrates how validation
+          error messages should appear for "Plant name."
+        </li>
+        <li>
+          <code>leaflog-empty.png</code>: Shows the app's initial empty state.
+        </li>
+      </ul>
+      <hr style="border-top: 1px solid darkgray" />
+      <p>
+        <strong
+          >Good luck, future React developer! This assessment is designed to let
+          your React skills blossom!</strong
+        >
+      </p>
+    </div>
+  </body>
+</html>

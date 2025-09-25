@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TanStack Query - Managing Server State</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>TanStack Query - Managing Server State</h1>
+      <p>
+        <strong>Goal:</strong> Understand the unique challenges of managing
+        "server state" in React, and learn how TanStack Query simplifies data
+        fetching, caching, and synchronization, vastly reducing
+        <code>useEffect</code> boilerplate.
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Introduction: Beyond Basic Data Fetching</h2>
+      <p>
+        You've mastered fetching data from APIs using <code>useEffect</code> and
+        <code>fetch</code> (or <code>axios</code>), complete with handling
+        loading and error states. That's a fundamental skill! However,
+        real-world applications often face more complex challenges when dealing
+        with data that lives on a server:
+      </p>
+
+      <ul>
+        <li>
+          <strong>Caching:</strong> How do you avoid refetching the same data
+          repeatedly?
+        </li>
+        <li>
+          <strong>Refetching:</strong> When should you automatically refetch
+          data (e.g., when the user re-focuses the tab, or after a data
+          mutation)?
+        </li>
+        <li>
+          <strong>Synchronization:</strong> How do you ensure your UI reflects
+          the latest data on the server without manual intervention?
+        </li>
+        <li>
+          <strong>Deduping Requests:</strong> How do you prevent multiple
+          identical requests for the same data simultaneously?
+        </li>
+        <li>
+          <strong>Loading & Error Boilerplate:</strong> Even with
+          <code>useEffect</code>, you're still managing <code>isLoading</code>,
+          <code>error</code>, and <code>data</code> states for every fetch.
+        </li>
+      </ul>
+      <p>
+        While <code>useEffect</code> is a powerful primitive, it's not designed
+        to be a data fetching library. This is where specialized tools like
+        <strong>TanStack Query</strong> (formerly React Query) come in. TanStack
+        Query is a robust library for managing what's often called "<strong
+          >server state</strong
+        >."
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h3>Server State vs. Client State</h3>
+      <p>It's important to understand the distinction:</p>
+
+      <ul>
+        <li>
+          <strong>Client State:</strong> Data that lives entirely in your React
+          application's memory. You control it directly with
+          <code>useState</code>, <code>useReducer</code>, or Context (e.g., a
+          counter value, a form's input values, a theme setting, whether a modal
+          is open). This data is typically lost when the page refreshes unless
+          explicitly persisted.
+        </li>
+        <li>
+          <strong>Server State:</strong> Data that lives on a remote server. You
+          don't "own" it directly. You can only read it (fetch) or modify it
+          (mutate) via API calls. This data is persistent, often asynchronous,
+          and shared by many users.
+        </li>
+      </ul>
+      <p>
+        TanStack Query is designed specifically to handle the complexities of
+        server state, bridging the gap between your React components and your
+        API.
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>What Problems Does TanStack Query Solve?</h2>
+      <p>
+        TanStack Query (TQ) simplifies server state management dramatically:
+      </p>
+
+      <ul>
+        <li>
+          <strong>Eliminates <code>useEffect</code> Boilerplate:</strong> TQ
+          handles <code>isLoading</code>, <code>isError</code>,
+          <code>error</code>, and <code>data</code> states automatically,
+          drastically reducing the amount of <code>useEffect</code> code you
+          need to write for data fetching.
+        </li>
+        <li>
+          <strong>Powerful Caching:</strong> It automatically caches fetched
+          data, so your app feels faster. It dedupes identical requests and
+          serves cached data instantly while refreshing in the background.
+        </li>
+        <li>
+          <strong>Automatic Background Refetching:</strong> TQ can automatically
+          refetch data when:
+          <ul>
+            <li>The window is re-focused.</li>
+            <li>The network reconnects.</li>
+            <li>The query is mounted or remounted.</li>
+            <li>You explicitly trigger a refetch.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Stale-While-Revalidate:</strong> It uses a common pattern
+          where it immediately shows cached data (if available) but then
+          refetches in the background to ensure it's up-to-date.
+        </li>
+        <li>
+          <strong>Optimistic Updates (Advanced):</strong> Allows you to update
+          the UI before a server response (e.g., marking a todo as complete
+          instantly) and then rollback if the server operation fails. This is a
+          powerful UX feature.
+        </li>
+      </ul>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Core Concepts of TanStack Query</h2>
+      <ol>
+        <li>
+          <code>QueryClientProvider</code>:
+
+          <ul>
+            <li>
+              This component wraps your entire application (or the part that
+              needs to use TQ hooks).
+            </li>
+            <li>
+              It provides the "Query Client" instance to all components in its
+              tree, making TQ hooks available.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong><code>useQuery()</code> Hook</strong>:
+
+          <ul>
+            <li>
+              This is the primary hook for fetching data. It's the replacement
+              for much of your <code>useEffect</code> data-fetching logic.
+            </li>
+
+            <li>
+              It takes two main arguments:
+
+              <ul>
+                <li>
+                  <strong><code>queryKey</code> (Array):</strong> A unique key
+                  (an array of strings or other serializable values) that
+                  TanStack Query uses to identify and cache your data. If the
+                  <code>queryKey</code> changes, TQ knows it's a new query and
+                  will refetch.
+                </li>
+                <li>
+                  <strong><code>queryFn</code> (Function):</strong> An
+                  asynchronous function that performs the actual data fetching
+                  (e.g., using <code>fetch</code> or <code>axios</code>) and
+                  must return a Promise.
+                </li>
+              </ul>
+            </li>
+            <li>It returns an object containing powerful properties like:</li>
+
+            <ul>
+              <li><code>data</code>: The fetched data.</li>
+              <li>
+                <code>isLoading</code> / <code>isFetching</code>: Booleans to
+                indicate loading status.
+              </li>
+              <li><code>isError</code>: Boolean to indicate an error.</li>
+              <li><code>error</code>: The error object.</li>
+              <li>...and many more.</li>
+            </ul>
+          </ul>
+        </li>
+      </ol>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Basic Implementation Example: Pokémon List with TanStack Query</h2>
+      <p>Let's refactor our PokemonList component to use TanStack Query.</p>
+
+      <ol>
+        <li>
+          <strong>Installation:</strong>
+          <p>First, install TanStack Query:</p>
+          <pre><code>npm install @tanstack/react-query</code></pre>
+        </li>
+        <li>
+          <strong
+            >Set up <code>QueryClientProvider</code> in
+            <code>App.jsx</code>:</strong
+          >
+          <p>
+            You'll need to create a <code>QueryClient</code> instance and
+            provide it to your application.
+          </p>
+          <pre><code>// src/App.jsx (updated)
+
+import {
+  QueryClient, // NEW: Import QueryClient
+  QueryClientProvider, // NEW: Import QueryClientProvider
+} from '@tanstack/react-query';
+import PokemonList from './components/PokemonList'; // Your PokemonList component
+
+// Create a client (typically outside your component)
+const queryClient = new QueryClient();
+
+function App() {
+  return (
+    // Provide the client to your app
+    &lt;QueryClientProvider client={queryClient}&gt;
+      &lt;div style={{ padding: &apos;20px&apos; }}&gt;
+        &lt;h1&gt;My Pok&eacute;dex (with TanStack Query!)&lt;/h1&gt;
+        &lt;PokemonList /&gt;
+      &lt;/div&gt;
+    &lt;/QueryClientProvider&gt;
+  );
+}
+
+export default App;</code></pre>
+        </li>
+        <li>
+          <strong
+            >Refactor <code>PokemonList.jsx</code> to use
+            <code>useQuery()</code>:</strong
+          >
+          <p>
+            Notice how much simpler the <code>PokemonList</code> component
+            becomes! <code>isLoading</code>, <code>error</code>, and
+            <code>data</code> management are now handled automatically.
+          </p>
+          <pre><code>// src/components/PokemonList.jsx (refactored using useQuery)
+
+import { useQuery } from '@tanstack/react-query'; // NEW: Import useQuery
+// You no longer need useState, useEffect imports for managing data/loading/error directly here
+
+function PokemonList() {
+  // Define your query:
+  // queryKey: ['pokemonList'] - unique identifier for this data
+  // queryFn: an async function that fetches the data
+  const { data, isLoading, isError, error } = useQuery({
+    queryKey: ['pokemonList'],
+    queryFn: async () => {
+      const response = await fetch(
+        'https://pokeapi.co/api/v2/pokemon?limit=20'
+      );
+      if (!response.ok) {
+        throw new Error(
+          `Failed to fetch Pokémon data: HTTP status ${response.status}`
+        );
+      }
+      const jsonData = await response.json();
+      return jsonData.results; // Return the actual data
+    },
+  });
+
+  // --- Rendering Logic (much cleaner!) ---
+  if (isLoading) {
+    return &lt;p&gt;Loading Pok&eacute;mon data with TanStack Query...&lt;/p&gt;;
+  }
+
+  if (isError) {
+    return &lt;p style={{ color: &apos;red&apos; }}&gt;Error: {error.message}&lt;/p&gt;;
+  }
+
+  // If not loading and no error, data is available
+  return (
+    &lt;div&gt;
+      &lt;h2&gt;First 20 Pok&eacute;mon:&lt;/h2&gt;
+      {data.length === 0 ? (
+        &lt;p&gt;
+          No Pok&eacute;mon loaded. This should not happen if fetch was successful.
+        &lt;/p&gt;
+      ) : (
+        &lt;ul&gt;
+          {data.map((p) =&gt; (
+            &lt;li key={p.name}&gt;{p.name}&lt;/li&gt;
+          ))}
+        &lt;/ul&gt;
+      )}
+    &lt;/div&gt;
+  );
+}
+
+export default PokemonList;
+</code></pre>
+        </li>
+      </ol>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Your Turn:</h2>
+      <ol>
+        <li>Set up a new React project (or use an existing one).</li>
+        <li>Install <code>@tanstack/react-query</code>.</li>
+        <li>
+          Update your <code>App.jsx</code> to include
+          <code>QueryClientProvider</code> as shown.
+        </li>
+        <li>
+          Refactor your <code>PokemonList.jsx</code> component (or create a new
+          one) to use the <code>useQuery</code> hook for fetching Pokémon data.
+        </li>
+        <li>
+          Run your app (<code>npm run dev</code>) and observe how TanStack Query
+          automatically manages the loading and error states for you.
+        </li>
+        <li>
+          Experiment:
+          <ul>
+            <li>
+              Open DevTools -> Network tab. Refresh the page. See the request.
+              Refresh again quickly; TQ might serve from cache.
+            </li>
+            <li>
+              Go to a different browser tab, then come back to your app. TQ
+              might refetch in the background.
+            </li>
+          </ul>
+        </li>
+      </ol>
+      <p>
+        TanStack Query is a powerful library that handles a lot of the
+        complexity of "server state" management, allowing you to focus more on
+        your UI and application logic.
+      </p>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Your First Stateful Component</title>
+</head>
+<body>
+  <h1>Your First Stateful Component</h1>
+
+  <p><strong>Goal: </strong>Learn how to create a simple React component that uses state to remember and update a value.</p>
+
+  <h2>📘 Intro</h2>
+  <p>
+    This lesson builds on your basic understanding of React components. Now, we have state—
+    which lets your components remember information and update their UI as users interact with them.
+  </p>
+  <p>
+    You’ll create a simple counter component that increments when a button is clicked. This is your
+    first hands-on look at state in React.
+  </p>
+
+  <p>A basic counter in <code>App.jsx</code> that increments when a button is clicked:</p>
+  <pre><code>import &#123; useState &#125; from "react";
+
+function App() &#123;
+  const [count, setCount] = useState(0);
+
+  const handleClick = () =&gt; &#123;
+    setCount(count + 1);
+  &#125;;
+
+  return (
+    &lt;div&gt;
+      &lt;p&gt;You clicked &#123;count&#125; times&lt;/p&gt;
+      &lt;button onClick=&#123;handleClick&#125;&gt;Click me&lt;/button&gt;
+    &lt;/div&gt;
+  );
+&#125;
+</code></pre>
+
+  <h2>🧠 Key Concepts</h2>
+  <ul>
+    <li>
+      <code>useState</code> returns a <strong>pair</strong>:
+      <ul>
+        <li>The current value (you can think of it like a <em>getter</em>)</li>
+        <li>A function to update the value (like a <em>setter</em>)</li>
+      </ul>
+    </li>
+    <li>
+      If you’ve used object-oriented programming, you can think of them <em>loosely</em> like a getter and setter — but in React, they’re just two values returned from a function.
+    </li>
+    <li>You must use the setter function — you can't update the state variable directly</li>
+    <li>Calling the setter function triggers a re-render</li>
+    <li>The state persists between renders (it's "remembered")</li>
+  </ul>
+
+  <h2>⚠️ Common Mistakes</h2>
+  <ul>
+    <li>Trying to modify the state variable directly:
+      <pre><code>// ❌ Doesn't work:
+count = count + 1;</code></pre>
+    </li>
+    <li>Forgetting to import <code>useState</code> from React</li>
+    <li>Calling your event handler instead of passing it:
+      <pre><code>// ❌ This calls the function immediately — don't do this!
+&lt;button onClick=&#123;handleClick()&#125;&gt;Click me&lt;/button&gt;
+
+// ✅ Do this instead:
+&lt;button onClick=&#123;handleClick&#125;&gt;Click me&lt;/button&gt;</code></pre>
+    </li>
+  </ul>
+
+  <h2>🔁 Recap</h2>
+  <ul>
+    <li>Import <code>useState</code> from React</li>
+    <li>Call <code>useState(initialValue)</code> to create a state variable and its setter</li>
+    <li>Use the state variable in your JSX</li>
+    <li>Call the setter function to update the value and trigger a re-render</li>
+    <li>Use state to track values that change while your app runs</li>
+  </ul>
+
+  <h2>🧪 Your Turn</h2>
+  <p>Modify your counter so it starts at a different number. Try adding a second button to decrease the count!</p>
+
+  <h2>📚 Further Reading</h2>
+  <ul>
+    <li>
+      <a href="https://react.dev/learn/state-a-components-memory" target="_blank">
+        React Docs – State: A Component's Memory
+      </a>
+    </li>
+    <li>
+      <a href="https://react.dev/reference/react/useState" target="_blank">
+        React Docs – useState API Reference
+      </a>
+    </li>
+    <li>
+      <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment" target="_blank">
+        MDN – Destructuring Assignment
+      </a>
+    </li>
+  </ul>
+</body>
+</html>

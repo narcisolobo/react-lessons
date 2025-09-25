@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>React Router: Final Boss</title>
+    <link rel="stylesheet" href="../../../css/pico.amber.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>React Router: Final Boss</h1>
+      <p>
+        <strong>Goal:</strong> Understand how <code>BrowserRouter</code> wraps
+        your application, and how its core components (<code>Routes</code>,
+        <code>Route</code>) structure your application's navigation.
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Introduction: The Router in Action (A Sneak Peek!)</h2>
+      <p>
+        In our last lesson, we discussed the "why" behind client-side routing.
+        Now, let's jump straight into seeing how React Router sets up your
+        application's navigation, starting from the very entry point of your
+        React app.
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Step 1: The Router's Root in <code>main.jsx</code></h2>
+      <p>
+        React Router's BrowserRouter is the essential component that enables all
+        routing functionality. It needs to wrap your entire application. This
+        typically happens at the very top level, usually in your
+        <code>main.jsx</code> file (the entry point where your React app is
+        first rendered into the DOM).
+      </p>
+
+      <p>
+        Take a look at this screenshot of a typical <code>main.jsx</code> file.
+        This is where <code>BrowserRouter</code> is placed:
+      </p>
+
+      <img
+        src="./images/browser-router.png"
+        alt="BrowserRouter"
+        style="display: block; margin-block: 1.5rem" />
+
+      <p>
+        As you can see, <code>BrowserRouter</code> wraps your
+        <code>App</code> component, providing the routing context to all
+        components nested inside <code>App</code>.
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Step 2: Defining Your Routes in App.jsx</h2>
+      <p>
+        With <code>BrowserRouter</code> wrapping your application, your
+        <code>App.jsx</code> file can now define the specific routes.
+        <code>App.jsx</code> will typically contain the
+        <code>Routes</code> component, which acts as the central hub for all
+        your individual route definitions.
+      </p>
+
+      <p>
+        Here's what the core of your routing might look like inside your
+        <code>App.jsx</code> file:
+      </p>
+
+      <img
+        src="./images/react-router-final-boss.png"
+        alt="Final Boss"
+        style="display: block; margin-block: 1.5rem" />
+
+      <p>
+        This screenshot gives you a glimpse into the
+        <code>Routes</code> component and how individual
+        <code>Route</code> components are nested inside it, defining your
+        application's different paths.
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>What Are We Looking At Here?</h2>
+      <p>
+        Let's break down the main "ingredients" you've seen in these screenshots
+        and understand their high-level purpose in a routing setup. These are
+        the core building blocks you'll use to map URLs to specific components
+        in your application.
+      </p>
+
+      <ol>
+        <li>
+          <strong><code>BrowserRouter</code> (The Top-Level Router):</strong>
+
+          <ul>
+            <li>
+              Think of <code>BrowserRouter</code> as the
+              <strong>enabler</strong> for all routing in your application. It's
+              the component that sets up the routing context and listens for URL
+              changes in the browser.
+            </li>
+            <li>
+              As seen in <code>main.jsx</code>, it sits at the very top of your
+              component tree, wrapping your entire application.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong><code>Routes</code> (The Route Container):</strong>
+
+          <ul>
+            <li>
+              The <code>Routes</code> component acts as a
+              <strong>container</strong> for all your individual routing
+              definitions.
+            </li>
+            <li>
+              It's like a switchboard. When the URL changes,
+              <code>Routes</code> looks through all its child
+              <code>Route</code> components and renders the first one whose path
+              matches the current browser URL.
+            </li>
+            <li>
+              You'll place all your <code>Route</code> components directly
+              inside Routes.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong><code>Route</code> (The Individual Route Definition):</strong>
+
+          <ul>
+            <li>
+              Each <code>Route</code> component defines a
+              <strong>single path</strong> in your application and what content
+              should be displayed when that path is active.
+            </li>
+            <li>
+              It takes two primary props:
+              <ul>
+                <li>
+                  <code>path</code>: This is the actual URL path you want to
+                  match (e.g., <code>/</code> for the home page,
+                  <code>/about</code> for an about page, or
+                  <code>/users/:id</code> for a dynamic user page).
+                </li>
+                <li>
+                  <code>element</code>: This is the React component (or any JSX)
+                  that React Router should render when the path matches. For
+                  example, element={<code>&lt;HomePage /&gt;</code>} means the
+                  <code>HomePage</code>
+                  component will be rendered.
+                </li>
+              </ul>
+            </li>
+            <li>
+              You'll also learn how <code>Route</code> components can be nested
+              inside one another to create hierarchical routes. More on that in
+              coming lessons!
+            </li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+  </body>
+</html>

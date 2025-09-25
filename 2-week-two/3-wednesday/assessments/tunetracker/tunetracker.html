@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Assessment: TuneTracker - Your Personal Music Tracker!</title>
+    <link rel="stylesheet" href="../../../../../css/pico.amber.min.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Assessment: TuneTracker - Your Personal Music Tracker!</h1>
+      <div
+        style="
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+          gap: 2rem;
+          margin-block: 2rem;
+        ">
+        <figure>
+          <img
+            src="./tunetracker-files/tunetracker-all-tracks.png"
+            alt="TuneTracker - All Tracks"
+            style="display: block; width: 100%" />
+          <figcaption>TuneTracker - all tracks displayed</figcaption>
+        </figure>
+        <figure>
+          <img
+            src="./tunetracker-files/tunetracker-favorite-tracks.png"
+            alt="TuneTracker - Favorite Tracks"
+            style="display: block; width: 100%" />
+          <figcaption>TuneTracker - Favorite Tracks</figcaption>
+        </figure>
+        <figure>
+          <img
+            src="./tunetracker-files/tunetracker-validations.png"
+            alt="TuneTracker - Validations"
+            style="display: block; width: 100%" />
+          <figcaption>TuneTracker - Validations</figcaption>
+        </figure>
+        <figure>
+          <img
+            src="./tunetracker-files/tunetracker-no-tracks.png"
+            alt="TuneTracker - no tracks"
+            style="display: block; width: 100%" />
+          <figcaption>TuneTracker - no tracks</figcaption>
+        </figure>
+      </div>
+      <hr style="border-top: 1px solid darkgray" />
+      <p>
+        Welcome to your next significant React challenge! You've successfully
+        navigated the complexities of state, props, component composition, list
+        rendering, conditional rendering, and interactive lists. Now, it's time
+        to build a personal music tracker.
+      </p>
+
+      <p>
+        <strong>This is your assessment for Intro to React</strong>. Your task
+        is to create <strong>TuneTracker</strong>, an application that allows
+        users to manage their music tracks, as depicted in the screenshots
+        above. This assessment will test your mastery of component structure,
+        state management, list rendering, conditional rendering, and data
+        interaction from the past two weeks.
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+      <h2>Assessment Rules & Guidelines:</h2>
+      <ul>
+        <li>
+          <strong>Time Limit:</strong> You have 5 hours to complete this
+          assessment.
+        </li>
+
+        <li>
+          <strong>Requirements for Passing:</strong> A score of
+          <strong> 75% (9 out of 12 points) </strong> or higher is required to
+          pass this assessment.
+        </li>
+
+        <li>
+          <strong>Open-Book Assessment - What You ARE Allowed To Do:</strong>
+
+          <ul>
+            <li>
+              Refer to all class materials, slides, notes, and past assignments.
+            </li>
+            <li>
+              Use online resources (e.g., MDN, W3Schools, Stack Overflow).
+            </li>
+            <li>Look up syntax, examples, and documentation.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>What You are NOT Allowed To Do:</strong>
+
+          <ul>
+            <li>Ask other students for help.</li>
+            <li>Collaborate with your classmates.</li>
+            <li>
+              Use AI tools like ChatGPT, Google Gemini, or GitHub Copilot.
+            </li>
+          </ul>
+        </li>
+
+        <li>
+          <strong>Important Advice for Your Success:</strong>
+          <ul>
+            <li>
+              <strong>Take a deep breath</strong> — you&rsquo;ve been learning
+              and practicing these skills every day. You know more than you
+              think!
+            </li>
+            <li>
+              If a particular feature is slowing you down significantly,
+              <strong>skip it</strong>
+              and come back to it later. Sometimes, working on another feature
+              can give you new insight or help you debug a previous one. Focus
+              on getting the core functionality working first.
+            </li>
+            <li>
+              <strong>Remember:</strong> You can ask your instructors for help
+              if you get stuck. We can&rsquo;t give you the answers, but we can
+              <strong> point you in the right direction </strong>. There&rsquo;s
+              no penalty for asking a question. You&rsquo;ve got this.
+            </li>
+            <li>
+              <strong>Check the Rubric</strong>: Before you submit your
+              assessment, take a moment to
+              <strong>review the rubric page carefully</strong>. Use it as a
+              checklist to ensure you've addressed all requirements and best
+              practices. This will help you catch any last-minute details!
+            </li>
+          </ul>
+        </li>
+      </ul>
+      <hr style="border-top: 1px solid darkgray" />
+      <h2>Important Note on Styling:</h2>
+      <p>
+        This assignment is focused on
+        <strong> React functionality and component architecture </strong>, not
+        CSS styling. You are
+        <strong>
+          not required to match the visual design of the screenshots exactly </strong
+        >. Your primary goal is to make the app functional and readable,
+        demonstrating your mastery of the React concepts.
+      </p>
+
+      <p>
+        You are free to do as much or as little styling as you are comfortable
+        with, and to style the project to your own aesthetics. This is not a
+        styling challenge!
+      </p>
+
+      <p>
+        Here are some approaches you could take for styling, based on what
+        you've learned:
+      </p>
+
+      <ul>
+        <li>
+          <strong>Global CSS file:</strong> Using <code>index.css</code> or
+          <code>App.css</code> to define styles.
+        </li>
+        <li>
+          <strong>Inline style props:</strong> Using
+          <code>style={{backgroundColor: &apos;blue&apos;}}</code> directly in
+          your JSX.
+        </li>
+        <li>
+          <strong>CSS Modules:</strong> If you prefer, using
+          <code>.module.css</code> files for scoped styles.
+        </li>
+        <li>
+          <strong>Bootstrap:</strong> You can link to Bootstrap via a CDN in the
+          <code> &lt;head&gt; </code> of your <code>index.html</code> file to
+          get quick styling.
+        </li>
+      </ul>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h3>Getting Started:</h3>
+      <ol>
+        <li>
+          <strong>Start a New React Project:</strong> If you haven't already,
+          create a fresh React project using Vite:
+          <pre><code>npm create vite@latest tunetracker
+cd tunetracker
+npm install
+npm run dev</code></pre>
+        </li>
+        <li>
+          <strong>Initial Track Data:</strong>
+
+          <ul>
+            <li>
+              Your TuneTracker app should start with an
+              <strong>empty</strong> list of tracks. Your main application
+              component (e.g., <code>App.jsx</code> or a new
+              <code>TuneTracker.jsx</code>) should initialize its tracks state
+              as an empty array:
+              <code>const [tracks, setTracks] = useState([]);</code>.
+            </li>
+            <li>All tracks will be added by the user through your form.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Prepare Icons:</strong>
+
+          <ul>
+            <li>
+              <strong>
+                You will be provided with a zip file containing the screenshots
+                and the necessary icon SVG files (<code>boombox.svg</code>,
+                <code>heart-plus.svg</code>, <code>heart-minus.svg</code>,
+                <code>x-mark.svg</code>) </strong
+              >.
+            </li>
+            <li>Extract this zip file.</li>
+            <li>
+              Place the <code>boombox.svg</code>, <code>heart-plus.svg</code>,
+              <code>heart-minus.svg</code>, and <code>x-mark.svg</code> files
+              into your <code>src/assets</code> folder (or wherever you prefer
+              to keep static assets).
+            </li>
+            <li>
+              <strong>Hint for Usage:</strong> To use these SVGs as the
+              <code>src</code> for an <code>&lt;img&gt;</code> tag within your
+              React component, you'll need to import them at the top of your
+              component file like any other module. Research how to import local
+              SVG or image files in a React component for use in an
+              <code>&lt;img&gt;</code> tag's
+              <code>src</code>
+              attribute.
+            </li>
+            <li>
+              <strong>Alternative:</strong> If you prefer, you can also replace
+              the icons with text for the buttons (e.g., "Favorite" /
+              "Unfavorite" and "Delete").
+            </li>
+          </ul>
+        </li>
+        <hr style="border-top: 1px solid darkgray" />
+      </ol>
+
+      <h2>TuneTracker Features to Implement:</h2>
+      <p>
+        Your TuneTracker app must implement all the functionalities shown in the
+        screenshots above and discussed in your lessons:
+      </p>
+
+      <ol>
+        <li>
+          <strong>Display Tracks:</strong>
+
+          <ul>
+            <li>Your app should display a list of music tracks.</li>
+            <li>
+              Each track should have its own card or list item showing its
+              <code>title</code>, <code>artist</code>, a "favorite" icon, and a
+              "delete" icon.
+            </li>
+            <li>
+              Hint: Apply patterns from "Rendering Lists in React: The Power of
+              <code>.map()</code> and the <code>key</code> Prop" and
+              "Understanding Parent and Child Components."
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Add Track:</strong>
+
+          <ul>
+            <li>
+              Include two controlled input fields: one for
+              <strong>"Title"</strong> and one for <strong>"Artist"</strong>.
+              Provide an "Add" button.
+            </li>
+            <li>
+              When the form is submitted, a new track object should be added to
+              the list. Each new track should have a unique ID, the title and
+              artist from the inputs, and initially be
+              <code>favorite: false</code>.
+            </li>
+            <li>The input fields should clear after submission.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Front-end Validations:</strong>
+          <ul>
+            <li>
+              Both the "Title" and "Artist" fields are
+              <strong>required</strong>.
+            </li>
+            <li>
+              Both fields must have a
+              <strong>minimum length of 2 characters</strong>.
+            </li>
+            <li>
+              If validation fails (as shown in
+              <code>tunetracker-validations.png</code>), display clear error
+              messages below the respective input fields. The form should
+              <strong>not</strong> add the track if there are any validation
+              errors.
+            </li>
+            <li>
+              Hint: Refer to "Building a Moviedex: Displaying & Adding Movies"
+              for controlled forms and "Phase 3: Front-end Validations" from
+              your earlier forms assignment. Remember to manage error states,
+              conditionally render messages, and prevent submission if
+              <code>isValid</code> is <code>false</code>.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Toggle Favorite Status:</strong>
+
+          <ul>
+            <li>
+              Next to each track's details, include a
+              <strong>heart icon</strong> button.
+            </li>
+            <li>
+              Clicking this icon should toggle the
+              <code>favorite</code> status of that specific track (from
+              <code>true</code> to <code>false</code>, or <code>false</code> to
+              <code>true</code>).
+            </li>
+            <li>
+              The visual indication of a track being a favorite (e.g., changing
+              its background color, the icon's color/appearance, or text next to
+              it) is <strong>up to you</strong>! Feel free to implement the
+              visual change in a way that best reflects your own aesthetic.
+            </li>
+            <li>
+              <strong>Hint:</strong> This is a "Lifting State Up" scenario.
+              Refer to "Interacting Upwards: Lifting State Up (Part 1 - Updating
+              Data)."
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Delete Track:</strong>
+
+          <ul>
+            <li>
+              Next to each track, include a
+              <strong>cross (<code>x</code>) icon</strong>
+              button.
+            </li>
+            <li>
+              Clicking this button should permanently remove that track from the
+              list.
+            </li>
+            <li>
+              <strong>Hint:</strong> Another "Lifting State Up" example. Refer
+              to "Interacting Upwards: Lifting State Up (Part 2 - Deleting
+              Data)."
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Filter Tracks (View All / Show Favorites):</strong>
+
+          <ul>
+            <li>
+              Include a button (or toggle) at the top of the app that allows the
+              user to switch between:
+              <ul>
+                <li>Showing all tracks.</li>
+                <li>Showing <strong>only favorite</strong> tracks.</li>
+              </ul>
+            </li>
+            <li>
+              The button's text should clearly indicate its current state (e.g.,
+              "View All" vs. "Show favorites").
+            </li>
+            <li>
+              <strong>Hint:</strong> Revisit "Dynamic Display: Filtering Lists
+              with
+              <code>.filter()</code>
+              and State."
+            </li>
+          </ul>
+        </li>
+      </ol>
+
+      <hr style="border-top: 1px solid darkgray" />
+      <h2>Visual Guide:</h2>
+      <p>
+        Please refer to the screenshots above for how the finished TuneTracker
+        app should generally look and function:
+      </p>
+
+      <ul>
+        <li>
+          <code>tunetracker-all-tracks.png</code>: Shows the app with all tracks
+          visible.
+        </li>
+        <li>
+          <code>tunetracker-favorite-tracks.png</code>: Shows the app with only
+          favorite tracks visible.
+        </li>
+        <li>
+          <code>tunetracker-validations.png</code>: Demonstrates how validation
+          error messages should appear.
+        </li>
+        <li>
+          <code>tunetracker-no-tracks.png</code>: Shows the app with an empty
+          playlist.
+        </li>
+      </ul>
+      <hr style="border-top: 1px solid darkgray" />
+      <p>
+        <strong
+          >Good luck, future React developer! This assessment is designed to let
+          your React skills sing!</strong
+        >
+      </p>
+    </div>
+  </body>
+</html>

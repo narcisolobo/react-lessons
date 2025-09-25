@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registration Form - Phase 2</title>
+    <link rel="stylesheet" href="../../css/pico.amber.min.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Phase 2: Expanding Your Form's Horizons</h1>
+      <p>
+        <strong>Goal:</strong> Reinforce your understanding of how
+        <code>useState</code> and the <code>onChange</code> handler adapt to
+        different HTML form elements. You'll expand your form to include a
+        <code>textarea</code>, <code>select</code> dropdown, and a
+        <code>checkbox</code>, each with corresponding state.
+      </p>
+
+      <h2>Intro</h2>
+      <p>
+        Fantastic job with Phase 1! You've mastered the core concept of
+        controlling text inputs. Now, let's expand your
+        <code>RegistrationForm</code> to handle more diverse types of user
+        input, just as you'll encounter in real-world applications. This phase
+        will reinforce your understanding of how <code>useState</code> and the
+        <code>onChange</code> handler adapt to different HTML form elements.
+      </p>
+
+      <p>Your Task:</p>
+
+      <p>
+        Building on your <code>RegistrationForm.jsx</code> component from Phase
+        1, add the following:
+      </p>
+
+      <ol>
+        <li>
+          A <code>textarea</code> for "Fun Fact":
+          <ul>
+            <li>
+              <strong>State</strong>: Add a new state variable for
+              <code>funFact</code> (e.g.,
+              <code> const [funFact, setFunFact] = useState(''); </code>).
+            </li>
+            <li>
+              JSX: Include a <code>&lt;label&gt;</code> and a
+              <code>&lt;textarea&gt;</code> element.
+              <pre><code>&lt;label&gt;
+  Fun Fact About You:
+  &lt;textarea
+    value={funFact}
+    onChange={(e) =&gt; setFunFact(e.target.value)}
+  /&gt;
+&lt;/label&gt;</code></pre>
+            </li>
+            <li>
+              <strong>Live Feedback</strong>: Add a <code>&lt;p&gt;</code> tag
+              to display the <code>funFact</code>'s current value live in your
+              UI.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong
+            >A <code>&lt;select&gt;</code> (dropdown) for "Favorite
+            Language"</strong
+          >:
+          <ul>
+            <li>
+              <strong>State</strong>: Add a new state variable for
+              <code>favoriteLanguage</code> (e.g.,
+              <code>
+                const [favoriteLanguage, setFavoriteLanguage] =
+                useState('None'); </code
+              >).
+            </li>
+            <li>
+              <strong>JSX</strong>: Include a <code>&lt;label&gt;</code> and a
+              <code>&lt;select&gt;</code> element with the specified options.
+              <pre><code>&lt;label&gt;
+  Favorite Language:
+  &lt;select
+    value={favoriteLanguage}
+    onChange={(e) =&gt; setFavoriteLanguage(e.target.value)}
+  &gt;
+    &lt;option value=&quot;None&quot;&gt;Please select a language&lt;/option&gt;
+    &lt;option value=&quot;HTML&quot;&gt;HTML&lt;/option&gt;
+    &lt;option value=&quot;CSS&quot;&gt;CSS&lt;/option&gt;
+    &lt;option value=&quot;SQL&quot;&gt;SQL&lt;/option&gt;
+    &lt;option value=&quot;JavaScript&quot;&gt;JavaScript&lt;/option&gt;
+    &lt;option value=&quot;C#&quot;&gt;C#&lt;/option&gt;
+    &lt;option value=&quot;Python&quot;&gt;Python&lt;/option&gt;
+  &lt;/select&gt;
+&lt;/label&gt;</code></pre>
+            </li>
+            <li>
+              <strong>Live Feedback</strong>: Add a <code>&lt;p&gt;</code> tag
+              to display the <code>favoriteLanguage</code>'s current value.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong
+            >A <code>checkbox</code> for "I agree to the terms and
+            conditions"</strong
+          >:
+          <ul>
+            <li>
+              <strong>State</strong>: Add a new state variable for
+              <code>agreedToTerms</code> (e.g.,
+              <code
+                >const [agreedToTerms, setAgreedToTerms] =
+                useState(false);</code
+              >).
+            </li>
+            <li>
+              <strong>JSX</strong>: Include a <code>&lt;label&gt;</code> and an
+              <code>&lt;input type=&quot;checkbox&quot;&gt;</code>.
+              <pre><code>&lt;label&gt;
+  &lt;input
+    type=&quot;checkbox&quot;
+    checked={agreedToTerms}
+    onChange={(e) =&gt; setAgreedToTerms(e.target.checked)}
+  /&gt;
+  I agree to the terms and conditions
+&lt;/label&gt;</code></pre>
+            </li>
+            <li>
+              <strong>Live Feedback</strong>: Add a <code>&lt;p&gt;</code> tag
+              to display whether <code>agreedToTerms</code> is
+              <code>true</code> or <code>false</code>.
+              <pre><code>&lt;p&gt;Agreed to Terms: {agreedToTerms ? 'Yes' : 'No'}&lt;/p&gt;</code></pre>
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Update handleSubmit</strong>: Modify your
+          <code>handleSubmit</code> function and <code>alert()</code> message to
+          include the values of your new <code>funFact</code>,
+          <code>favoriteLanguage</code>, and <code>agreedToTerms</code> state
+          variables.
+        </li>
+      </ol>
+      <hr style="border-top: 1px solid darkgray" />
+      <p>
+        Don't Forget React DevTools! As you add these new inputs and state
+        variables, regularly check your <code>RegistrationForm</code> component
+        in the React DevTools "Components" tab. Observe how your new state
+        variables (<code>funFact</code>, <code>favoriteLanguage</code>,
+        <code>agreedToTerms</code>) are updating live as you interact with the
+        new form elements.
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>🌟 Bonus Challenge: Expanding Your Generic Handler!</h2>
+      <p>
+        If you completed the Phase 1 bonus and used a single state object with a
+        generic <code>handleChange</code> function, now's your chance to update
+        it to work with your new input types!
+      </p>
+
+      <p>How to approach it:</p>
+
+      <ul>
+        <li>
+          Update your <code>formData</code> state: Add the new properties
+          (<code>funFact</code>, <code>favoriteLanguage</code>,
+          <code>agreedToTerms</code>) to your initial
+          <code>formData</code> object in <code>useState</code>.
+        </li>
+        <li>
+          Give name attributes: Ensure your new <code>&lt;textarea&gt;</code>,
+          <code>&lt;select&gt;</code>, and
+          <code>&lt;input type=&quot;checkbox&quot;&gt;</code> elements all have
+          a <code>name</code> prop that matches the corresponding key in your
+          <code>formData</code> state.
+        </li>
+        <li>
+          Refine your <code>handleChange</code>:
+          <ul>
+            <li>
+              Remember that for checkboxes, you need
+              <code>event.target.checked</code> instead of
+              <code>event.target.value</code>. Your generic handler will need a
+              small conditional check.
+            </li>
+            <li>
+              Hint: You can access <code>event.target.type</code> to check if
+              the input is a "checkbox."
+            </li>
+          </ul>
+        </li>
+      </ul>
+      <h2>Recap</h2>
+      <p>
+        This phase challenges you to apply the controlled component pattern to
+        different types of HTML elements. You'll see that while the core idea
+        (<code>value</code> or <code>checked</code> prop +
+        <code>onChange</code> handler updating state) remains the same, the
+        details of how you access the input's current value (<code
+          >event.target.value</code
+        >
+        vs. <code>event.target.checked</code>) change slightly. Mastering these
+        will give you confidence to control any form element in React.
+      </p>
+
+      <h2>Optional Further Reading</h2>
+      <ul>
+        <li>
+          <a
+            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/textarea"
+            target="_blank"
+            >MDN: &lt;textarea&gt;</a
+          >
+        </li>
+        <li>
+          <a
+            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select"
+            target="_blank"
+            >MDN: &lt;select&gt;</a
+          >
+        </li>
+        <li>
+          <a
+            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/checkbox"
+            target="_blank"
+            >MDN: &lt;input type="checkbox"&gt;</a
+          >
+        </li>
+        <li>
+          <a href="https://react.dev/learn/forms" target="_blank"
+            >React Docs: Forms and Controlled Components</a
+          >
+        </li>
+      </ul>
+    </div>
+  </body>
+</html>

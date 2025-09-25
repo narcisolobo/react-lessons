@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>The Ternary Operator in JavaScript</title>
+  </head>
+  <body>
+    <h1>📘 The Ternary Operator in JavaScript</h1>
+    <p>
+      <strong>Goal: </strong>Learn how to use the
+      <strong>ternary operator</strong> to write simple, inline conditionals —
+      especially useful when working with JSX in React.
+    </p>
+
+    <h2>Intro</h2>
+    <p>
+      The ternary operator is a compact alternative to an
+      <code>if...else</code> statement.
+    </p>
+    <pre><code>condition ? expressionIfTrue : expressionIfFalse;</code></pre>
+    <p>
+      It’s called “ternary” because it takes <strong>three parts</strong>: a
+      condition, a result if true, and a result if false.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>✅ Example: Basic Usage</h2>
+    <pre><code>const age = 18;
+const message = age >= 18 ? "You can vote!" : "Too young to vote.";
+console.log(message); // "You can vote!"</code></pre>
+
+    <p>This replaces:</p>
+    <pre><code>let message;
+if (age >= 18) &#123;
+  message = "You can vote!";
+&#125; else &#123;
+  message = "Too young to vote.";
+&#125;</code></pre>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>⚛️ Common Use in React</h2>
+    <pre><code>&lt;p&gt;&#123;isLoggedIn ? "Welcome back!" : "Please log in."&#125;&lt;/p&gt;</code></pre>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🧠 Rules to Remember</h2>
+    <ul>
+      <li>
+        Always include both <code>?</code> and <code>:</code> — no skipping the
+        "else" part
+      </li>
+      <li>
+        Great for <strong>simple conditions</strong> — avoid nested ternaries
+        for clarity
+      </li>
+      <li>
+        The entire expression returns a value — you can assign or render it
+        directly
+      </li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>Recap</h2>
+    <ul>
+      <li>The ternary operator is a shorthand for <code>if...else</code>.</li>
+      <li>
+        It uses the format: <code>condition ? valueIfTrue : valueIfFalse</code>.
+      </li>
+      <li>
+        It returns a value and can be used directly in assignments or JSX.
+      </li>
+      <li>Best used for simple logic — avoid complex nesting.</li>
+    </ul>
+
+    <h2>Your Turn</h2>
+    <ol>
+      <li>
+        Create a variable <code>temp = 75</code>. Use a ternary to assign
+        <code>"hot"</code> or <code>"cold"</code> to another variable based on
+        <code>temp > 70</code>.
+      </li>
+      <li>
+        Use a ternary to return <code>"even"</code> or
+        <code>"odd"</code> depending on whether a number is divisible by 2.
+      </li>
+      <li>
+        <strong>BONUS:</strong> In JSX, conditionally render a
+        <code>&lt;span&gt;</code> with different text depending on whether a
+        pizza is delivered.
+      </li>
+    </ol>
+
+    <h2>Optional Further Reading</h2>
+    <ul>
+      <li>
+        <a
+          href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Conditional_operator"
+          target="_blank"
+          >MDN: Conditional (Ternary) Operator</a
+        >
+      </li>
+      <li>
+        <a href="https://react.dev/learn/conditional-rendering" target="_blank"
+          >React Docs: Conditional Rendering</a
+        >
+      </li>
+    </ul>
+  </body>
+</html>

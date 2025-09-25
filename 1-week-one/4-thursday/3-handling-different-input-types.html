@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Handling Different Input Types</title>
+    <link rel="stylesheet" href="../../css/pico.amber.min.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>🔩 Handling Different Input Types</h1>
+
+      <p><strong>Goal: </strong>
+        Understand how to work with different input types in React using the concept of controlled components—this includes <code>textarea</code>, <code>select</code>, checkboxes, and radio buttons.
+      </p>
+
+      <h2>📘 Intro</h2>
+      <p>
+        The concept of controlled components applies to various HTML input types. This lesson will cover how to handle different input types in React, ensuring that all form data is managed through React state.
+      </p>
+
+<h2>Textarea</h2>
+
+<p>
+  Similar to text inputs, but you use a
+  <code>&lt;textarea&gt;</code> element.
+</p>
+<pre><code>function BioForm() {
+  const [bio, setBio] = useState('');
+
+  const handleBioChange = (event) => {
+    setBio(event.target.value);
+  };
+
+  return (
+    &lt;form&gt;
+      &lt;label&gt;
+        Bio:
+        &lt;textarea value={bio} onChange={handleBioChange} /&gt;
+      &lt;/label&gt;
+      &lt;p&gt;Your bio: {bio.substring(0, 50)}...&lt;/p&gt;
+    &lt;/form&gt;
+  );
+}</code></pre>
+<p>
+  <em>
+    Note: In HTML, <code>&lt;textarea&gt;</code> value is set between
+    tags (<code>&lt;textarea&gt;</code>value&lt;/textarea&gt;). In
+    React, for controlled components, you still use the
+    <code>value</code> prop like with <code>&lt;input&gt;</code>.
+  </em>
+</p>
+
+<h2>Select (Dropdowns)</h2>
+
+<p>
+  For <code>&lt;select&gt;</code>, the value prop on the select tag
+  itself reflects the currently selected option.
+</p>
+<pre><code>function FlavorForm() {
+  const [selectedFlavor, setSelectedFlavor] = useState('grapefruit'); // Default value
+
+  const handleFlavorChange = (event) => {
+    setSelectedFlavor(event.target.value);
+  };
+
+  return (
+    &lt;form&gt;
+      &lt;label&gt;
+        Pick your favorite flavor:
+        &lt;select value={selectedFlavor} onChange={handleFlavorChange}&gt;
+          &lt;option value=&quot;grapefruit&quot;&gt;Grapefruit&lt;/option&gt;
+          &lt;option value=&quot;lime&quot;&gt;Lime&lt;/option&gt;
+          &lt;option value=&quot;coconut&quot;&gt;Coconut&lt;/option&gt;
+          &lt;option value=&quot;mango&quot;&gt;Mango&lt;/option&gt;
+        &lt;/select&gt;
+      &lt;/label&gt;
+      &lt;p&gt;Your favorite flavor is: {selectedFlavor}&lt;/p&gt;
+    &lt;/form&gt;
+  );
+}</code></pre>
+
+<h2>Checkboxes & Radio Buttons</h2>
+
+<p>
+  For checkboxes and radio buttons, you use the
+  <code>checked</code> prop instead of <code>value</code> to control
+  their state, and <code>onChange</code> to toggle it. The
+  <code>value</code> prop for these inputs is typically static.
+</p>
+
+<h3>Checkbox (Single)</h3>
+<pre><code>function SubscribeForm() {
+  const [isSubscribed, setIsSubscribed] = useState(false);
+
+  const handleSubscriptionChange = (event) => {
+    setIsSubscribed(event.target.checked); // Use event.target.checked
+  };
+
+  return (
+    &lt;form&gt;
+      &lt;label&gt;
+        &lt;input
+          type=&quot;checkbox&quot;
+          checked={isSubscribed}
+          onChange={handleSubscriptionChange}
+        /&gt;
+        Subscribe to newsletter
+      &lt;/label&gt;
+      &lt;p&gt;Subscribed: {isSubscribed ? &apos;Yes&apos; : &apos;No&apos;}&lt;/p&gt;
+    &lt;/form&gt;
+  );
+}</code></pre>
+
+<h3>Radio Buttons (Group)</h3>
+<p>
+  For radio buttons in a group (where only one can be selected),
+  they will share the same <code>name</code> HTML attribute, and
+  you'll typically have one piece of state representing the
+  selected value.
+</p>
+<pre><code>function colorChoiceForm() {
+  const [pickedColor, setPickedColor] = useState('blue'); // Default selection
+
+  const handleColorChange = (event) => {
+    setPickedColor(event.target.value);
+  };
+
+  return (
+    &lt;form&gt;
+      &lt;p&gt;Selected color: {pickedColor}&lt;/p&gt;
+      &lt;label&gt;
+        &lt;input
+          type=&quot;radio&quot;
+          name=&quot;color&quot;
+          value=&quot;red&quot;
+          checked={pickedColor === &apos;red&apos;}
+          onChange={handleColorChange}
+        /&gt; Red
+      &lt;/label&gt;
+      &lt;label&gt;
+        &lt;input
+          type=&quot;radio&quot;
+          name=&quot;color&quot;
+          value=&quot;blue&quot;
+          checked={pickedColor === &apos;blue&apos;}
+          onChange={handleColorChange}
+        /&gt; Blue
+      &lt;/label&gt;
+      &lt;label&gt;
+        &lt;input
+          type=&quot;radio&quot;
+          name=&quot;color&quot;
+          value=&quot;green&quot;
+          checked={pickedColor === &apos;green&apos;}
+          onChange={handleColorChange}
+        /&gt; Green
+      &lt;/label&gt;
+    &lt;/form&gt;
+  );
+}</code></pre>
+
+
+      <h2>🔁 Recap</h2>
+      <ul>
+        <li>
+          <strong>Single Source of Truth:</strong> React state is the definitive
+          source for your form data.
+        </li>
+        <li>
+          <strong>Immediate Validation:</strong> You can run validation
+          functions inside your onChange handlers.
+        </li>
+        <li>
+          <strong>Conditional Logic:</strong> Easily enable/disable inputs,
+          show/hide sections, or change input behavior based on other state.
+        </li>
+        <li>
+          <strong>Formatting Input:</strong> For example, you could
+          automatically format a phone number or credit card input as the user
+          types.
+        </li>
+      </ul>
+
+      <h2>🧪 Your Turn</h2>
+      <p>
+        Create your own form that includes a <code>textarea</code>, a
+        <code>select</code> dropdown, and either a checkbox or a set of radio
+        buttons. Make sure each input is a controlled component!
+      </p>
+
+      <h2>📚 Optional Further Reading</h2>
+      <ul>
+        <li><a href="https://react.dev/learn/forms" target="_blank">React Docs: Forms</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input" target="_blank">MDN: &lt;input&gt; element</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/textarea" target="_blank">MDN: &lt;textarea&gt; element</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select" target="_blank">MDN: &lt;select&gt; element</a></li>
+      </ul>
+    </div>
+  </body>
+</html>

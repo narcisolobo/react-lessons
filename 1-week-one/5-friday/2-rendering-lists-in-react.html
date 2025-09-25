@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rendering Lists in React</title>
+    <link rel="stylesheet" href="../../css/pico.amber.min.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>
+        Lesson 1: Rendering Lists in React: The Power of
+        <code>.map()</code> and the <code>key</code> Prop
+      </h1>
+      <p>
+        <strong>Goal</strong>: Understand how to use the JavaScript
+        <code>map()</code> method to display dynamic lists of data in React, and
+        learn the critical role of the <code>key</code> prop for efficient
+        rendering.
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Intro</h2>
+      <p>
+        You've already seen how components and state work together to build
+        interactive UIs. But how do we efficiently render collections of
+        data—like lists of users, items, or messages? This lesson tackles that
+        exact challenge. We'll walk through how to map data into JSX and make
+        React understand which parts need to update when your data changes.
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>The Superpower of <code>.map()</code> in JavaScript</h2>
+      <p>
+        You've used <code>map()</code> before, so this should be a quick
+        refresher! Remember, <code>map()</code> is a powerful array method that
+        lets you transform each item in an array into something new, and it
+        always returns a new array of the same length. It's perfect for when you
+        want to take a list of data and display each piece of that data in a
+        consistent way.
+      </p>
+      <pre><code>const numbers = [1, 2, 3];
+const doubledNumbers = numbers.map(num => num * 2);
+
+console.log(doubledNumbers); // Output: [2, 4, 6]
+
+const names = ["Alice", "Bob", "Charlie"];
+const greetings = names.map(name => `Hello, ${name}!`);
+
+console.log(greetings); // Output: ["Hello, Alice!", "Hello, Bob!", "Hello, Charlie!"]</code></pre>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Rendering Lists Directly in React JSX</h2>
+      <p>
+        In React, we often need to display lists of components or HTML elements
+        based on an array of data. This is where <code>map()</code> truly shines
+        inside JSX. You can embed JavaScript expressions within curly braces
+        <code>{}</code> in your JSX, and <code>map()</code> is commonly used
+        here.
+      </p>
+
+      <p>Let's try a simple example. Imagine we have an array of colors:</p>
+      <pre><code>// In your functional component's return statement:
+const colors = ["Red", "Green", "Blue"];
+
+return (
+  &lt;div&gt;
+    &lt;h2&gt;My Colors&lt;/h2&gt;
+    &lt;ul&gt;
+      {colors.map(color =&gt; (
+        &lt;li&gt;{color}&lt;/li&gt;
+      ))}
+    &lt;/ul&gt;
+  &lt;/div&gt;
+);</code></pre>
+
+      <p>
+        <strong>Your Turn</strong>: Copy this code into a new React component
+        (e.g., <code>ColorList</code>.jsx), render it in your
+        <code>App.jsx</code>, and check your browser's console. What do you see?
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>The Indispensable <code>key</code> Prop</h2>
+      <p>
+        If you looked in your browser's <strong>DevTools console</strong> (you
+        should always have it open when working with React!), you likely saw a
+        warning that looks something like this:
+      </p>
+
+      <p>
+        <code
+          >Warning: Each child in a list should have a unique "key" prop.</code
+        >
+      </p>
+
+      <p>This is React telling you something super important!</p>
+
+      <h3>What is the <code>key</code> prop?</h3>
+      <p>
+        The <code>key</code> prop is a special string attribute that you must
+        add to list items when you create them using <code>map()</code> in
+        React. Think of it like giving each item in your list a unique ID badge.
+      </p>
+
+      <h3>Why is it crucial?</h3>
+      <p>
+        React uses keys internally to efficiently
+        <strong>reconcile</strong> (update) lists. When your data changes (items
+        are added, removed, or reordered), <code>key</code>s help React quickly
+        figure out:
+      </p>
+
+      <ul>
+        <li>Which specific items are new.</li>
+        <li>Which items have been removed.</li>
+        <li>Which items have simply changed their position.</li>
+      </ul>
+
+      <p>
+        Without stable and unique <code>key</code>s, React has to guess, which
+        can lead to:
+      </p>
+
+      <ul>
+        <li>
+          <strong>Performance issues</strong>: React might re-render more than
+          necessary.
+        </li>
+        <li>
+          <strong>Bugs</strong>: State associated with a list item might get
+          applied to the wrong item if they shift positions.
+        </li>
+        <li><strong>Unpredictable UI behavior</strong>.</li>
+      </ul>
+
+      <h3>What makes a good <code>key</code>?</h3>
+      <ol>
+        <li>
+          <strong>Unique</strong>: The <code>key</code> must be unique among its
+          siblings in the list. You don't need globally unique
+          <code>key</code>s, just unique within that specific
+          <code>map()</code> call.
+        </li>
+        <li>
+          <strong>Stable</strong>: The <code>key</code> should not change
+          between re-renders of the same list item. If the
+          <code>key</code> changes, React treats it as a brand new component,
+          destroying the old one and creating a new one, which can cause
+          performance problems and reset component state (like input values).
+        </li>
+      </ol>
+
+      <p>
+        <strong>Best Practice</strong>: The ideal <code>key</code> is a unique
+        ID from your data itself. Most data you get from APIs or databases will
+        have a unique <code>id</code> property.
+      </p>
+
+      <p>
+        Let's fix our color list by adding a <code>key</code>. We'll give each
+        color an artificial ID for this example, but usually, your data will
+        already have one.
+      </p>
+      <pre><code>// In your functional component's return statement:
+const products = [
+  { id: 'prod-001', name: "Laptop" },
+  { id: 'prod-002', name: "Mouse" },
+  { id: 'prod-003', name: "Keyboard" }
+];
+
+return (
+  &lt;div&gt;
+    &lt;h2&gt;Products List (with Keys!)&lt;/h2&gt;
+    &lt;ul&gt;
+      {products.map(product =&gt; (
+        &lt;li key={product.id}&gt;{product.name}&lt;/li&gt; {/* Key added! */}
+      ))}
+    &lt;/ul&gt;
+  &lt;/div&gt;
+);</code></pre>
+
+      <h3>Important Note: Avoid Using Index as a Key</h3>
+      <p>
+        While you can use the array index (<code>item</code>,
+        <code>index</code>) as a <code>key</code> (e.g.,
+        <code>key={index}</code>), it's generally not recommended unless your
+        list:
+      </p>
+
+      <ol>
+        <li>
+          Is static (never changes, items are never added, removed, or
+          reordered).
+        </li>
+        <li>
+          Has no stable IDs. Using the index as a <code>key</code> can lead to
+          the bugs and performance issues mentioned above if your list changes
+          dynamically. Always prefer a stable, unique ID from your data.
+        </li>
+      </ol>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Recap</h2>
+      <p>
+        In this lesson, you learned how to use the <code>map()</code> method to
+        render lists in React, and why the <code>key</code> prop is vital for
+        performance and stability. You also saw best practices for choosing good
+        keys and pitfalls to avoid.
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Your Turn:</h2>
+      <ol>
+        <li>
+          Modify your <code>ColorList.jsx</code> component (or create a new one)
+          to use an array of objects, similar to the
+          <code>products</code> example. Give each object a unique
+          <code>id</code> property.
+        </li>
+        <li>
+          Use the <code>id</code> as the <code>key</code> prop when mapping over
+          the array.
+        </li>
+        <li>
+          Check your DevTools console again. The <code>key</code> warning should
+          now be gone!
+        </li>
+      </ol>
+      <p>
+        Understanding and correctly using the <code>key</code> prop is
+        fundamental to writing performant and bug-free React applications when
+        dealing with lists. Keep this in mind as you move forward!
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Optional Further Reading</h2>
+      <ul>
+        <li>
+          <a
+            href="https://react.dev/learn/rendering-lists"
+            target="_blank"
+            rel="noopener noreferrer"
+            >React Docs: Rendering Lists</a
+          >
+        </li>
+        <li>
+          <a
+            href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map"
+            target="_blank"
+            rel="noopener noreferrer"
+            >MDN: Array.prototype.map()</a
+          >
+        </li>
+        <li>
+          <a
+            href="https://react.dev/learn/reconciliation"
+            target="_blank"
+            rel="noopener noreferrer"
+            >React Docs: Reconciliation</a
+          >
+        </li>
+      </ul>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>
+      .map() and .filter() – Transforming and Selecting in JavaScript
+    </title>
+  </head>
+  <body>
+    <h1>
+      📘 <code>.map()</code> and <code>.filter()</code> – Transforming and
+      Selecting in JavaScript
+    </h1>
+    <p>
+      <strong>Goal:</strong> Learn how to use <code>.map()</code> and
+      <code>.filter()</code> — two of JavaScript’s most powerful array methods —
+      to <strong>transform</strong> and <strong>select</strong> data without
+      mutating the original array.
+    </p>
+
+    <h2>📚 Introduction</h2>
+    <p>
+      In previous lessons, we explored the importance of immutability and
+      avoiding direct changes to arrays. Now we’ll dive into
+      <code>.map()</code> and <code>.filter()</code> — two essential methods
+      that help us keep arrays pure while still transforming and refining them.
+      These tools are especially useful when working with lists in React.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🔁 What Do These Methods Do?</h2>
+    <table border="1" cellpadding="8">
+      <thead>
+        <tr>
+          <th>Method</th>
+          <th>Purpose</th>
+          <th>Returns</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>.map()</code></td>
+          <td>Transforms each item in an array</td>
+          <td>New array</td>
+        </tr>
+        <tr>
+          <td><code>.filter()</code></td>
+          <td>Keeps only items that pass a test</td>
+          <td>New array</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>✨ Why They’re Useful</h2>
+    <ul>
+      <li>
+        They return <strong>new arrays</strong> (don’t mutate the original)
+      </li>
+      <li>
+        They make code <strong>cleaner</strong> and more
+        <strong>expressive</strong>
+      </li>
+      <li>
+        They’re a great fit for <strong>React</strong>, where you’ll use them to
+        render lists or update state immutably
+      </li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🧪 <code>.map()</code>: Transforming Items</h2>
+
+    <h3>✅ Example</h3>
+    <pre><code>const numbers = [1, 2, 3];
+const doubled = numbers.map(num => num * 2);
+console.log(doubled); // [2, 4, 6]</code></pre>
+
+    <p>
+      <code>.map()</code> takes each item and runs it through your callback
+      function, returning a new array with the results.
+    </p>
+
+    <h3>🧠 Common Use Case in React</h3>
+    <pre><code>const names = ["Ada", "Grace", "Lin"];
+const listItems = names.map(name => &lt;li key=&#123;name&#125;&gt;&#123;name&#125;&lt;/li&gt;);</code></pre>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🧪 <code>.filter()</code>: Keeping Some Items</h2>
+
+    <h3>✅ Example</h3>
+    <pre><code>const numbers = [1, 2, 3, 4, 5];
+const evens = numbers.filter(num => num % 2 === 0);
+console.log(evens); // [2, 4]</code></pre>
+
+    <p>
+      <code>.filter()</code> keeps the items that pass your test — the callback
+      should return <code>true</code> or <code>false</code>.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🚫 What Not to Use</h2>
+    <ul>
+      <li>
+        <code>.forEach()</code> doesn’t return anything — avoid using it when
+        you want a transformed or filtered array
+      </li>
+      <li>
+        Avoid mutation methods like <code>.push()</code> or
+        <code>.splice()</code> inside your callbacks — use
+        <code>return</code> instead
+      </li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🧪 Your Turn</h2>
+    <ol>
+      <li>
+        Use <code>.map()</code> to:
+        <ul>
+          <li>Add 1 to every number in <code>[5, 6, 7]</code></li>
+          <li>
+            Convert <code>["cat", "dog", "bird"]</code> into uppercase strings
+          </li>
+        </ul>
+      </li>
+      <li>
+        Use <code>.filter()</code> to:
+        <ul>
+          <li>Keep only numbers greater than 10</li>
+          <li>
+            Remove <code>"apple"</code> from
+            <code>["banana", "apple", "kiwi"]</code>
+          </li>
+        </ul>
+      </li>
+    </ol>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🔁 Recap</h2>
+    <ul>
+      <li>
+        <code>.map()</code> transforms each item in an array and returns a new
+        array
+      </li>
+      <li>
+        <code>.filter()</code> selects some items from an array and returns a
+        new array
+      </li>
+      <li>
+        Both are <strong>pure, non-mutating</strong> methods — perfect for React
+      </li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>📚 Optional Further Reading</h2>
+    <ul>
+      <li>
+        <a
+          href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map"
+          target="_blank"
+          >MDN: Array.prototype.map()</a
+        >
+      </li>
+      <li>
+        <a
+          href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter"
+          target="_blank"
+          >MDN: Array.prototype.filter()</a
+        >
+      </li>
+      <li>
+        <a href="https://react.dev/learn/rendering-lists" target="_blank"
+          >React Docs: Rendering Lists</a
+        >
+      </li>
+    </ul>
+  </body>
+</html>

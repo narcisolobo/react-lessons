@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Arrow Function Practice Assignment</title>
+  </head>
+  <body>
+    <h1>📘 Assignment: Arrow Function Practice</h1>
+    <p>
+      <strong>Goal:</strong> Convert traditional function declarations into
+      arrow functions using modern ES6+ syntax to strengthen your understanding
+      of JavaScript function syntax.
+    </p>
+
+    <h2>📚 Introduction</h2>
+    <p>
+      In a previous lesson, you learned the structure and rules of arrow
+      functions. This assignment gives you hands-on practice in rewriting
+      traditional functions using arrow syntax. You’ll reinforce best practices
+      like using implicit returns, omitting parentheses for single parameters,
+      and knowing when to use braces for multi-line logic.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🛠 Instructions</h2>
+    <ul>
+      <li>Rewrite each of the following functions as arrow functions</li>
+      <li>Use <strong>implicit return</strong> when possible</li>
+      <li>Remove parentheses only when there’s one parameter</li>
+      <li>Use braces and <code>return</code> for multi-line function bodies</li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🧪 Your Turn</h2>
+
+    <h3>1.</h3>
+    <pre><code>function greet(name) &#123;
+  return "Hello, " + name + "!";
+&#125;</code></pre>
+
+    <h3>2.</h3>
+    <pre><code>function add(x, y) &#123;
+  return x + y;
+&#125;</code></pre>
+
+    <h3>3.</h3>
+    <pre><code>function getAnswer() &#123;
+  return 42;
+&#125;</code></pre>
+
+    <h3>4.</h3>
+    <pre><code>function squareAndAddTen(n) &#123;
+  const square = n * n;
+  return square + 10;
+&#125;</code></pre>
+
+    <h3>5.</h3>
+    <pre><code>function isEven(n) &#123;
+  return n % 2 === 0;
+&#125;</code></pre>
+
+    <h3>6.</h3>
+    <pre><code>function describeColor(color) &#123;
+  const upper = color.toUpperCase();
+  const length = color.length;
+  return `${upper} has ${length} letters.`;
+&#125;</code></pre>
+
+    <h3>7. (Bonus)</h3>
+    <pre><code>function makeGreeter(greeting) &#123;
+  return function(name) &#123;
+    return greeting + ", " + name + "!";
+  &#125;;
+&#125;</code></pre>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🔁 Recap</h2>
+    <p>
+      In this assignment, you practiced converting traditional function
+      declarations to modern arrow functions. You applied concepts like implicit
+      return, parameter syntax, and block body formatting. These skills are
+      essential for writing clean, modern JavaScript—especially in frameworks
+      like React.
+    </p>
+
+    <h2>✅ Submission Checklist</h2>
+    <ul>
+      <li>[ ] All functions converted to arrow function syntax</li>
+      <li>[ ] Used implicit return where appropriate</li>
+      <li>[ ] Used braces and <code>return</code> for multi-line logic</li>
+      <li>[ ] Checked parentheses rules for 0, 1, or multiple parameters</li>
+    </ul>
+
+    <h2>📚 Optional Further Reading</h2>
+    <ul>
+      <li>
+        <a
+          href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions"
+          target="_blank"
+          >MDN: Arrow Functions</a
+        >
+      </li>
+      <li>
+        <a
+          href="https://wesbos.com/javascript/05-arrow-functions/"
+          target="_blank"
+          >Wes Bos: Arrow Functions</a
+        >
+      </li>
+    </ul>
+  </body>
+</html>

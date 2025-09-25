@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registration Form - Phase 3</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Phase 3: Front-End Validations &ndash; Making Your Form Robust!</h1>
+
+      <p>
+        <strong>Goal:</strong> Implement front-end validation in a controlled
+        React form to guide user input and ensure high-quality data collection.
+      </p>
+
+      <h2>Intro</h2>
+      <p>
+        You've built a controlled form that captures user input across different
+        types of fields. That's a huge step! But what happens if a user tries to
+        submit an empty username, or an email without an "@" symbol, or,
+        crucially, if they don't agree to your terms and conditions? Your form
+        needs to be <strong>smart</strong> enough to guide them.
+      </p>
+      <p>
+        This final phase is all about adding
+        <strong>front-end validations</strong>. This means your form will check
+        the user's input right in the browser, providing immediate feedback
+        before it even tries to "submit" the data. This significantly improves
+        the user experience and ensures you collect the data you need.
+      </p>
+
+      <h2>Key Concepts You'll Be Using:</h2>
+      <ul>
+        <li>
+          <strong>Error State</strong>: Just like the values of your inputs, the
+          <strong>error messages</strong> also need to be managed as
+          <strong>state</strong> within your React component. When an input is
+          invalid, you'll set an error message in state; when it becomes valid,
+          you'll clear it.
+        </li>
+        <li>
+          <strong>Validation Logic</strong>: You'll use plain JavaScript
+          <code>if</code> statements, string methods (like <code>length</code>,
+          <code>includes</code>), and logical operators (<code>&&</code>,
+          <code>||</code>) to check if the input meets your rules.
+        </li>
+        <li>
+          <strong>Conditional Rendering</strong>: This is your best friend here!
+          You'll use what you learned about conditional rendering (<code
+            >&&</code
+          >
+          or ternary operators) to display error messages
+          <strong>only</strong> when they exist for a particular input.
+        </li>
+        <li>
+          <strong>User Experience</strong>: This phase makes your form truly
+          user-friendly by telling them exactly what's wrong.
+        </li>
+      </ul>
+
+      <h2>Your Task</h2>
+      <p>
+        Continuing with your <code>RegistrationForm.jsx</code> component,
+        implement the following front-end validation rules:
+      </p>
+
+      <ol>
+        <li>
+          <strong>Error State Setup</strong>:
+
+          <ul>
+            <li>
+              For each input that will have a validation (username, email, fun
+              fact, favorite language, terms), create a new state variable to
+              hold its potential error message. For example:
+              <pre><code>const [usernameError, setUsernameError] = useState('');
+const [emailError, setEmailError] = useState('');
+const [funFactError, setFunFactError] = useState('');
+const [favoriteLanguageError, setFavoriteLanguageError] = useState('');
+const [termsError, setTermsError] = useState('');</code></pre>
+            </li>
+            <li>
+              Initialize these error states as empty strings (<code>''</code>),
+              indicating no error initially.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Display Error Messages in JSX:</strong>
+          <ul>
+            <li>
+              Below <em>each</em> relevant input element in your form,
+              conditionally render its associated error message. Use conditional
+              rendering (<code>&&</code> or ternary operator) to show the
+              message only if it's not an empty string. You can style it red for
+              visibility.
+              <pre><code>&lt;label&gt;
+  Username:
+  &lt;input type=&quot;text&quot; value={username} onChange={(e) =&gt; setUsername(e.target.value)} /&gt;
+&lt;/label&gt;
+{usernameError &amp;&amp; &lt;p style={{ color: &apos;red&apos;, fontSize: &apos;0.8em&apos; }}&gt;{usernameError}&lt;/p&gt;}</code></pre>
+            </li>
+            <li>
+              Repeat this for email, fun fact, favorite language, and the terms
+              checkbox.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong
+            >Implement Validation Logic in <code>handleSubmit</code>:</strong
+          >
+
+          <ul>
+            <li>
+              Your primary validation will occur inside your
+              <code>handleSubmit</code>
+              function, right before the <code>alert()</code>.
+            </li>
+            <li>
+              <strong>Clear Previous Errors</strong>: At the very beginning of
+              <code>handleSubmit</code>, reset all error states to empty
+              strings. This ensures you're starting with a clean slate for each
+              submission attempt.
+              <pre><code>const handleSubmit = (event) => {
+  event.preventDefault();
+  // Clear all errors from previous attempt
+  setUsernameError('');
+  setEmailError('');
+  setFunFactError('');
+  setFavoriteLanguageError('');
+  setTermsError('');
+
+  let isValid = true; // Flag to track overall form validity
+  // ... rest of validation logic ...
+};</code></pre>
+            </li>
+            <li>
+              <strong>Required Field Validation (Username, Email)</strong>:
+              <ul>
+                <li>
+                  Check if <code>username</code> is empty. If it is, set
+                  <code
+                    >setUsernameError('Username is required.') and set isValid =
+                    false;</code
+                  >.
+                </li>
+                <li>
+                  Check if <code>email</code> is empty. If it is, set
+                  <code>setEmailError('Email is required.')</code> and set
+                  <code>isValid = false;</code>.
+                </li>
+              </ul>
+            </li>
+            <li>
+              <strong>Minimum Length Validation (Username)</strong>:
+              <ul>
+                <li>
+                  If <code>username</code> is not empty, check if
+                  <code>username.length < 3</code>. If it is, set
+                  <code
+                    >setUsernameError('Username must be at least 3
+                    characters.')</code
+                  >
+                  and set <code>isValid = false;</code>. (Remember: you might
+                  want to chain these checks, or prioritize "required" over
+                  "length" in the error message).
+                </li>
+              </ul>
+            </li>
+            <li>
+              <strong>Basic Email Format Validation</strong>:
+              <ul>
+                <li>
+                  If <code>email</code> is not empty, check if
+                  <code>!email.includes('@')</code>. If it doesn't contain an
+                  <code>@</code>, set
+                  <code
+                    >setEmailError('Please enter a valid email address.')</code
+                  >
+                  and set <code>isValid = false;</code>.
+                </li>
+              </ul>
+            </li>
+            <li>
+              <strong>"Agree to Terms" Checkbox Validation</strong>:
+              <ul>
+                <li>
+                  Check if <code>agreedToTerms</code> is false. If it is, set
+                  <code
+                    >setTermsError('You must agree to the terms and
+                    conditions.')</code
+                  >
+                  and set <code>isValid = false;</code>.
+                </li>
+              </ul>
+            </li>
+            <li>
+              <strong
+                >Fun Fact and Favorite Language Validation (Your
+                Choice!)</strong
+              >:
+              <ul>
+                <li>
+                  For <code>funFact</code> and <code>favoriteLanguage</code>,
+                  you are challenged to come up with your own simple validation
+                  rule.
+                </li>
+                <li>
+                  For <code>funFact</code>, you could check if it's too short or
+                  too long. Implement the logic inside
+                  <code>handleSubmit</code> and set the corresponding error
+                  state (<code>setFunFactError</code>) if your rule is violated,
+                  and remember to set <code>isValid = false;</code>.
+                </li>
+                <li>
+                  For <code>favoriteLanguage</code>, you will need to check if
+                  the user has selected "None" (the "Please select a language"
+                  option). If <code>favoriteLanguage</code> is still
+                  <code>"None"</code>, set
+                  <code>
+                    setFavoriteLanguageError('Please select your favorite
+                    language.')
+                  </code>
+                  and set <code>isValid = false;</code>.
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Prevent Submission on Errors:</strong>
+
+          <ul>
+            <li>
+              After all your validation checks in <code>handleSubmit</code>,
+              check your <code>isValid</code> flag.
+            </li>
+            <li>
+              If <code>isValid</code> is <code>false</code>, immediately
+              <code>return;</code> from the <code>handleSubmit</code> function.
+              This will prevent your <code>alert()</code> (and any actual data
+              submission in a real app) from happening if there are any errors.
+            </li>
+            <li>
+              Only if <code>isValid</code> remains <code>true</code> after all
+              checks, proceed with your <code>alert()</code> showing the form
+              data.
+            </li>
+          </ul>
+        </li>
+      </ol>
+
+      <hr style="border-top: 1px solid darkgray" />
+
+      <p>
+        <strong>Don't Forget React DevTools!</strong> As you implement these
+        validations, constantly check your
+        <code>RegistrationForm</code> component in the React DevTools
+        "Components" tab. Observe how your error state variables
+        (<code>usernameError</code>, <code>emailError</code>, etc.) change from
+        empty strings to error messages and back as you type and interact with
+        the form. This is the best way to debug your validation logic!
+      </p>
+
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>A Note on the HTML <code>required</code> Attribute:</h2>
+
+      <p>
+        You might be familiar with the HTML <code>required</code> attribute
+        (e.g., <code>&lt;input type=&quot;text&quot; required /&gt;</code>).
+        While <code>required</code> provides basic browser-level validation,
+        we're intentionally focusing on implementing JavaScript-based
+        validations in React.
+      </p>
+
+      <p>Why? Because:</p>
+
+      <ul>
+        <li>
+          <strong>Customization</strong>: Browser-native validation messages are
+          hard to style or customize. With React, you have full control over how
+          errors look and behave.
+        </li>
+        <li>
+          <strong>Consistency</strong>: Your JavaScript validation logic will be
+          consistent across all browsers and devices, giving users the same
+          experience.
+        </li>
+        <li>
+          <strong>Complex Logic</strong>: You can implement much more complex
+          validation rules (like checking email format, password strength, or
+          conditional validations) with JavaScript than with simple HTML
+          attributes.
+        </li>
+        <li>
+          <strong>Learning</strong>: For this assignment, we want you to
+          actively practice the React state management and conditional rendering
+          needed for validations, which the HTML <code>required</code> attribute
+          would bypass.
+        </li>
+      </ul>
+      <p>
+        So, for the purpose of this exercise, do not add the
+        <code>required</code> attribute to your input elements. Focus on
+        building the validation logic entirely with React and JavaScript!
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+      <h2>🌟 Challenge Accepted? Elevate Your Validation Game!</h2>
+      <p>
+        If you're cruising through the main tasks and want to push your skills
+        further, try tackling one or more of these advanced validation
+        techniques. These are common patterns in professional React development.
+      </p>
+
+      <ol>
+        <li>
+          <strong>Unified State Object for Errors:</strong>
+
+          <ul>
+            <li>
+              Instead of having a separate <code>useState</code> call for every
+              single error message (<code>usernameError</code>,
+              <code>emailError</code>, etc.), try to manage all your form errors
+              within a <strong> single state object </strong>.
+            </li>
+            <li>
+              <strong>Hint</strong>: You'd initialize your error state like
+              <code>const [formErrors, setFormErrors] = useState({});</code> (an
+              empty object). When setting an error, you'll need to update only
+              the specific property, preserving the others using the spread
+              operator (<code>...prevErrors, [name]: 'New error message'</code
+              >).
+            </li>
+            <li>
+              <strong>Benefit</strong>: This keeps your state declarations
+              cleaner, especially for larger forms.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Separate Function for Validations:</strong>
+
+          <ul>
+            <li>
+              Right now, all your validation logic lives directly inside your
+              <code>handleSubmit</code> function. For larger forms, this can get
+              messy. Try extracting all your validation checks into their
+              <strong> own dedicated function </strong>, perhaps called
+              <code>validateForm</code>.
+            </li>
+            <li>
+              <strong>Hint</strong>: This <code>validateForm</code> function
+              could take the current <code>formData</code> (if you're using a
+              unified state for form data) or individual state values as
+              arguments. It should then
+              <strong>return an object</strong> containing all the error
+              messages it found. Your <code>handleSubmit</code> would then call
+              <code>validateForm</code>, get the errors, and update the error
+              state accordingly.
+            </li>
+            <li>
+              <strong>Benefit</strong>: Makes your
+              <code>handleSubmit</code> function much cleaner and promotes
+              reusable validation logic.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong
+            >Show Errors <code>onBlur</code> (When the User Leaves an
+            Input):</strong
+          >
+
+          <ul>
+            <li>
+              Currently, all errors appear at once when the user tries to submit
+              the form. A better user experience is to show errors related to a
+              specific field
+              <em>as soon as the user finishes typing in that field</em>.
+            </li>
+            <li>
+              <strong>Hint</strong>: Use the <code>onBlur</code> event on each
+              <code>&lt;input&gt;</code>, <code>&lt;textarea&gt;</code>, and
+              <code>&lt;select&gt;</code> element. When an input loses focus,
+              you can run a specific validation check for
+              <em>that single input</em> and update its corresponding error
+              state.
+            </li>
+            <li>
+              <strong>Advanced Hint</strong>: To avoid showing "required" errors
+              immediately when the page loads, you might need an additional
+              state variable (e.g.,
+              <code>const [touched, setTouched] = useState({});</code>) to track
+              which inputs the user has actually interacted with. You'd then
+              only display an error if the field is invalid <em>and</em>
+              <code>touched</code>.
+            </li>
+            <li>
+              <strong>Benefit</strong>: Provides immediate, less intrusive
+              feedback to the user, guiding them through the form more
+              naturally.
+            </li>
+          </ul>
+        </li>
+      </ol>
+      <hr style="border-top: 1px solid darkgray" />
+      <h2>Recap</h2>
+      <p>
+        This phase brings together much of what you've learned: state
+        management, conditional rendering, and basic JavaScript logic. By
+        implementing front-end validations, you're not just making your form
+        functional, you're making it <strong>smart and user-friendly</strong>.
+        You're guiding the user towards correct input, which is a hallmark of
+        professional web applications. Mastering validations is a critical skill
+        for any React developer!
+      </p>
+
+      <h2>Optional Further Reading</h2>
+      <ul>
+        <li>
+          <a
+            href="https://react.dev/learn/adding-interactivity#forms"
+            target="_blank"
+            >React: Forms</a
+          >
+        </li>
+      </ul>
+    </div>
+  </body>
+</html>

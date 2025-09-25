@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Assignment: Work the List – Pizza Edition</title>
+  </head>
+  <body>
+    <h1>🍕 Assignment: Work the List – Pizza Edition</h1>
+    <p>
+      <strong>Goal:</strong> Practice filtering, mapping, and transforming data
+      from a dataset of pizza orders. Use array methods like
+      <code>.filter()</code>, <code>.map()</code>, and <code>.flat()</code> to
+      solve each challenge.
+    </p>
+
+    <h2>📚 Introduction</h2>
+    <p>
+      In earlier lessons, you learned how to work with arrays and objects using
+      methods like <code>.map()</code> and <code>.filter()</code>. This
+      assignment puts those skills into practice by diving into a realistic
+      dataset: pizza orders! You'll extract, transform, and summarize order data
+      without mutating the original list. This mirrors how data is often handled
+      in real-world apps like dashboards, reports, or online stores.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>📦 Dataset</h2>
+    <p>Use the following array in all your challenges:</p>
+    <pre><code>const orders = [
+  &#123; id: 1, toppings: ["mushroom", "cheese"], size: "large", isDelivered: false &#125;,
+  &#123; id: 2, toppings: ["pineapple", "sausage", "veggie"], size: "small", isDelivered: true &#125;,
+  &#123; id: 3, toppings: ["cheese", "veggie", "olive"], size: "small", isDelivered: false &#125;,
+  &#123; id: 4, toppings: ["onion"], size: "medium", isDelivered: false &#125;,
+  &#123; id: 5, toppings: ["cheese", "pineapple", "olive"], size: "medium", isDelivered: false &#125;,
+  &#123; id: 6, toppings: ["pepperoni", "sausage", "pineapple"], size: "large", isDelivered: false &#125;,
+  &#123; id: 7, toppings: ["cheese"], size: "large", isDelivered: true &#125;,
+  &#123; id: 8, toppings: ["bacon", "pepperoni", "olive"], size: "small", isDelivered: false &#125;,
+  &#123; id: 9, toppings: ["pepperoni"], size: "small", isDelivered: true &#125;,
+  &#123; id: 10, toppings: ["olive", "veggie"], size: "medium", isDelivered: true &#125;,
+  &#123; id: 11, toppings: ["bacon", "onion", "olive"], size: "medium", isDelivered: false &#125;,
+  &#123; id: 12, toppings: ["green pepper"], size: "medium", isDelivered: true &#125;,
+  &#123; id: 13, toppings: ["veggie", "cheese", "onion"], size: "large", isDelivered: false &#125;,
+  &#123; id: 14, toppings: ["mushroom", "onion", "sausage"], size: "large", isDelivered: true &#125;,
+  &#123; id: 15, toppings: ["pineapple", "green pepper", "sausage"], size: "large", isDelivered: false &#125;,
+  &#123; id: 16, toppings: ["sausage", "pineapple", "mushroom"], size: "large", isDelivered: false &#125;,
+  &#123; id: 17, toppings: ["green pepper", "pepperoni"], size: "medium", isDelivered: false &#125;,
+  &#123; id: 18, toppings: ["green pepper"], size: "medium", isDelivered: true &#125;,
+  &#123; id: 19, toppings: ["pepperoni", "mushroom", "cheese"], size: "medium", isDelivered: false &#125;,
+  &#123; id: 20, toppings: ["olive", "green pepper", "onion"], size: "large", isDelivered: true &#125;
+];</code></pre>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🧪 Your Turn</h2>
+
+    <h3>1. Get Undelivered Orders</h3>
+    <p>
+      Return an array of all orders where <code>isDelivered</code> is
+      <code>false</code>.
+    </p>
+
+    <h3>2. List All Toppings</h3>
+    <p>Return a single array of all toppings, including duplicates.</p>
+    <p>
+      <em
+        >Hint: Use <code>.map()</code> to get toppings arrays, then
+        <code>.flat()</code>.</em
+      >
+    </p>
+
+    <h3>3. IDs of Large Pizzas</h3>
+    <p>Return an array of IDs where the size is <code>"large"</code>.</p>
+
+    <h3>4. Undelivered Pizza Sizes</h3>
+    <p>Return an array of the sizes of pizzas that haven’t been delivered.</p>
+
+    <h3>5. Filter Orders That Include Pepperoni</h3>
+    <p>
+      Return all orders that include <code>"pepperoni"</code> in the toppings
+      array.
+    </p>
+
+    <h3>6. Count the Number of Medium Pizzas</h3>
+    <p>Return the total number of pizzas with size <code>"medium"</code>.</p>
+
+    <h3>7. Get a List of Unique Toppings</h3>
+    <p>Return an array of all toppings without duplicates.</p>
+    <p>
+      <em>Hint: Use <code>.flat()</code> and <code>new Set()</code>.</em>
+    </p>
+
+    <h3>8. Toppings of Delivered Large Pizzas</h3>
+    <p>
+      Return only the <code>toppings</code> arrays of pizzas that are both
+      <code>"large"</code> and delivered.
+    </p>
+
+    <h3>9. Generate a Summary of Each Order</h3>
+    <p>Return a new array where each item looks like:</p>
+    <pre><code>&#123; id: 1, summary: "large pizza with mushroom, cheese (not delivered)" &#125;</code></pre>
+
+    <h3>10. BONUS: Most Common Topping</h3>
+    <p>Return the topping that appears most frequently across all orders.</p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🔁 Recap</h2>
+    <ul>
+      <li>
+        You practiced using <code>.filter()</code> and <code>.map()</code> to
+        process arrays
+      </li>
+      <li>You learned how to flatten nested arrays and extract values</li>
+      <li>You got comfortable transforming data without mutation</li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>✅ Submission Checklist</h2>
+    <ul>
+      <li>
+        [ ] Used <code>.map()</code> or <code>.filter()</code> in each task
+      </li>
+      <li>[ ] Did not modify the original <code>orders</code> array</li>
+      <li>[ ] Bonus challenge handled tallying and frequency correctly</li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>📚 Optional Further Reading</h2>
+    <ul>
+      <li>
+        <a
+          href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map"
+          target="_blank"
+          >MDN: Array.prototype.map()</a
+        >
+      </li>
+      <li>
+        <a
+          href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter"
+          target="_blank"
+          >MDN: Array.prototype.filter()</a
+        >
+      </li>
+      <li>
+        <a
+          href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/flat"
+          target="_blank"
+          >MDN: Array.prototype.flat()</a
+        >
+      </li>
+    </ul>
+  </body>
+</html>

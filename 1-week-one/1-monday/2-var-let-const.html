@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>var, let, and const</title>
+  </head>
+  <body>
+    <h1><code>var</code>, <code>let</code>, and <code>const</code></h1>
+    <p>
+      <strong>Goal:</strong> Understand the differences between
+      <code>var</code>, <code>let</code>, and <code>const</code> so you can
+      write modern, bug-resistant JavaScript — especially in React apps.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>📥 Intro</h2>
+    <p>
+      Back in Week 1, we explored <strong>variable scope</strong> using the
+      “neighborhood and house” analogy:
+    </p>
+    <ul>
+      <li><strong>Global scope</strong> = The whole neighborhood</li>
+      <li><strong>Function scope</strong> = The house</li>
+      <li><strong>Block scope</strong> = The room</li>
+    </ul>
+    <p>
+      We learned that <code>let</code> gives us <strong>block scope</strong> —
+      which is useful for keeping our variables safely inside the “room” they
+      belong to.
+    </p>
+    <p>
+      In this lesson, we’ll compare all three ways to declare a variable in
+      JavaScript: <code>var</code>, <code>let</code>, and <code>const</code>.
+      Each has different scoping and reassignment rules — and only two of them
+      should be part of your modern JavaScript toolkit.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>❌ <code>var</code> (Don’t Use It)</h2>
+    <pre><code>var message = "hello";</code></pre>
+    <ul>
+      <li>
+        <code>var</code> is the <strong>old</strong> way to declare variables
+      </li>
+      <li>It’s <strong>function-scoped</strong>, not block-scoped</li>
+      <li>
+        That means it ignores rooms and treats the whole house as one open space
+      </li>
+      <li>
+        Can lead to <strong>confusing bugs</strong>, especially with loops or
+        conditionals
+      </li>
+    </ul>
+    <blockquote>
+      ✅ It's valid, but <strong>not recommended</strong>. You'll rarely (if
+      ever) see <code>var</code> in modern JavaScript or React.
+    </blockquote>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>✅ <code>let</code> (Use When You’ll Reassign)</h2>
+    <pre><code>let score = 0;
+score = 1; // ✅ OK</code></pre>
+    <ul>
+      <li>
+        <code>let</code> is <strong>block-scoped</strong> (it respects rooms)
+      </li>
+      <li>
+        Use <code>let</code> when you plan to <strong>reassign</strong> the
+        variable later
+      </li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>✅ <code>const</code> (Use by Default)</h2>
+    <pre><code>const name = "Ada";
+name = "Alan"; // ❌ Error</code></pre>
+    <ul>
+      <li><code>const</code> is also <strong>block-scoped</strong></li>
+      <li>You <strong>can’t reassign</strong> a <code>const</code> variable</li>
+      <li>This makes it easier to read and trust your code</li>
+    </ul>
+
+    <p>React uses <code>const</code> a lot — for good reason:</p>
+    <pre><code>const [count, setCount] = useState(0);</code></pre>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>⚠️ But What About Objects?</h2>
+    <pre><code>const user = { name: "Ada" };
+user.name = "Alan"; // ✅ This works</code></pre>
+    <ul>
+      <li><code>const</code> <strong>prevents reassignment</strong></li>
+      <li>
+        It does <strong>not</strong> freeze the contents of an object or array
+      </li>
+    </ul>
+    <blockquote>
+      Think of it like this: the <strong>label</strong> on the box can’t change
+      — but the <strong>contents</strong> can.
+    </blockquote>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🔁 Recap</h2>
+    <table border="1" cellpadding="8">
+      <thead>
+        <tr>
+          <th>Keyword</th>
+          <th>Can Reassign?</th>
+          <th>Block Scoped?</th>
+          <th>Recommended?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>var</code></td>
+          <td>✅</td>
+          <td>❌ (function)</td>
+          <td>🚫 Avoid it</td>
+        </tr>
+        <tr>
+          <td><code>let</code></td>
+          <td>✅</td>
+          <td>✅</td>
+          <td>✅ When needed</td>
+        </tr>
+        <tr>
+          <td><code>const</code></td>
+          <td>❌</td>
+          <td>✅</td>
+          <td>✅ Use by default</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>
+      💡 In React, you’ll almost always use <code>const</code>, especially for
+      things like state, props, and component declarations.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>💪 Your Turn</h2>
+    <ul>
+      <li>
+        Create a <code>var</code>, <code>let</code>, and
+        <code>const</code> variable. Try reassigning each one.
+      </li>
+      <li>
+        Create a <code>const</code> object and change one of its properties.
+      </li>
+      <li>
+        Use <code>let</code> inside an <code>if</code> block and see if it’s
+        accessible outside.
+      </li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>📚 Optional Further Reading</h2>
+    <ul>
+      <li>
+        <a
+          href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let"
+          target="_blank"
+          rel="noopener"
+          >MDN: let</a
+        >
+      </li>
+      <li>
+        <a
+          href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/const"
+          target="_blank"
+          rel="noopener"
+          >MDN: const</a
+        >
+      </li>
+    </ul>
+  </body>
+</html>

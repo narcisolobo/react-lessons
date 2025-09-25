@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Updating State Based on Previous State</title>
+  </head>
+  <body>
+    <h1>Updating State Based on Previous State</h1>
+
+    <p><strong>Goal: </strong>Learn how to safely update React state when the new value depends on the previous value.</p>
+
+    <h2>📘 Intro</h2>
+    <p>
+      Sometimes, your new state value depends on the <strong>previous</strong> state.
+      In those cases, it's best to use a <strong>function</strong> when calling your state setter.
+    </p>
+    <p>
+      This helps you avoid issues with stale values — especially when state updates are
+      <em>batched</em> or <em>asynchronous</em>.
+    </p>
+
+    <h2>⚠️ The Problem</h2>
+    <p>Imagine this code:</p>
+    <pre><code>setCount(count + 1);</code></pre>
+    <p>
+      If <code>count</code> is being updated multiple times quickly (like from a
+      button spam), this might not use the most recent value.
+    </p>
+
+    <h2>✅ The Safer Way</h2>
+    <p>Instead, pass a function to the setter:</p>
+    <pre><code>setCount(prevCount =&gt; prevCount + 1);</code></pre>
+    <p>
+      This ensures you're always working with the <strong>latest</strong> value
+      of state, no matter what else is happening in the component.
+    </p>
+
+    <h2>🔍 How It Works</h2>
+    <ul>
+      <li><code>setCount</code> can take a <strong>value</strong> or a <strong>function</strong></li>
+      <li>If you pass a function, React calls it with the current state</li>
+      <li>The value you return becomes the new state</li>
+    </ul>
+
+    <h2>🔁 Recap</h2>
+    <ul>
+      <li>Use a function when the new state depends on the previous state</li>
+      <li>This avoids stale values and makes your component more reliable</li>
+      <li>It's a good habit and a common best practice in React</li>
+    </ul>
+
+    <h2>🧪 Your Turn</h2>
+    <p>Update your counter to use this pattern:</p>
+    <pre><code>const handleClick = () =&gt; &#123;
+  setCount(prev =&gt; prev + 1);
+&#125;;</code></pre>
+    <p>
+      Now your counter will always work as expected — even if React batches
+      state updates behind the scenes.
+    </p>
+
+    <h2>📚 Further Reading</h2>
+    <ul>
+      <li>
+        <a href="https://react.dev/learn/updating-objects-in-state" target="_blank">
+          React Docs – Updating State Based on Previous State
+        </a>
+      </li>
+      <li>
+        <a href="https://react.dev/reference/react/useState" target="_blank">
+          React Docs – useState API
+        </a>
+      </li>
+      <li>
+        <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions" target="_blank">
+          MDN – Arrow Functions
+        </a>
+      </li>
+    </ul>
+  </body>
+</html>

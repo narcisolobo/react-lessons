@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Catch-All Route: Handling Unmatched Routes</title>
+    <link rel="stylesheet" href="../../../css/pico.amber.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>The Catch-All Route: Handling Unmatched Routes</h1>
+
+      <p>
+        <strong>Goal:</strong> Understand the importance of handling unmatched
+        routes in a Single-Page Application and learn how to implement a
+        "catch-all" route using React Router to display a custom 404 "Not Found"
+        page.
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+      <h2>Introduction: Avoiding the Blank Page (and the Silence)</h2>
+      <p>
+        Remember back in the lesson "Introduction to Nested Routes: The
+        <code>index</code>
+        Route", when you clicked a product link like
+        <code>/products/1</code> before defining the dynamic route? Your app
+        went blank, and React Router silently logged "No routes matched
+        location..." in your console.
+      </p>
+
+      <p>
+        While this technically prevents a full page crash, it's terrible user
+        experience! A blank page gives the user no information, making them
+        think your application is broken. In a robust web application, when a
+        user tries to navigate to a URL that doesn't correspond to any defined
+        route, they should be shown a friendly "404: Page Not Found" message.
+      </p>
+
+      <p>
+        React Router allows us to implement a "catch-all" route that acts as a
+        fallback for any URL that doesn't match an existing definition.
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+      <h2>Implementing a Catch-All Route (<code>path="*"</code>)</h2>
+      <p>
+        A catch-all route is simply a <code>Route</code> component with its
+        <code>path</code> prop set to <code>*</code>. This asterisk acts as a
+        wildcard, matching any URL that hasn't been matched by the
+        <code>Routes</code> component's preceding <code>Route</code> children.
+      </p>
+
+      <p>
+        <strong>Key Rule:</strong> The catch-all <code>Route</code> must be
+        <strong>
+          the very last
+          <code>Route</code> within your <code>Routes</code> component </strong
+        >. If it's placed earlier, it would "catch" everything before other
+        specific routes have a chance to match.
+      </p>
+
+      <ol>
+        <li>
+          <strong>Create <code>src/pages/NotFoundPage.jsx</code>:</strong>
+          <p>This component will display the message for unmatched routes.</p>
+          <pre><code>// src/pages/NotFoundPage.jsx
+
+function NotFoundPage() {
+  return (
+    &lt;section&gt;
+      &lt;h1&gt;404: Page Not Found&lt;/h1&gt;
+      &lt;p&gt;Oops! The page you&apos;re looking for doesn&apos;t exist.&lt;/p&gt;
+      {/* You might add a link back to the home page here */}
+    &lt;/section&gt;
+  );
+}
+
+export default NotFoundPage;</code></pre>
+        </li>
+        <li>
+          <strong>Add the Catch-All Route in <code>src/App.jsx</code>:</strong>
+          <p>
+            Place this new <code>Route</code> as the very last child within your
+            <code>Routes</code> component.
+          </p>
+          <pre><code>// src/App.jsx (updated)
+import '@picocss/pico/css/pico.min.css';
+import { Routes, Route } from 'react-router';
+import HomePage from './pages/HomePage';
+import AboutPage from './pages/AboutPage';
+import Products from './pages/Products';
+import ProductDetails from './pages/ProductDetails';
+import Nav from './components/Nav';
+import NotFoundPage from './pages/NotFoundPage'; // NEW: Import NotFoundPage
+
+function App() {
+  return (
+    &lt;&gt;
+      &lt;Nav /&gt;
+      &lt;div className=&quot;container&quot;&gt;
+        &lt;Routes&gt;
+          &lt;Route path=&quot;/&quot; element={&lt;HomePage /&gt;} /&gt;
+          &lt;Route path=&quot;/about&quot; element={&lt;AboutPage /&gt;} /&gt;
+          &lt;Route path=&quot;/products&quot;&gt;
+            &lt;Route index element={&lt;Products /&gt;} /&gt;
+            &lt;Route path=&quot;:productId&quot; element={&lt;ProductDetails /&gt;} /&gt;
+          &lt;/Route&gt;
+          {/* NEW: Catch-all Route - MUST be the last one! */}
+          &lt;Route path=&quot;*&quot; element={&lt;NotFoundPage /&gt;} /&gt;
+        &lt;/Routes&gt;
+      &lt;/div&gt;
+    &lt;/&gt;
+  );
+}
+
+export default App;</code></pre>
+        </li>
+      </ol>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Your Turn:</h2>
+      <ol>
+        <li>Create <code>src/pages/NotFoundPage.jsx</code> as shown.</li>
+        <li>
+          Update your <code>src/App.jsx</code> to import
+          <code>NotFoundPage</code> and add the <code>Route path="*"</code> as
+          the last route definition.
+        </li>
+        <li>
+          Test your catch-all route!
+          <ul>
+            <li>Run your app (<code>npm run dev</code>).</li>
+            <li>
+              In your browser's address bar, try navigating to a completely
+              invalid URL, like:
+              <ul>
+                <li>
+                  <code>http://localhost:5173/this-page-does-not-exist</code>
+                </li>
+                <li><code>http://localhost:5173/about/extra-segment</code></li>
+              </ul>
+            </li>
+            <li>
+              You should now see your "404: Page Not Found" component displayed
+              instead of a blank screen!
+            </li>
+          </ul>
+        </li>
+      </ol>
+      <p>
+        Handling unmatched routes is a small but important detail that makes
+        your application more professional and user-friendly.
+      </p>
+    </div>
+  </body>
+</html>

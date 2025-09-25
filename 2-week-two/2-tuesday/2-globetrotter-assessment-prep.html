@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Assignment: GlobeTrotter - Your Interactive Country Search App!
+    </title>
+    <link rel="stylesheet" href="../../../css/pico.amber.min.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Assignment: GlobeTrotter - Your Interactive Country Search App!</h1>
+      <div
+        style="
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 2rem;
+          margin-block: 2rem;
+        ">
+        <figure>
+          <img
+            src="./images/initial-state.png"
+            alt="GlobeTrotter initial state"
+            style="display: block; width: 100%" />
+          <figcaption>Initial state - all countries displayed</figcaption>
+        </figure>
+        <figure>
+          <img
+            src="./images/filtered-state.png"
+            alt="GlobeTrotter filtered state"
+            style="display: block; width: 100%" />
+          <figcaption>Filtered state - search results displayed</figcaption>
+        </figure>
+        <figure>
+          <img
+            src="./images/no-results.png"
+            alt="GlobeTrotter no results"
+            style="display: block; width: 100%" />
+          <figcaption>Empty search results</figcaption>
+        </figure>
+      </div>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <p>
+        You've built a solid foundation in React, mastering components, state,
+        props, and dynamic lists. This assignment,
+        <strong>GlobeTrotter</strong>, is an optional challenge designed to
+        further test your skills and prepare you for your assessment.
+      </p>
+
+      <p>
+        <strong>
+          It is highly recommended only for students who have successfully
+          completed the Moviedex project.
+        </strong>
+        If you tackle this challenge, you'll practice applying core React
+        patterns while developing your self-sufficiency in understanding
+        documentation and solving problems independently.
+      </p>
+
+      <p>
+        Your goal is to build an interactive country search application, much
+        like the one shown in the screenshots above.
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h3>Important Note on Styling:</h3>
+      <p>
+        This assignment is focused on
+        <strong> React functionality and component architecture </strong>, not
+        CSS styling. You are
+        <strong>
+          not required to match the visual design of the screenshots exactly </strong
+        >. Your primary goal is to make the app functional and readable,
+        demonstrating your mastery of the React concepts.
+      </p>
+
+      <p>
+        You are free to do as much or as little styling as you are comfortable
+        with, and to style the project to your own aesthetics. This is not a
+        styling challenge!
+      </p>
+
+      <p>
+        Here are some approaches you could take for styling, based on what
+        you've learned:
+      </p>
+
+      <ul>
+        <li>
+          <strong>Global CSS file:</strong> Using <code>index.css</code> or
+          <code>App.css</code> to define styles.
+        </li>
+        <li>
+          <strong>Inline style props:</strong> Using
+          <code>style={{backgroundColor: &apos;blue&apos;}}</code> directly in
+          your JSX.
+        </li>
+        <li>
+          <strong>CSS Modules:</strong> If you prefer, using
+          <code>.module.css</code> files for scoped styles.
+        </li>
+        <li>
+          <strong>Bootstrap:</strong> You can link to Bootstrap via a CDN in the
+          <code> &lt;head&gt; </code> of your <code>index.html</code> file to
+          get quick styling.
+        </li>
+      </ul>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h3>Getting Started:</h3>
+      <ol>
+        <li>
+          <strong>Start a New React Project:</strong> If you haven't already,
+          create a fresh React project using Vite:
+          <pre><code>npm create vite@latest my-globetrotter
+cd my-globetrotter
+npm install
+npm run dev</code></pre>
+        </li>
+        <li>
+          <strong>Prepare Your Country Data:</strong>
+
+          <ul>
+            <li>
+              You will be provided with a zip file containing screenshots and a
+              JavaScript file named <code>index.js</code>.
+            </li>
+            <li>Extract this zip file.</li>
+            <li>
+              In your React project, create a folder structure
+              <code>src/data/</code> (so <code>src/data/index.js</code>).
+            </li>
+            <li>
+              Place the provided <code>index.js</code> file (which contains the
+              <code>countries</code> array) into your
+              <code>src/data</code> folder.
+            </li>
+          </ul>
+          <pre><code>// src/data/index.js
+export const countries = [
+  { id: "AF", name: "Afghanistan" },
+  { id: "AL", name: "Albania" },
+  { id: "DZ", name: "Algeria" },
+  { id: "AS", name: "American Samoa" },
+  { id: "AD", name: "Andorra" },
+  { id: "AO", name: "Angola" },
+  { id: "AI", name: "Anguilla" },
+  // ... (rest of the country data provided in the index.js file)
+];</code></pre>
+        </li>
+      </ol>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h3>Core Features to Implement:</h3>
+      <p>
+        Your GlobeTrotter app must implement the following core functionalities:
+      </p>
+
+      <ol>
+        <li>
+          <strong>Display All Countries:</strong>
+
+          <ul>
+            <li>
+              Your app should initially display all countries from the countries
+              array.
+            </li>
+            <li>
+              Each <code>country</code> should be rendered as a list item or
+              simple card, showing its <code>name</code>. You can use a
+              <code>table</code> structure as seen in the screenshot, or simply
+              <code>div</code>s/<code>ul</code>s.
+            </li>
+            <li>
+              <strong>Hint:</strong> Apply patterns from "Rendering Lists in
+              React: The Power of <code>.map()</code> and the
+              <code>key</code> Prop" and "Understanding Parent and Child
+              Components."
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Search Input (Controlled Component):</strong>
+
+          <ul>
+            <li>
+              Include an input field (e.g.,
+              <code
+                >&lt;input type=&quot;text&quot; placeholder=&quot;Search
+                countries...&quot; /&gt;</code
+              >) at the top of the app. This input will serve as the search bar.
+            </li>
+            <li>
+              <strong>Important Note:</strong> The
+              <code>SearchForm</code> component (which contains this input) in
+              the screenshot is designed to not have its own internal state for
+              the search term. Instead, it will receive the
+              <code>searchTerm</code> as a <code>value</code> prop and a
+              function to update that term (<code>onSearchChange</code>) as an
+              <code>onChange</code> prop from its parent component. This means
+              its parent will control its state, similar to how your
+              <code>AddMovieForm</code> received <code>onAddMovie</code>. This
+              is a very common pattern for reusable form elements!
+            </li>
+            <li>
+              <strong>Hint:</strong> Think about how <code>value</code> and
+              <code>onChange</code> props are used when a parent fully controls
+              a child component's input.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Live Filtering:</strong>
+
+          <ul>
+            <li>
+              As the user types into the search input, the displayed list of
+              countries should <strong>update in real-time</strong> to show only
+              those countries whose <strong>name</strong> <em>includes</em> the
+              search term.
+            </li>
+            <li>
+              The search should be <strong>case-insensitive</strong> (e.g.,
+              "france" should match "France").
+            </li>
+            <li>
+              If the search input is empty, all countries should be displayed.
+            </li>
+            <li>
+              <strong>Hint:</strong> You'll need to combine the
+              <code>filter()</code> method with the state of your search input.
+              Remember string methods like <code>.includes()</code> or
+              <code>.toLowerCase()</code>. This logic will typically go in your
+              parent component before you <code>map()</code> your items.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>No Results Message:</strong>
+
+          <ul>
+            <li>
+              If the search criteria result in no matching countries, display a
+              clear message like "No results."
+            </li>
+            <li>
+              <strong>Hint:</strong> Use conditional rendering based on the
+              length of your filtered array.
+            </li>
+          </ul>
+        </li>
+      </ol>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h3>🌟 Bonus Challenges:</h3>
+      <p>
+        These challenges will test your ability to go beyond the core lessons,
+        research new concepts, and integrate them into your application. Tackle
+        them in order, or choose the ones that excite you most!
+      </p>
+
+      <h4>Level 1: UI Polish & Basic Data Display</h4>
+      <ol>
+        <li>
+          <strong>Auto-focus the Search Input:</strong>
+
+          <ul>
+            <li>
+              Make the search input field automatically gain focus (the cursor
+              should be blinking in the search box) when the component first
+              loads.
+            </li>
+            <li>
+              <strong>Hint:</strong> This requires interacting directly with the
+              DOM element. You'll need to explore a new React hook called
+              <code>useRef</code> and how it can be used with
+              <code>useEffect</code> to set focus on an input when a component
+              mounts. Research: "React <code>useRef</code> autofocus" or "React
+              <code>useRef</code> <code>focus()</code>."
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Display Number of Search Results:</strong>
+
+          <ul>
+            <li>
+              Above your list of countries, clearly display the number of
+              countries currently shown in the search results (e.g., "Search
+              results: 123 countries.").
+            </li>
+            <li>
+              <strong>Hint:</strong> You'll have access to your filtered array.
+              Simply use its <code>.length</code> property and interpolate it
+              into your JSX.
+            </li>
+          </ul>
+        </li>
+      </ol>
+
+      <h4>Level 2: Advanced Interaction & Performance/Persistence</h4>
+      <p>
+        For this level, choose <strong>ONE</strong> of the following to
+        implement:
+      </p>
+      <ol>
+        <li>
+          <strong>Debounce User Input (Performance Optimization):</strong>
+
+          <ul>
+            <li>
+              Modify your search input so that the list only filters after the
+              user has stopped typing for a short duration (e.g., 300-500
+              milliseconds). This prevents the filter function from running on
+              every single keystroke, improving performance, especially with
+              very large datasets.
+            </li>
+            <li>
+              <strong>Hint:</strong> You will likely need to use JavaScript's
+              <code>setTimeout()</code> and
+              <code>clearTimeout()</code> functions. In React, the
+              <code>useEffect</code> hook is essential for managing these
+              timers, particularly its cleanup function. Research: "React
+              debounce input," "<code>useEffect</code> debounce," "JavaScript
+              debounce function."
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong
+            >Persist Search Term to Local Storage (Data Persistence):</strong
+          >
+
+          <ul>
+            <li>
+              Make your search term "remember" itself! When the user types a
+              search query, it should be saved to <code>localStorage</code>. If
+              the user closes and reopens the browser tab, the search input
+              should automatically show the last search term they typed, and the
+              list should filter accordingly.
+            </li>
+            <li>
+              <strong>Hint:</strong> Research
+              <code>localStorage.getItem()</code> to load the initial search
+              term state. Research <code>localStorage.setItem()</code> to save
+              the search term whenever it changes. Consider how
+              <code>useEffect</code>'s dependencies would play a role in
+              ensuring data is loaded on mount and saved on updates.
+            </li>
+          </ul>
+        </li>
+      </ol>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h3>✨ Maestro Challenge: Full Integration & Mastery</h3>
+      <p>
+        If you've tackled the core features and successfully completed one of
+        the Advanced Bonus challenges, push your skills to the highest level!
+      </p>
+
+      <ul>
+        <li>
+          Implement the
+          <strong><em>other</em> advanced bonus challenge</strong>. If you chose
+          Debounce for Level 2, implement Persistent Search Term here, and vice
+          versa. Your application should now have <em>both</em> performance
+          optimization (debouncing) <em>and</em> data persistence
+          (<code>localStorage</code>) working together seamlessly.
+        </li>
+      </ul>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <p>
+        <strong
+          >Good luck, future React developer! This assignment is designed to let
+          your React skills soar!</strong
+        >
+      </p>
+    </div>
+  </body>
+</html>

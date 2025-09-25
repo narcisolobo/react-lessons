@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Introduction to Destructuring</title>
+  </head>
+  <body>
+    <h1>📘 Introduction to Destructuring</h1>
+    <p>
+      <em
+        >Goal: Learn how to unpack values from objects and arrays using a clean
+        and readable syntax — a common pattern in modern JavaScript and
+        React.</em
+      >
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>📥 Intro</h2>
+    <p>
+      In previous lessons, you've seen how variables can hold complex data like
+      objects or arrays. But often, we just need a few values — not the whole
+      thing.
+    </p>
+    <p>
+      Destructuring helps us <strong>unpack values</strong> directly into
+      variables, making code shorter, clearer, and easier to work with —
+      especially in <strong>React components</strong>.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🔍 What Is Destructuring?</h2>
+    <p>
+      Destructuring is a feature added in <strong>ES6</strong> (also known as
+      ECMAScript 2015). It’s a form of <strong>syntactic sugar</strong> — a
+      cleaner, shorter way to write something you could already do with longer
+      code.
+    </p>
+    <p>
+      Destructuring lets you <em>unpack values from objects or arrays</em> into
+      individual variables.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🧱 Object Destructuring</h2>
+    <p>This is the form you’ll use most often — especially in React.</p>
+
+    <h3>✅ Without Destructuring:</h3>
+    <pre><code>const person = { name: "Ada", age: 205 };
+
+const name = person.name;
+const age = person.age;
+
+console.log(name); // "Ada"
+console.log(age);  // 205
+</code></pre>
+
+    <h3>✅ With Destructuring:</h3>
+    <pre><code>const person = { name: "Ada", age: 205 };
+
+const { name, age } = person;
+
+console.log(name); // "Ada"
+console.log(age);  // 205
+</code></pre>
+
+    <p>It's the same result — but cleaner and more concise.</p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>💡 Why Is It Useful?</h2>
+    <ul>
+      <li>Fewer keystrokes</li>
+      <li>Less repetition</li>
+      <li>Code is easier to read at a glance</li>
+      <li>
+        Especially helpful when you're working with
+        <strong>objects that have many properties</strong> (like props in React)
+      </li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🛠 Destructuring in Function Parameters</h2>
+
+    <h3>Without Destructuring:</h3>
+    <pre><code>function greet(person) {
+  console.log("Hello, " + person.name);
+}</code></pre>
+
+    <h3>With Destructuring:</h3>
+    <pre><code>function greet({ name }) {
+  console.log("Hello, " + name);
+}</code></pre>
+
+    <p>Both do the same thing — but the second version is more direct.</p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>📦 Array Destructuring (Quick Intro)</h2>
+    <pre><code>const coords = [34, 62];
+
+const [x, y] = coords;
+
+console.log(x); // 34
+console.log(y); // 62
+</code></pre>
+    <p>
+      ⚠️ This form is less common <em>right now</em>, but you’ll see it used
+      soon — especially with <code>useState</code>.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🔁 Recap</h2>
+    <ul>
+      <li>
+        <strong>Object destructuring</strong> helps extract properties quickly.
+      </li>
+      <li>
+        <strong>Function parameters</strong> can use destructuring for cleaner
+        definitions.
+      </li>
+      <li>
+        <strong>Array destructuring</strong> is especially helpful with React
+        hooks like <code>useState</code>.
+      </li>
+      <li>Destructuring = fewer lines, more readable code.</li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🧪 Your Turn</h2>
+    <ul>
+      <li>
+        Create an object with multiple properties and use object destructuring
+        to extract two of them.
+      </li>
+      <li>
+        Write a function that accepts an object and uses destructuring in the
+        parameter list.
+      </li>
+      <li>
+        Create an array and use array destructuring to grab the first two
+        values.
+      </li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>📚 Optional Further Reading</h2>
+    <ul>
+      <li>
+        <a
+          href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment"
+          target="_blank"
+          rel="noopener"
+          >MDN: Destructuring assignment</a
+        >
+      </li>
+      <li>
+        <a
+          href="https://javascript.info/destructuring-assignment"
+          target="_blank"
+          rel="noopener"
+          >JavaScript.info: Destructuring</a
+        >
+      </li>
+    </ul>
+  </body>
+</html>

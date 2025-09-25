@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Managing State with useReducer</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Managing State with useReducer</h1>
+
+      <p>
+        <strong>Goal:</strong> Learn how to use the <code>useReducer</code> hook
+        as an alternative to <code>useState</code> for managing more complex
+        state logic within a single component, particularly when state
+        transitions involve multiple sub-values or depend on specific actions.
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Introduction: Beyond <code>useState</code> for Complex State</h2>
+      <p>
+        You've extensively used <code>useState</code> to manage component state,
+        and it's excellent for most scenarios. However, as state logic within a
+        single component becomes more intricate &ndash; perhaps you have
+        multiple related state values that update together, or state updates
+        depend heavily on the previous state in a specific way &ndash; your
+        <code>useState</code>
+        calls and their update functions can start to become lengthy or
+        difficult to manage.
+      </p>
+
+      <p>
+        React offers another powerful hook for state management:
+        <code>useReducer</code>. It's often compared to Redux, as it centralizes
+        state logic outside of your component's JSX, making complex state
+        transitions more predictable and testable. While it can be used for
+        global state (as we'll see in the next lesson),
+        <code>useReducer</code> is also a fantastic tool for managing complex
+        local component state.
+      </p>
+
+      <p>
+        Let's explore <code>useReducer</code> through a simple counter example,
+        where we can increment, decrement, and reset the count.
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Core <code>useReducer</code> Concepts</h2>
+      <p>
+        <code>useReducer</code> works by having a centralized "reducer" function
+        that dictates how state changes in response to "actions."
+      </p>
+
+      <ol>
+        <li>
+          <strong><code>reducer</code> Function:</strong>
+
+          <ul>
+            <li>
+              This is a <strong>pure function</strong> that takes two arguments:
+              the current <code>state</code> and an <code>action</code>.
+            </li>
+            <li>
+              Its sole job is to
+              <strong>return the <code>newState</code></strong> based on the
+              current <code>state</code> and the <code>action</code> it
+              received.
+            </li>
+            <li>
+              It should contain all the logic for how your state can possibly
+              change. It should not perform side effects (like API calls)
+              directly.
+            </li>
+          </ul>
+          <pre><code>const reducer = (state, action) => {
+  // Logic to calculate and return the next state
+  // based on 'state' and 'action'
+};</code></pre>
+        </li>
+        <li>
+          <strong><code>dispatch</code> Function:</strong>
+
+          <ul>
+            <li>
+              This function is what you call from your component (e.g., from an
+              <code>onClick</code> handler) to "dispatch" (send) an
+              <code>action</code> to the <code>reducer</code>.
+            </li>
+            <li>
+              You pass an <code>action</code> object to <code>dispatch</code>.
+              The action is typically a plain JavaScript object that describes
+              "what happened" (e.g., <code> { type: 'INCREMENT' } </code>,
+              <code>{ type: 'RESET' }</code>).
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong><code>initialState</code>:</strong>
+
+          <ul>
+            <li>This is simply the starting value for your state.</li>
+          </ul>
+        </li>
+        <li>
+          <strong><code>useReducer</code> Hook Signature:</strong>
+
+          <ul>
+            <li>
+              You call <code>useReducer</code> inside your functional component,
+              passing it your <code>reducer</code> function and the
+              <code>initialState</code>.
+            </li>
+            <li>
+              It returns an array containing:
+              <ul>
+                <li>The current <code>state</code>.</li>
+                <li>The <code>dispatch</code> function.</li>
+              </ul>
+            </li>
+          </ul>
+          <pre><code>const [state, dispatch] = useReducer(reducer, initialState);</code></pre>
+        </li>
+      </ol>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Simple Counter Example Implementation</h2>
+      <p>
+        Let's build a counter that can <code>INCREMENT</code>,
+        <code>DECREMENT</code>, and <code>RESET</code> using
+        <code>useReducer</code>.
+      </p>
+
+      <ol>
+        <li>
+          <strong>Define the <code>reducer</code> function:</strong>
+          Create this function outside your component to ensure it's not
+          recreated on every render (or make it a memoized callback if it needs
+          to access props/state, but for this simple example, outside is fine).
+          <pre><code>// src/components/Counter.jsx (reducer definition)
+// This reducer function defines how the state changes
+const counterReducer = (state, action) => {
+  switch (action.type) {
+    case 'INCREMENT':
+      return { count: state.count + 1 }; // Return new state object
+    case 'DECREMENT':
+      return { count: state.count - 1 };
+    case 'RESET':
+      return { count: 0 };
+    default:
+      // It's good practice to throw an error for unknown actions
+      throw new Error('Unsupported action type');
+  }
+};</code></pre>
+          <ul>
+            <li>
+              Notice <code>state.count + 1</code>. The
+              <code>state</code> argument here is the current object
+              <code>{ count: value }</code>. We're returning a
+              <em>new</em> state object, just like with <code>useState</code>'s
+              setter functions.
+            </li>
+            <li>
+              The <code>action.type</code> property is a conventional way to
+              identify what kind of action occurred.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Set up <code>useReducer</code> in your component:</strong>
+          <p>
+            Now, let's create our <code>Counter</code> component and use
+            <code>useReducer</code>.
+          </p>
+          <pre><code>// src/components/Counter.jsx (component setup)
+import { useReducer } from 'react';
+
+// (Include the counterReducer function here or above the component)
+
+function Counter() {
+  // Define the initial state for our counter
+  const initialState = { count: 0 };
+
+  // Use the useReducer hook:
+  // It returns the current state and the dispatch function
+  const [state, dispatch] = useReducer(counterReducer, initialState);
+
+  return (
+    &lt;div
+      style={{
+        padding: &apos;20px&apos;,
+        border: &apos;1px solid #ccc&apos;,
+        borderRadius: &apos;8px&apos;,
+        margin: &apos;20px&apos;,
+      }}&gt;
+      &lt;h2&gt;Counter: {state.count}&lt;/h2&gt;
+      &lt;button
+        onClick={() =&gt; dispatch({ type: &apos;INCREMENT&apos; })}
+        style={{ margin: &apos;5px&apos; }}&gt;
+        Increment
+      &lt;/button&gt;
+      &lt;button
+        onClick={() =&gt; dispatch({ type: &apos;DECREMENT&apos; })}
+        style={{ margin: &apos;5px&apos; }}&gt;
+        Decrement
+      &lt;/button&gt;
+      &lt;button
+        onClick={() =&gt; dispatch({ type: &apos;RESET&apos; })}
+        style={{ margin: &apos;5px&apos; }}&gt;
+        Reset
+      &lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default Counter;
+</code></pre>
+          <ul>
+            <li>
+              Notice how each button's <code>onClick</code> handler calls
+              <code>dispatch()</code>, passing a simple action object like
+              <code>{ type: 'INCREMENT' }</code>. The <code>reducer</code> then
+              processes this <code>action</code>.
+            </li>
+          </ul>
+        </li>
+      </ol>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>
+        <code>useReducer</code> vs. <code>useState</code> (A Brief Comparison)
+      </h2>
+      <p>
+        While you could implement this exact counter with <code>useState</code>,
+        <code>useReducer</code> shines in situations where:
+      </p>
+
+      <ul>
+        <li>
+          Your state object has multiple sub-values that are often updated
+          together.
+        </li>
+        <li>
+          The logic for updating state is complex, involving several steps or
+          conditional branches.
+        </li>
+        <li>The next state depends directly on the previous state.</li>
+        <li>
+          You prefer a centralized way to manage all possible state transitions,
+          making it easier to test and debug.
+        </li>
+      </ul>
+      <p>
+        For simple independent values, <code>useState</code> is generally
+        preferred. For complex, interdependent state logic,
+        <code>useReducer</code> can make your code cleaner and more predictable.
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Your Turn:</h2>
+      <ol>
+        <li>Create a new React project.</li>
+        <li>Create <code>src/components/Counter.jsx</code>.</li>
+        <li>
+          Define the <code>counterReducer</code> function (outside or above your
+          component).
+        </li>
+        <li>
+          Implement the <code>Counter</code> component using
+          <code>useReducer</code> as shown, with buttons for Increment,
+          Decrement, and Reset.
+        </li>
+        <li>
+          Render your <code>Counter</code> component in
+          <code>src/App.jsx</code>.
+        </li>
+        <li>
+          Run your app (<code>npm run dev</code>) and test the counter buttons.
+        </li>
+        <li>
+          <strong>Use React DevTools:</strong> Inspect your
+          <code>Counter</code> component. You'll see <code>state</code> and
+          <code>dispatch</code> under the Hooks section. Observe the state
+          updates.
+        </li>
+      </ol>
+      <p>
+        Understanding <code>useReducer</code> gives you a powerful tool for
+        managing complex state, setting the stage for more advanced patterns in
+        React!
+      </p>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" />
+    <title>Preferences App - Mastering the Context API</title>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Preferences App - Mastering the Context API</h1>
+
+      <div
+        style="
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+          gap: 1.5rem;
+          margin-bottom: 1.5rem;
+        ">
+        <figure>
+          <img
+            src="./preferences-context-files/english-medium.png"
+            alt="English, medium font-size" />
+          <figcaption>English, medium font-size.</figcaption>
+        </figure>
+        <figure>
+          <img
+            src="./preferences-context-files/spanish-large.png"
+            alt="Spanish, large font-size" />
+          <figcaption>Spanish, large font-size.</figcaption>
+        </figure>
+      </div>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <p>
+        You've learned that the React Context API is a powerful tool for sharing
+        "global" state across your application without having to "prop drill"
+        data through many intermediate components. Now, it's time to apply this
+        fundamental pattern by building a simple Preferences application!
+      </p>
+
+      <p>
+        Your task is to create a functional app that allows users to set their
+        preferred language and/or font size, and have these preferences
+        automatically update content and styling throughout the application.
+        This is a direct application of the Context API concepts covered in our
+        lessons.
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Important Note on Styling:</h2>
+      <p>
+        <strong>All code examples in this assignment use Bootstrap</strong>,
+        although it is focused on React functionality and Context API
+        implementation, not advanced CSS styling. You are not required to match
+        the visual design of the screenshots exactly. Your primary goal is to
+        make the app functional and readable, demonstrating your mastery of the
+        Context API.
+      </p>
+
+      <p>
+        You are free to do as much or as little styling as you are comfortable
+        with, and to style the project to your own aesthetics.
+      </p>
+
+      <p>
+        Here are some approaches you could take for styling, based on what
+        you've learned:
+      </p>
+
+      <ul>
+        <li>
+          <strong>Global CSS file:</strong> Using index.css or App.css to define
+          styles.
+        </li>
+        <li>
+          <strong>Inline style props:</strong> Using
+          <code>style={{backgroundColor: &apos;blue&apos;}}</code> directly in
+          your JSX.
+        </li>
+        <li>
+          <strong>CSS Modules:</strong> If you prefer, using
+          <code>.module.css</code> files for scoped styles.
+        </li>
+        <li>
+          <strong>Bootstrap:</strong> You can link to Bootstrap via a CDN in the
+          <code>&lt;head&gt;</code> of your <code>index.html</code> file to get
+          quick styling.
+        </li>
+        <li>
+          <strong>Pico CSS:</strong> A minimal CSS framework that provides
+          quick, clean styling with semantic HTML.
+        </li>
+      </ul>
+      <h2>Getting Started:</h2>
+      <ol>
+        <li>
+          Start a New React Project: If you haven't already, create a fresh
+          React project using Vite:
+          <pre><code>npm create vite@latest preferences-app
+cd preferences-app
+npm install
+npm run dev</code></pre>
+        </li>
+      </ol>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Core Features to Implement (Tiered Challenges):</h2>
+      <p>
+        This assignment is structured into progressive levels. Start with the
+        Base Level, then challenge yourself with the Jam-Master level!
+      </p>
+
+      <h3>Base Level: Language Only</h3>
+      <p>
+        <strong>Goal:</strong> Implement a global language preference that
+        updates content throughout your app.
+      </p>
+      <ol>
+        <li>
+          <strong>Global Language Context:</strong>
+
+          <ul>
+            <li>
+              Create a new JavaScript file (e.g.,
+              <code>src/contexts/PreferencesContext.js</code>).
+            </li>
+            <li>
+              Use <code>createContext()</code> to create a
+              <code>PreferencesContext</code> object.
+            </li>
+            <li>
+              This context will initially be responsible for providing the
+              current <code>language</code> (e.g., <code>'en'</code> or
+              <code>'es'</code>) and a <code>setLanguage</code> function to
+              update it.
+            </li>
+            <li>
+              <strong>Initial Context Value:</strong> Set the default context
+              value to an object containing <code>language: 'en'</code> and a
+              dummy <code>setLanguage</code> function.
+            </li>
+          </ul>
+          <pre><code>// src/contexts/PreferencesContext.js
+import { createContext } from 'react';
+
+// Define a dummy setLanguage function for the default context value
+const setLanguage = () => {};
+
+// Create the Context with a default value that includes the initial language preference
+const PreferencesContext = createContext({
+  language: 'en',
+  setLanguage,
+});
+
+export default PreferencesContext;
+</code></pre>
+        </li>
+        <li>
+          <strong>Preferences Provider Component:</strong>
+
+          <ul>
+            <li>
+              Create a new React component (e.g.,
+              <code>src/contexts/PreferencesProvider.jsx</code>).
+            </li>
+            <li>
+              This component will manage the actual <code>language</code> state
+              using <code>useState</code>.
+            </li>
+            <li>
+              It will render <code>PreferencesContext.Provider</code> and pass
+              the <code>language</code> state and its
+              <code>setLanguage</code> function down as the context
+              <code>value</code>.
+            </li>
+            <li>
+              It should accept <code>children</code> as props, so it can wrap
+              other components in your app.
+            </li>
+          </ul>
+          <pre><code>// src/contexts/PreferencesProvider.jsx
+import { useState } from 'react';
+import PreferencesContext from './PreferencesContext'; // Adjust path if needed
+
+function PreferencesProvider({ children }) {
+  // Manage the actual language state
+  const [language, setLanguage] = useState('en');
+
+  return (
+    // Provide both the language state and the setLanguage function
+    &lt;PreferencesContext.Provider value={{ language, setLanguage }}&gt;
+      {children}
+    &lt;/PreferencesContext.Provider&gt;
+  );
+}
+
+export default PreferencesProvider;</code></pre>
+        </li>
+        <li>
+          <strong></strong>
+
+          <ul>
+            <li>
+              Create a new React component (e.g.,
+              <code>src/components/PreferencesForm.jsx</code>).
+            </li>
+            <li>
+              This will be a controlled form that allows the user to select
+              their language.
+            </li>
+            <li>
+              It should use <code>useContext</code> to access the
+              <code>setLanguage</code> function from
+              <code>PreferencesContext</code>.
+            </li>
+            <li>
+              Input: Include one <code>&lt;select&gt;</code> input field for
+              "Language" (with options for English and Spanish).
+            </li>
+            <li>
+              Logic: When the form is submitted, it should call the
+              <code>setLanguage</code> function (from context) with the
+              currently selected language to update the global preference.
+            </li>
+            <li>
+              The label for the form field should dynamically update based on
+              the currently selected language.
+            </li>
+          </ul>
+          <pre><code>// src/components/PreferencesForm.jsx
+import { useContext, useState } from 'react';
+import PreferencesContext from '../contexts/PreferencesContext'; // Adjust path if needed
+
+function PreferencesForm() {
+  // Access language from context to update labels, and setLanguage function
+  const { language, setLanguage } = useContext(PreferencesContext);
+  // Local state for the form input (just language for now)
+  const [formLanguage, setFormLanguage] = useState('en');
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    // Update the global language preference via the context
+    setLanguage(formLanguage);
+  };
+
+  return (
+    &lt;form
+      onSubmit={handleSubmit}
+      className={&grave;card shadow mb-3&grave;}
+      style={{ padding: &apos;20px&apos; }}&gt;
+      &lt;div className=&quot;card-body&quot;&gt;
+        &lt;div className=&quot;mb-3&quot;&gt;
+          &lt;label htmlFor=&quot;language&quot; className=&quot;form-label&quot;&gt;
+            {language === &apos;en&apos; ? &apos;Language:&apos; : &apos;Idioma:&apos;}
+          &lt;/label&gt;
+          &lt;select
+            name=&quot;language&quot;
+            id=&quot;language&quot;
+            className=&quot;form-select&quot;
+            value={formLanguage} // Make it a controlled component
+            onChange={(e) =&gt; setFormLanguage(e.target.value)}&gt;
+            &lt;option value=&quot;en&quot;&gt;
+              {language === &apos;en&apos; ? &apos;English&apos; : &apos;Ingl&eacute;s&apos;}
+            &lt;/option&gt;
+            &lt;option value=&quot;es&quot;&gt;
+              {language === &apos;en&apos; ? &apos;Spanish&apos; : &apos;Espa&ntilde;ol&apos;}
+            &lt;/option&gt;
+          &lt;/select&gt;
+        &lt;/div&gt;
+        &lt;button type=&quot;submit&quot; className=&quot;btn btn-sm btn-primary w-100&quot;&gt;
+          Set Language
+        &lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/form&gt;
+  );
+}
+
+export default PreferencesForm;
+</code></pre>
+        </li>
+        <li>
+          <strong>Main Content Display Component:</strong>
+
+          <ul>
+            <li>
+              Create a new React component (e.g.,
+              <code>src/components/MainContent.jsx)</code>.
+            </li>
+            <li>
+              This component will consume the <code>language</code> preference
+              from <code>PreferencesContext</code>.
+            </li>
+            <li>
+              It should display some text content that changes based on the
+              <code>language</code> preference.
+            </li>
+          </ul>
+          <pre><code>// src/components/MainContent.jsx
+import { useContext } from 'react';
+import PreferencesContext from '../contexts/PreferencesContext'; // Adjust path if needed
+
+function MainContent() {
+  // Consume the language preference from context
+  const { language } = useContext(PreferencesContext);
+
+  // Define content based on language
+  const content = {
+    en: {
+      heading: 'Welcome!',
+      body: 'Use the form above to set your language preference. This setting will help customize your experience throughout the app.',
+    },
+    es: {
+      heading: '¡Bienvenido!',
+      body: 'Usa el formulario de arriba para elegir tu idioma. Esta opción personalizará tu experiencia en toda la aplicación.',
+    },
+  };
+
+  // Select content based on language, fallback to English
+  const { heading, body } = content[language] || content.en;
+
+  return (
+    &lt;main className={&grave;card shadow&grave;} style={{ padding: &apos;20px&apos; }}&gt;
+      &lt;div className=&quot;card-body&quot;&gt;
+        &lt;h1 className=&quot;card-title mb-3&quot;&gt;{heading}&lt;/h1&gt;
+        &lt;p className={&grave;lead&grave;}&gt;{body}&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/main&gt;
+  );
+}
+
+export default MainContent;
+</code></pre>
+        </li>
+      </ol>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h3>🌟 Jam-Master Bonus: Language and Font Size</h3>
+      <p>
+        <strong>Goal:</strong> Expand your app to also include a font size
+        preference, demonstrating how to manage an object in Context and apply
+        multiple preferences.
+      </p>
+
+      <ol>
+        <li>
+          <strong>Update PreferencesContext.js:</strong>
+
+          <ul>
+            <li>
+              You'll need to modify the <code>createContext</code> call to
+              include a <code>fontSize</code> property within the default
+              <code>preferences</code> object.
+            </li>
+            <li>
+              The <code>setPreferences</code> dummy function will now need to
+              reflect it expects an object with both <code>language</code> and
+              <code>fontSize</code>.
+            </li>
+            <li>
+              <strong>Hint:</strong> Your default
+              <code>preferences</code> object will now look like:
+              <code> { language: 'en', fontSize: 'fs-5' } </code>.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Update <code>PreferencesProvider.jsx</code>:</strong>
+
+          <ul>
+            <li>
+              Your <code>useState</code> call for <code>preferences</code> will
+              now manage an object containing both <code>language</code> and
+              <code>fontSize</code>. Initialize both properties.
+            </li>
+            <li>
+              The <code>value</code> prop you pass to
+              <code>PreferencesContext.Provider</code> will need to be an object
+              that includes both the <code>preferences</code> state object
+              itself and the <code>setPreferences</code> function.
+            </li>
+            <li>
+              <strong>Hint:</strong> Your <code>useState</code> will look like:
+              <code>
+                const [preferences, setPreferences] = useState({ ... }); </code
+              >.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Update <code>PreferencesForm.jsx</code>:</strong>
+
+          <ul>
+            <li>
+              Your local state for the form inputs (<code>formState</code>) will
+              now need to be an object that tracks both
+              <code>language</code> and <code>fontSize</code>.
+            </li>
+            <li>
+              Add a new <code>&lt;select&gt;</code> input for "Font Size" in
+              your form's JSX. You can provide options like
+              <code>'fs-6'</code> (Small), <code>'fs-5'</code> (Medium),
+              <code>'fs-4'</code> (Large) if you're using Bootstrap.
+            </li>
+            <li>
+              Make sure this new input is also a controlled component, connected
+              to your <code>formState</code>.
+            </li>
+            <li>
+              Use a single <code>handleChange</code> function for both your
+              "Language" and "Font Size" <code>&lt;select&gt;</code> inputs.
+              This function should leverage <code>event.target.name</code> to
+              update the correct property in your <code>formState</code> object
+              immutably.
+            </li>
+            <li>
+              On submission, you'll call <code>setPreferences</code> from
+              context, passing it your complete <code>formState</code> object.
+            </li>
+            <li>
+              <strong>Hint:</strong> Remember to update the label for the new
+              font size input to be dynamic, based on the
+              <code>preferences.language</code> value from context.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Update <code>MainContent.jsx</code>:</strong>
+
+          <ul>
+            <li>
+              You'll need to consume both <code>language</code> and
+              <code>fontSize</code> from the <code>preferences</code> object you
+              get from context.
+            </li>
+            <li>
+              Apply the <code>fontSize</code> preference to the appropriate HTML
+              elements (e.g., your <code>&amp;lt;h1&amp;gt;</code> and
+              <code>&lt;p&gt;</code> tags). You can apply it as a CSS class (if
+              you set up corresponding classes) or directly as an inline style.
+            </li>
+            <li>
+              <strong>Hint:</strong> Destructure <code>fontSize</code> from the
+              <code>preferences</code> object:
+              <code> const { language, fontSize } = preferences; </code>.
+            </li>
+            <li>
+              <strong>Hint:</strong> For inline styling, you might use:
+              <code
+                >style={{ fontSize: fontSize === &apos;small&apos; ?
+                &apos;1.2em&apos; : ... }}</code
+              >
+              or apply a class name you've defined:
+              <code>className={fontSize}</code>.
+            </li>
+          </ul>
+        </li>
+      </ol>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Visual Guide:</h2>
+      <p>
+        Please refer to the screenshots above for how the finished Preferences
+        App should generally look and function:
+      </p>
+
+      <ul>
+        <li>
+          <code>english-medium.png</code>: Shows the app with English language
+          and Medium font size selected.
+        </li>
+        <li>
+          <code>spanish-large.png</code>: Shows the app with Spanish language
+          and Large font size selected, demonstrating dynamic content and
+          styling.
+        </li>
+      </ul>
+      <hr style="border-top: 1px solid darkgray" />
+
+      Your Turn:
+
+      <ol>
+        <li>
+          <strong>Start with the Base Level:</strong> Implement
+          <code>PreferencesContext.js</code>,
+          <code>PreferencesProvider.jsx</code>,
+          <code>PreferencesForm.jsx</code>, <code>MainContent.jsx</code>, and
+          <code>App.jsx</code> for <strong>language preferences only</strong>.
+          Test it thoroughly.
+        </li>
+        <li>
+          <strong>Then, move to the Jam-Master Level:</strong> Expand your code
+          to include font size preferences, updating all relevant files based on
+          the hints. Test this level carefully.
+        </li>
+        <li>
+          <strong>Run your app</strong> (<code>npm run dev</code>) and verify
+          that both language and font size preferences update correctly!
+        </li>
+        <li>
+          <strong>Use React DevTools:</strong> Inspect
+          <code>PreferencesProvider</code> to see its
+          <code>preferences</code> state object updating. Observe
+          <code>PreferencesForm</code> and <code>MainContent</code>
+          consuming these values.
+        </li>
+      </ol>
+      <p>
+        You've now built a functional application using the Context API for
+        global preferences!
+      </p>
+    </div>
+  </body>
+</html>

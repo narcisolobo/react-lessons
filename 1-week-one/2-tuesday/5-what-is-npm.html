@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>What Is npm, Anyway?</title>
+  </head>
+  <body>
+    <h1>💾 What Is <code>npm</code>, Anyway?</h1>
+    <p>
+      <strong>Goal:</strong> Understand what npm is, why it's used in modern
+      development, and what happens when you run common npm commands.
+    </p>
+
+    <h2>📘 Intro</h2>
+    <p>
+      <em>Why do we keep typing <code>npm install</code>?</em>
+    </p>
+    <p>
+      If you’ve scaffolded a React app with Vite or worked with any JavaScript
+      tooling, you’ve probably seen and used npm. But what is it, and why is it
+      essential? Let’s break it down.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>📦 npm = Node Package Manager</h2>
+    <p>
+      <strong>npm</strong> is a tool that comes with Node.js. It's used to
+      manage packages — small pieces of code written by other developers that
+      you can reuse in your own projects.
+    </p>
+    <p>
+      React itself is a package. So are Vite, Tailwind, Axios, and thousands of
+      other tools.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🔧 What Do These Commands Do?</h2>
+    <ul>
+      <li>
+        <code>npm install</code> — Downloads the packages listed in your
+        <code>package.json</code>
+      </li>
+      <li>
+        <code>npm run dev</code> — Runs a script defined in
+        <code>package.json</code> (in this case, starts the dev server)
+      </li>
+      <li>
+        <code>npm create vite@latest</code> — Uses a special package to scaffold
+        a new Vite project
+      </li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🌍 Where Are These Packages Stored?</h2>
+    <p>
+      All installed packages go into the <code>node_modules</code> folder. You
+      don't need to open this folder — just know it's where all the magic lives.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>✅ Recap</h2>
+    <ul>
+      <li><code>npm</code> installs and runs packages</li>
+      <li>React and Vite are packages</li>
+      <li>Modern web development wouldn’t work without it</li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🧪 Your Turn</h2>
+    <p>
+      Open your most recent React project and look inside the
+      <code>package.json</code> file. Identify at least two packages listed
+      under <code>dependencies</code>. Try running:
+    </p>
+    <pre><code>npm outdated</code></pre>
+    <p>This will show you which packages have updates available.</p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>📚 Optional Further Reading</h2>
+    <ul>
+      <li>
+        <a href="https://docs.npmjs.com/" target="_blank">npm Official Docs</a>
+      </li>
+      <li>
+        <a
+          href="https://developer.mozilla.org/en-US/docs/Learn/Tools_and_testing/Understanding_client-side_tools/Package_management"
+          target="_blank"
+          >MDN: Package management basics</a
+        >
+      </li>
+      <li>
+        <a
+          href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules"
+          target="_blank"
+          >MDN: JavaScript Modules</a
+        >
+      </li>
+    </ul>
+  </body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Assignment: Dynamic Alert Message</title>
+  </head>
+  <body>
+    <h1>📘 Assignment: Dynamic Alert Message</h1>
+    <p>
+      <strong>Goal:</strong> Create a reusable <code>Alert</code> component that
+      displays a message and applies different styling based on the type of
+      alert.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🧭 Intro</h2>
+    <p>
+      In this assignment, you'll put your knowledge of React props and styling
+      to work. You'll build a flexible <code>Alert</code> component that changes
+      its appearance and message based on the props it receives. This helps
+      reinforce key concepts like passing props, conditional rendering, and
+      styling with either inline styles or CSS Modules.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🧱 Components to Build</h2>
+    <ul>
+      <li><code>App.jsx</code> (Parent Component)</li>
+      <li><code>Alert.jsx</code> (Child Component)</li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🔧 Props to Use</h2>
+    <table border="1" cellpadding="8">
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+      <tr>
+        <td><code>type</code></td>
+        <td>string</td>
+        <td>"success", "warning", or "error"</td>
+      </tr>
+      <tr>
+        <td><code>message</code></td>
+        <td>string</td>
+        <td>The alert’s text content</td>
+      </tr>
+    </table>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>📝 Tasks</h2>
+    <ol>
+      <li>
+        In <code>App.jsx</code>, render the <code>Alert</code> component 3 times
+        with different props:
+      </li>
+    </ol>
+
+    <pre><code>&lt;Alert type="success" message="File uploaded successfully!" /&gt;
+&lt;Alert type="warning" message="Your subscription is about to expire." /&gt;
+&lt;Alert type="error" message="Something went wrong. Try again." /&gt;
+</code></pre>
+
+    <ol start="2">
+      <li>
+        In <code>Alert.jsx</code>:
+        <ul>
+          <li>
+            Use <strong>destructuring</strong> to receive the
+            <code>type</code> and <code>message</code> props
+          </li>
+          <li>
+            Render a <code>&lt;div&gt;</code> or <code>&lt;p&gt;</code> element
+            that displays the <code>message</code>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <strong>Style the alert</strong>:
+        <ul>
+          <li>
+            You may use <strong>inline styles</strong> or
+            <strong>CSS Modules</strong>
+          </li>
+          <li>
+            Each type should have its own visual appearance
+            <ul>
+              <li>✅ Success: green background</li>
+              <li>⚠️ Warning: golden/yellow background</li>
+              <li>❌ Error: red background</li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+    </ol>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>💡 Style Guidance</h2>
+    <p>
+      You can style your <code>Alert</code> component using either
+      <strong>inline styles</strong> or <strong>CSS Modules</strong>.
+    </p>
+    <p>
+      Here are examples using a completely different component called
+      <code>Mood</code> to show how each approach works.
+    </p>
+
+    <h3>🟩 Inline Styles</h3>
+    <pre><code>function Mood(&#123; emotion &#125;) &#123;
+  const moodStyles = &#123;
+    happy: &#123; backgroundColor: "lightgreen" &#125;,
+    sad: &#123; backgroundColor: "lightblue" &#125;,
+    angry: &#123; backgroundColor: "salmon" &#125;
+  &#125;;
+
+  return &lt;div style=&#123;moodStyles[emotion]&#125;&gt;Current mood: &#123;emotion&#125;&lt;/div&gt;;
+&#125;
+</code></pre>
+
+    <h3>🟦 CSS Modules</h3>
+    <pre><code>/* Mood.module.css */
+.happy &#123;
+  background-color: lightgreen;
+&#125;
+
+.sad &#123;
+  background-color: lightblue;
+&#125;
+
+.angry &#123;
+  background-color: salmon;
+&#125;
+</code></pre>
+
+    <pre><code>import styles from './Mood.module.css';
+
+function Mood(&#123; emotion &#125;) &#123;
+  return &lt;div className=&#123;styles[emotion]&#125;&gt;Current mood: &#123;emotion&#125;&lt;/div&gt;;
+&#125;
+</code></pre>
+
+    <p>
+      📌 Your <code>Alert</code> component will work similarly — you’ll just
+      style it based on the <code>type</code> prop instead of
+      <code>emotion</code>.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🔁 Recap</h2>
+    <ul>
+      <li>You're building a reusable component that responds to props</li>
+      <li>
+        You'll render different versions of the component in
+        <code>App.jsx</code>
+      </li>
+      <li>You'll apply different styles based on the <code>type</code> prop</li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>✍️ Your Turn</h2>
+    <p>Complete the checklist below to finish the assignment:</p>
+    <ul>
+      <li>
+        [ ] <code>Alert</code> receives and uses <code>type</code> and
+        <code>message</code> props
+      </li>
+      <li>[ ] Rendered output changes based on props</li>
+      <li>[ ] Styling changes based on <code>type</code></li>
+      <li>
+        [ ] Uses either <strong>inline styles</strong> or
+        <strong>CSS Modules</strong>
+      </li>
+      <li>[ ] App displays all 3 types of alerts</li>
+    </ul>
+
+    <h3>🧪 Bonus Challenge (Optional)</h3>
+    <ul>
+      <li>Add an emoji icon for each alert type</li>
+      <li>Create a <code>showIcon</code> prop to toggle emoji visibility</li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>📚 Optional Further Reading</h2>
+    <ul>
+      <li>
+        <a
+          href="https://react.dev/learn/passing-props-to-a-component"
+          target="_blank"
+          >React Docs: Passing Props</a
+        >
+      </li>
+      <li>
+        <a href="https://react.dev/learn/conditional-rendering" target="_blank"
+          >React Docs: Conditional Rendering</a
+        >
+      </li>
+      <li>
+        <a
+          href="https://react.dev/reference/react-dom/components/common#style"
+          target="_blank"
+          >React Docs: style prop</a
+        >
+      </li>
+      <li>
+        <a
+          href="https://developer.mozilla.org/en-US/docs/Web/CSS"
+          target="_blank"
+          >MDN: CSS Reference</a
+        >
+      </li>
+    </ul>
+  </body>
+</html>

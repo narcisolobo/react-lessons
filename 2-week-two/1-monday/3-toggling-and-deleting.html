@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Lesson 2: Interactive Movies: Toggling Watched Status & Deleting
+    </title>
+    <link rel="stylesheet" href="../../../css/pico.amber.min.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Lesson 2: Interactive Movies: Toggling Watched Status & Deleting</h1>
+      <p>
+        <strong>Goal</strong>: Learn how to implement interactive features like
+        toggling a movie's watched status and deleting movies from your
+        Moviedex, by applying the "Lifting State Up" pattern for data updates
+        and deletions.
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Introduction: Making Your Moviedex Dynamic!</h2>
+      <p>
+        You've successfully built the foundation of your Moviedex: you can see
+        your list and add new movies! But a good movie tracker needs more. How
+        do you mark a movie as "watched"? How do you remove a movie from your
+        list if you've decided not to watch it?
+      </p>
+      <p>
+        The answer, once again, lies in the "<strong>Lifting State Up</strong>"
+        pattern you learned last week. Remember, the component that "owns" the
+        state (in our case, <code>MoviedexApp</code> owns the
+        <code>movies</code> array) is responsible for updating it. Child
+        components (<code>MovieCard</code>) tell the parent what happened by
+        calling functions passed down as props.
+      </p>
+      <p>Let's make our Moviedex truly interactive!</p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h3>Step 1: Toggling Movie Watched Status</h3>
+      <p>
+        We'll start by adding the ability to mark a movie as watched or
+        unwatched directly from its <code>MovieCard</code>.
+      </p>
+
+      <ol>
+        <li>
+          <strong
+            >Define Toggle Function in
+            <code>MoviedexApp.jsx</code> (Parent):</strong
+          >
+
+          <ul>
+            <li>
+              In your <code>MoviedexApp</code> component, create a new function
+              (e.g., <code>handleToggleWatched</code>) that takes a
+              <code>movieId</code> as an argument.
+            </li>
+            <li>
+              This function needs to update the <code>movies</code> state.
+              Remember to update state <strong>immutably</strong>: use
+              <code>setMovies</code> with a <code>map()</code> operation to
+              create a <em>new</em> array where only the
+              <code>watched</code> status of the matching movie is toggled
+              (<code>!movie.watched</code>). All other movies should be returned
+              as they are.
+            </li>
+          </ul>
+          <pre><code>// src/MoviedexApp.jsx (updated)
+// ... (imports, useState for movies) ...
+
+function MoviedexApp() {
+  const [movies, setMovies] = useState([]);
+
+  // ... handleAddMovie function (from Lesson 1) ...
+
+  // NEW: Function to toggle a movie's watched status
+  const handleToggleWatched = (idToToggle) => {
+    setMovies((prevMovies) => {
+      return prevMovies.map(
+        (movie) =>
+          movie.id === idToToggle
+            ? { ...movie, watched: !movie.watched } // Create a new movie object with toggled 'watched' status
+            : movie // Return other movies unchanged
+      );
+    });
+  };
+
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;My Moviedex&lt;/h1&gt;
+      &lt;AddMovieForm onAddMovie={handleAddMovie} /&gt;
+      {movies.length === 0 ? (
+        &lt;p&gt;Your Moviedex is empty! Add a movie above.&lt;/p&gt;
+      ) : (
+        &lt;div
+          style={{
+            display: &quot;grid&quot;,
+            gridTemplateColumns: &quot;repeat(auto-fit, minmax(250px, 1fr))&quot;,
+            gap: &quot;20px&quot;,
+          }}&gt;
+          {movies.map((movie) =&gt; (
+            &lt;MovieCard
+              key={movie.id}
+              movie={movie}
+              onToggleWatched={handleToggleWatched} // NEW: Pass the toggle function down
+            /&gt;
+          ))}
+        &lt;/div&gt;
+      )}
+    &lt;/div&gt;
+  );
+}
+
+export default MoviedexApp;
+</code></pre>
+        </li>
+        <li>
+          <strong
+            >Receive and Call Toggle Function in
+            <code>MovieCard.jsx</code> (Child):</strong
+          >
+
+          <ul>
+            <li>
+              In your <code>MovieCard</code> component, accept the
+              <code>onToggleWatched</code> prop.
+            </li>
+            <li>
+              Add a button to your <code>MovieCard</code>. Its
+              <code>onClick</code> handler should call
+              <code>onToggleWatched()</code>, passing the
+              <code>movie.id</code> (just like you did with the Pokemon
+              example).
+            </li>
+            <li>
+              Use a <strong>ternary operator</strong> for the button's text to
+              dynamically display "Mark as Watched" or "Mark as Unwatched" based
+              on the <code>movie.watched</code> prop.
+            </li>
+          </ul>
+          <pre><code>// src/MovieCard.jsx (updated)
+
+// Receive the new onToggleWatched prop
+function MovieCard({ movie, onToggleWatched }) {
+  return (
+    &lt;div
+      style={{
+        border: &quot;1px solid #ccc&quot;,
+        padding: &quot;10px&quot;,
+        margin: &quot;10px&quot;,
+        borderRadius: &quot;8px&quot;,
+      }}&gt;
+      &lt;h3&gt;
+        {movie.title} ({movie.year})
+      &lt;/h3&gt;
+      &lt;p&gt;Status: {movie.watched ? &quot;Watched&quot; : &quot;Unwatched&quot;}&lt;/p&gt;
+      {/* NEW: Toggle Watched Button */}
+      &lt;button
+        onClick={() =&gt; onToggleWatched(movie.id)} // Call the parent&apos;s toggle function
+        style={{ padding: &quot;8px&quot;, cursor: &quot;pointer&quot; }}&gt;
+        {movie.watched ? &quot;Mark as Unwatched&quot; : &quot;Mark as Watched&quot;}
+      &lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default MovieCard;
+</code></pre>
+        </li>
+      </ol>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h3>Step 2: Deleting Movies from Your Moviedex</h3>
+      <p>
+        Next, let's implement the ability to remove a movie entirely from the
+        list. This also uses the "Lifting State Up" pattern, but instead of
+        updating an item, we'll remove it.
+      </p>
+
+      <ol>
+        <li>
+          <strong
+            >Define Delete Function in
+            <code>MoviedexApp.jsx</code> (Parent):</strong
+          >
+
+          <ul>
+            <li>
+              In your <code>MoviedexApp</code> component, create a new function
+              (e.g., <code>handleDeleteMovie</code>) that takes a
+              <code>movieId</code> as an argument.
+            </li>
+            <li>
+              This function will use <code>setMovies</code> and the
+              <code>filter()</code> method to create a new
+              <code>movies</code> array that <strong>excludes</strong> the movie
+              with the matching <code>movieId</code>.
+            </li>
+          </ul>
+          <pre><code>// src/MoviedexApp.jsx (updated)
+// ... (imports, useState for movies, handleAddMovie, handleToggleWatched) ...
+
+function MoviedexApp() {
+  const [movies, setMovies] = useState([]);
+
+  // ... handleAddMovie ...
+  // ... handleToggleWatched ...
+
+  // NEW: Function to delete a movie
+  const handleDeleteMovie = (idToDelete) => {
+    setMovies((prevMovies) =>
+      prevMovies.filter((movie) => movie.id !== idToDelete)
+    );
+  };
+
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;My Moviedex&lt;/h1&gt;
+      &lt;AddMovieForm onAddMovie={handleAddMovie} /&gt;
+      {movies.length === 0 ? (
+        &lt;p&gt;Your Moviedex is empty! Add a movie above.&lt;/p&gt;
+      ) : (
+        &lt;div
+          style={{
+            display: &quot;grid&quot;,
+            gridTemplateColumns: &quot;repeat(auto-fit, minmax(250px, 1fr))&quot;,
+            gap: &quot;20px&quot;,
+          }}&gt;
+          {movies.map((movie) =&gt; (
+            &lt;MovieCard
+              key={movie.id}
+              movie={movie}
+              onToggleWatched={handleToggleWatched}
+              onDeleteMovie={handleDeleteMovie} // NEW: Pass the delete function down
+            /&gt;
+          ))}
+        &lt;/div&gt;
+      )}
+    &lt;/div&gt;
+  );
+}
+
+export default MoviedexApp;
+</code></pre>
+        </li>
+        <li>
+          <strong
+            >Receive and Call Delete Function in
+            <code>MovieCard.jsx</code> (Child):</strong
+          >
+
+          <ul>
+            <li>
+              In your <code>MovieCard</code> component, accept the
+              <code>onDeleteMovie</code> prop.
+            </li>
+            <li>
+              Add a "Delete Movie" button to your <code>MovieCard</code>. Its
+              <code>onClick</code> handler will call
+              <code>onDeleteMovie()</code>, passing the <code>movie.id</code>.
+            </li>
+          </ul>
+          <pre><code>// src/MovieCard.jsx (updated)
+
+// Receive the new onDeleteMovie prop
+function MovieCard({ movie, onToggleWatched, onDeleteMovie }) {
+  return (
+    &lt;div
+      style={{
+        border: &quot;1px solid #ccc&quot;,
+        padding: &quot;10px&quot;,
+        margin: &quot;10px&quot;,
+        borderRadius: &quot;8px&quot;,
+      }}&gt;
+      &lt;h3&gt;
+        {movie.title} ({movie.year})
+      &lt;/h3&gt;
+      &lt;p&gt;Status: {movie.watched ? &quot;Watched&quot; : &quot;Unwatched&quot;}&lt;/p&gt;
+      &lt;button
+        onClick={() =&gt; onToggleWatched(movie.id)}
+        style={{ padding: &quot;8px&quot;, cursor: &quot;pointer&quot;, marginRight: &quot;10px&quot; }}&gt;
+        {movie.watched ? &quot;Mark as Unwatched&quot; : &quot;Mark as Watched&quot;}
+      &lt;/button&gt;
+      {/* NEW: Delete Movie Button */}
+      &lt;button
+        onClick={() =&gt; onDeleteMovie(movie.id)} // Call the parent&apos;s delete function
+        style={{
+          padding: &quot;8px&quot;,
+          cursor: &quot;pointer&quot;,
+          backgroundColor: &quot;#e74c3c&quot;,
+          color: &quot;white&quot;,
+          border: &quot;none&quot;,
+          borderRadius: &quot;4px&quot;,
+        }}&gt;
+        Delete Movie
+      &lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default MovieCard;
+</code></pre>
+        </li>
+      </ol>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Your Turn:</h2>
+
+      <ul>
+        <li>
+          Update your <code>MoviedexApp.jsx</code> to include
+          <code>handleToggleWatched</code> and
+          <code>handleDeleteMovie</code> functions, and pass them down as props.
+        </li>
+        <li>
+          Update <code>MovieCard.jsx</code> to receive these new props and add
+          the "Mark as Watched/Unwatched" and "Delete Movie" buttons.
+        </li>
+        <li>
+          Run your app! Add a few movies, then try toggling their
+          <code>watched</code> status and deleting them. See how the list
+          updates dynamically!
+        </li>
+        <li>
+          Use React DevTools constantly! Observe the <code>movies</code> state
+          in <code>MoviedexApp</code> change with each action, and how those
+          changes automatically update the <code>MovieCard</code> components.
+        </li>
+      </ul>
+    </div>
+  </body>
+</html>

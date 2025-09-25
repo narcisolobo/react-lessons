@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Assignment: Clone It, Don’t Mutate It</title>
+  </head>
+  <body>
+    <h1>✅ Assignment: Clone It, Don’t Mutate It</h1>
+    <p>
+      <strong>Goal:</strong> Practice using <strong>spread syntax</strong> to
+      immutably update arrays and objects instead of mutating them directly.
+    </p>
+
+    <h2>📚 Introduction</h2>
+    <p>
+      In previous lessons, we emphasized how mutating arrays and objects
+      directly can lead to bugs — especially in frameworks like React that rely
+      on immutable data. This assignment gives you hands-on practice with
+      <code>...</code> spread syntax to avoid those issues by cloning and
+      updating data the right way.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🧪 Your Turn</h2>
+    <p>
+      Rewrite the following tasks to avoid mutation. Use <code>...</code> spread
+      syntax and return new arrays or objects instead of changing the original.
+    </p>
+
+    <h3>1. Add to the end of an array</h3>
+    <pre><code>const fruits = ["apple", "banana"];
+// Add "cherry" to the end (without using .push)</code></pre>
+
+    <h3>2. Remove the first item in an array</h3>
+    <pre><code>const queue = ["first", "second", "third"];
+// Remove "first" (without using .shift)</code></pre>
+
+    <h3>3. Update an object property</h3>
+    <pre><code>const user = &#123; name: "Ada", loggedIn: false &#125;;
+// Change loggedIn to true (without mutation)</code></pre>
+
+    <h3>4. Add a new property to an object</h3>
+    <pre><code>const product = &#123; id: 123, name: "Mug" &#125;;
+// Add a new property: inStock: true</code></pre>
+
+    <h3>5. BONUS: Use a dynamic key</h3>
+    <pre><code>const key = "category";
+const value = "kitchen";
+// Add this key-value pair to the product object above</code></pre>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🔁 Recap</h2>
+    <ul>
+      <li>Mutating data directly can introduce bugs in your apps</li>
+      <li>
+        Using spread syntax lets you copy and update arrays or objects immutably
+      </li>
+      <li>
+        This is especially useful in state management and component rendering in
+        frameworks like React
+      </li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>📋 Submission Checklist</h2>
+    <ul>
+      <li>[ ] No original objects or arrays are modified</li>
+      <li>[ ] Used spread syntax to copy and update data</li>
+      <li>[ ] Bonus task uses square bracket syntax for dynamic keys</li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>📚 Optional Further Reading</h2>
+    <ul>
+      <li>
+        <a
+          href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax"
+          target="_blank"
+          >MDN: Spread Syntax</a
+        >
+      </li>
+      <li>
+        <a
+          href="https://react.dev/learn/keeping-components-pure"
+          target="_blank"
+          >React Docs: Keeping Components Pure</a
+        >
+      </li>
+    </ul>
+  </body>
+</html>

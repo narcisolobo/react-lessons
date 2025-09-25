@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Toasty - Mastering The Context API with useReducer</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Toasty - Mastering The Context API with <code>useReducer</code></h1>
+      <div
+        style="
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+          gap: 1.5rem;
+          margin-bottom: 1.5rem;
+        ">
+        <figure>
+          <img
+            src="./toasty-files/toasty-base-level-info.png"
+            alt="Info-level toast from a basic button" />
+          <figcaption>Info-level toast from a basic button</figcaption>
+        </figure>
+        <figure>
+          <img
+            src="./toasty-files/toasty-base-level-success-warning-danger.png"
+            alt="Various toast variants with buttons" />
+          <figcaption>Various toast variants with buttons</figcaption>
+        </figure>
+        <figure>
+          <img
+            src="./toasty-files/toasty-form-presubmit.png"
+            alt="Custom message form prior to submission" />
+          <figcaption>Custom message form prior to submission</figcaption>
+        </figure>
+        <figure>
+          <img
+            src="./toasty-files/toasty-form-postsubmit.png"
+            alt="Custom toast fired successfully" />
+          <figcaption>Custom toast fired successfully</figcaption>
+        </figure>
+        <figure>
+          <img
+            src="./toasty-files/toasty-random-dev-compliments.png"
+            alt="Random toast compliments triggered with a click" />
+          <figcaption>
+            Random toast compliments triggered with a click
+          </figcaption>
+        </figure>
+      </div>
+
+      <p>
+        In this assignment, you'll build <strong>Toasty</strong>, a delightful
+        toast notification system powered by <code>useReducer</code> and the
+        Context API. You'll practice dispatching actions, managing global state,
+        and using state to control component behavior. Plus, you'll be working
+        with a playful and pun-filled set of developer compliments.
+      </p>
+
+      <h2>Getting Started</h2>
+      <p>
+        Unzip the project folder and navigate into it using your terminal. Then
+        run:
+      </p>
+      <pre><code>npm install
+npm run dev</code></pre>
+
+      <p>
+        The project is already scaffolded with components and TODO comments to
+        guide you.
+      </p>
+
+      <h2>Base Level (Required)</h2>
+      <p><strong>Goal:</strong> Trigger toasts by clicking buttons.</p>
+      <ul>
+        <li>
+          Implement toast dispatching in the following files:
+          <ul>
+            <li><code>CheersButton.jsx</code></li>
+            <li><code>CongratsButton.jsx</code></li>
+            <li><code>DoNotPressButton.jsx</code></li>
+            <li><code>IMeanItButton.jsx</code></li>
+            <li><code>Toast.jsx</code></li>
+          </ul>
+        </li>
+        <li>Remove toasts using the close button.</li>
+      </ul>
+
+      <h2>🌟 Jam-Master Level</h2>
+      <p>
+        <strong>Goal:</strong> Add flexibility and reuse to the compliment
+        system.
+      </p>
+      <ul>
+        <li>
+          In <code>MessageForm.jsx</code>, allow users to type their own message
+          and pick a toast variant.
+        </li>
+        <li>
+          In <code>Compliments.jsx</code>, enable toast dispatching from a
+          randomly selected compliment.<br />
+          💡 Once these are working, try triggering a toast with a button click.
+        </li>
+      </ul>
+
+      <h2>✨ Maestro Level</h2>
+      <p><strong>Goal:</strong> Make toasts auto-dismiss with animation.</p>
+      <ul>
+        <li>The animation has already been implemented for you.</li>
+        <li>
+          Your task is to implement a <code>REMOVE_TOAST</code> dispatch that
+          runs after the exit animation completes.
+        </li>
+        <li>
+          Use a timeout within <code>ToastContainer</code> to schedule this
+          removal once visibility is false.
+        </li>
+      </ul>
+
+      <h2>Visual Guide</h2>
+      <p>Refer to the screenshots included in your zip folder:</p>
+      <ul>
+        <li>
+          <strong>toasty-base-level-info.png:</strong> Info-level toast from a
+          basic button
+        </li>
+        <li>
+          <strong>toasty-base-level-success-warning-danger.png:</strong> Various
+          toast variants with buttons
+        </li>
+        <li>
+          <strong>toasty-form-presubmit.png:</strong> Custom message form prior
+          to submission
+        </li>
+        <li>
+          <strong>toasty-form-postsubmit.png:</strong> Custom toast fired
+          successfully
+        </li>
+        <li>
+          <strong>toasty-random-dev-compliments.png:</strong> Random toast
+          compliments triggered with a click
+        </li>
+      </ul>
+
+      <h2>Your Turn</h2>
+      <ul>
+        <li>Run <code>npm install</code> and <code>npm run dev</code>.</li>
+        <li>
+          Work through the <code>TODO</code> comments in the listed files.
+        </li>
+        <li>Test your dispatches using React DevTools.</li>
+        <li>Try each tier before moving on to the next!</li>
+      </ul>
+
+      <p>Have fun and get toasty with it 🔥</p>
+    </main>
+  </body>
+</html>

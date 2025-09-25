@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Extending Moviedex: Dynamic Filtering</title>
+    <link rel="stylesheet" href="../../../css/pico.amber.min.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Lesson 3: Extending Moviedex: Dynamic Filtering</h1>
+      <p>
+        Goal: Challenge yourself to implement dynamic filtering in your Moviedex
+        app, allowing users to toggle between viewing all movies and viewing
+        only unwatched movies. This lesson will provide hints and guidance, but
+        you'll need to apply and "remix" your knowledge from previous lessons!
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Introduction: Controlling What You See</h2>
+      <p>
+        You've built a robust Moviedex that can display movies, add new ones
+        (with validations!), toggle their watched status, and even delete them.
+        But what if your list gets really long? You might want to quickly see
+        only the movies you haven't watched yet, or switch back to seeing
+        everything.
+      </p>
+
+      <p>
+        This is where <strong>dynamic filtering</strong> comes in. You've
+        already encountered this pattern in our Pokemon lessons, where you
+        toggled between showing all Pokemon and only caught ones. Now, you'll
+        apply that same powerful technique to your Moviedex!
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Your Challenge: Filter Your Moviedex!</h2>
+      <p>
+        Your task for this lesson is to add a new feature to your
+        <code>MoviedexApp</code>
+        that allows the user to filter the displayed movie list.
+      </p>
+
+      <h3>Feature Requirements:</h3>
+      <ol>
+        <li>
+          <strong>Filter Button:</strong> Add a button (or a toggle) to your
+          <code>MoviedexApp</code>
+          component.
+        </li>
+        <li>
+          <strong>Toggle Filter State:</strong> When this button is clicked, it
+          should switch between two modes:
+          <ul>
+            <li>
+              "Show All": All movies in your <code>movies</code> state should be
+              displayed.
+            </li>
+            <li>
+              "Show Only Unwatched": Only movies with
+              <code>watched: false</code> should be displayed.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Dynamic Button Text:</strong> The button's text should clearly
+          indicate its current action (e.g., "Show All Movies" when currently
+          showing unwatched, and "Hide Watched" when currently showing all).
+        </li>
+        <li>
+          <strong>Real-Time Update:</strong> The displayed list of movies should
+          update instantly when the filter button is clicked.
+        </li>
+      </ol>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Hints & Reminders:</h2>
+      <p>
+        This is where your self-sufficiency comes into play! Remember, you've
+        seen all the pieces for this in our previous lessons.
+      </p>
+
+      <ol>
+        <li>
+          <strong>State for Your Filter:</strong>
+
+          <ul>
+            <li>
+              You'll need a new state variable in your
+              <code>MoviedexApp.jsx</code> to keep track of the current filter
+              status. This state will likely be a boolean (e.g.,
+              <code>showOnlyUnwatched</code>) or a string (e.g.,
+              <code> filterMode: 'all' </code> vs
+              <code>filterMode: 'unwatched'</code>).
+            </li>
+            <li>
+              Hint: Think about <code>useState</code> and how you initialize it
+              and update it with a function call.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Filter Logic Before <code>map()</code>:</strong>
+
+          <ul>
+            <li>
+              Before you call <code>map()</code> over your
+              <code>movies</code> array to render <code>MovieCard</code>s,
+              you'll need to decide which array to <code>map()</code> over.
+            </li>
+            <li>
+              Create a new variable (e.g.,
+              <code>const displayedMovies = ...;</code>) that will hold either
+              your full <code>movies</code> array or a filtered version of it.
+            </li>
+            <li>
+              Hint: Use a ternary operator or an <code>if</code>/<code
+                >else</code
+              >
+              block to conditionally apply the <code>filter()</code> method
+              based on your new filter state.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Using <code>.filter()</code>:</strong>
+
+          <ul>
+            <li>
+              Recap: Remember that <code>filter()</code> creates a new array
+              containing only elements that pass a test. Your test here will be
+              <code> movie.watched === false </code>.
+            </li>
+            <li>
+              Hint: Your filter logic will look something like
+              <code>movies.filter(movie => /* your condition here */)</code>.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Connecting the Button:</strong>
+
+          <ul>
+            <li>
+              Your filter button's <code>onClick</code> handler will be
+              responsible for updating your new filter state variable.
+            </li>
+            <li>
+              Hint: If your state is a boolean, a simple
+              <code>!currentState</code> will toggle it.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Dynamic Button Text:</strong>
+
+          <ul>
+            <li>
+              Use a ternary operator directly within your button's JSX to change
+              its text based on the filter state. This will give the user clear
+              feedback on what the button will do next.
+            </li>
+          </ul>
+        </li>
+      </ol>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Your Turn:</h2>
+
+      <ul>
+        <li>
+          Implement the filtering functionality in your
+          <code>MoviedexApp.jsx</code>.
+        </li>
+        <li>Add a filter button and connect it to your new filter state.</li>
+        <li>
+          Test it thoroughly! Add some movies, mark some as watched, and then
+          try filtering.
+        </li>
+        <li>
+          <strong>Remember to check React DevTools!</strong> Observe how your
+          new filter state changes and how that impacts the
+          <code>movies</code> array being rendered.
+        </li>
+      </ul>
+
+      <p>
+        This challenge helps you apply multiple React concepts independently,
+        which is a fantastic skill for real-world development!
+      </p>
+    </div>
+  </body>
+</html>

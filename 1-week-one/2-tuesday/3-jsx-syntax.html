@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>JSX Syntax in React</title>
+  </head>
+  <body>
+    <h1>📘 JSX Syntax in React</h1>
+    <p>
+      <strong>Goal:</strong> Learn what JSX is, why it's used in React, and how
+      its syntax differs from HTML.
+    </p>
+
+    <h2>Intro</h2>
+    <p>
+      JSX stands for <strong>JavaScript XML</strong>. It allows you to write
+      HTML-like code within JavaScript, making it easier to describe what the UI
+      should look like in a declarative way. This lesson introduces JSX, why
+      it's useful, and how it changes how we write UI code compared to plain
+      HTML.
+    </p>
+
+    <p>
+      React uses JSX to simplify UI development and enable a more intuitive and
+      powerful coding experience. If you've written HTML before, JSX will feel
+      familiar — but it's important to know the differences.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🧠 What is JSX?</h2>
+    <p>JSX stands for <strong>JavaScript XML</strong>.</p>
+    <p>
+      It lets you write HTML-like code inside your JavaScript. That might sound
+      weird — but it’s actually one of React’s best features.
+    </p>
+
+    <pre><code>function Hello() {
+  return &lt;h1&gt;Hello, world!&lt;/h1&gt;;
+}</code></pre>
+
+    <p>
+      That <code>&lt;h1&gt;</code> tag? It’s not HTML — it’s
+      <strong>JSX</strong>. Under the hood, it gets turned into JavaScript like
+      this:
+    </p>
+
+    <pre><code>React.createElement("h1", null, "Hello, world!");</code></pre>
+
+    <p>Which one would <em>you</em> rather write?</p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🔍 Why JSX?</h2>
+    <ul>
+      <li><strong>Cleaner syntax</strong> for describing your UI</li>
+      <li>
+        <strong>Feels like HTML</strong>, but with the full power of JavaScript
+      </li>
+      <li>
+        <strong>Visual hierarchy</strong> — JSX code looks like the page you’re
+        building
+      </li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🛠 JSX vs HTML – Key Differences</h2>
+    <table border="1" cellpadding="6">
+      <thead>
+        <tr>
+          <th>In HTML</th>
+          <th>In JSX</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>class="btn"</code></td>
+          <td><code>className="btn"</code></td>
+        </tr>
+        <tr>
+          <td><code>onclick="..."</code></td>
+          <td><code>onClick=&#123;handleClick&#125;</code></td>
+        </tr>
+        <tr>
+          <td>Attributes are strings</td>
+          <td>You can embed JavaScript with <code>&#123;&#125;</code></td>
+        </tr>
+        <tr>
+          <td>
+            Must close some tags (<code>&lt;br&gt;</code>,
+            <code>&lt;img&gt;</code>)
+          </td>
+          <td>
+            Must self-close: <code>&lt;br /&gt;</code>,
+            <code>&lt;img /&gt;</code>
+          </td>
+        </tr>
+        <tr>
+          <td>Can return multiple elements</td>
+          <td>Must return <strong>one parent element</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>✅ Valid JSX</h2>
+    <pre><code>function ProfileCard() {
+  return (
+    &lt;div className="card"&gt;
+      &lt;h2&gt;Hello, JSX!&lt;/h2&gt;
+      &lt;p&gt;This is a React component.&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+
+    <h2>❌ Invalid JSX (common mistakes)</h2>
+    <pre><code>// ❌ Can't return multiple siblings
+return (
+  &lt;h1&gt;Hello&lt;/h1&gt;
+  &lt;p&gt;World&lt;/p&gt;
+);
+
+// ✅ Fix with a wrapper
+return (
+  &lt;&gt;
+    &lt;h1&gt;Hello&lt;/h1&gt;
+    &lt;p&gt;World&lt;/p&gt;
+  &lt;/&gt;
+);</code></pre>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🔁 Embedding JavaScript</h2>
+    <p>
+      JSX lets you embed any valid JS expression using
+      <code>&#123;&#125;</code>.
+    </p>
+
+    <pre><code>const name = "Narciso";
+
+return &lt;h1&gt;Hello, &#123;name&#125;!&lt;/h1&gt;;</code></pre>
+
+    <pre><code>return &lt;p&gt;2 + 2 = &#123;2 + 2&#125;&lt;/p&gt;;</code></pre>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>Recap</h2>
+    <ul>
+      <li>JSX is JavaScript — you can’t write HTML in React without it</li>
+      <li>
+        You must return one top-level element (wrap siblings in a
+        <code>div</code> or <code>&lt;&gt;&lt;/&gt;</code>)
+      </li>
+      <li>Use <code>&#123;&#125;</code> to embed dynamic values</li>
+      <li>
+        Replace <code>class</code> with <code>className</code>, and
+        <code>for</code> with <code>htmlFor</code>
+      </li>
+      <li>
+        All tags must be closed (<code>&lt;br /&gt;</code>,
+        <code>&lt;img /&gt;</code>, etc.)
+      </li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>Your Turn</h2>
+    <p>
+      Write a React component called <code>Greeting</code> that takes a
+      <code>name</code> prop and renders <code>Hello, [name]!</code> inside a
+      <code>&lt;div&gt;</code>.
+    </p>
+    <p>
+      Try breaking it on purpose (e.g., omit the parent element or forget
+      <code>className</code>) to see common JSX errors in action.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>Optional Further Reading</h2>
+    <ul>
+      <li>
+        <a href="https://reactjs.org/docs/introducing-jsx.html" target="_blank"
+          >React Docs – Introducing JSX</a
+        >
+      </li>
+      <li>
+        <a
+          href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals"
+          target="_blank"
+          >MDN – JavaScript Template Literals</a
+        >
+      </li>
+      <li>
+        <a
+          href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment"
+          target="_blank"
+          >MDN – Destructuring Assignment</a
+        >
+      </li>
+    </ul>
+  </body>
+</html>

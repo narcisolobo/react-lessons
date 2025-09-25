@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Functional Programming and Pure Functions</title>
+  </head>
+  <body>
+    <h1>📘 Functional Programming and Pure Functions</h1>
+    <p>
+      <strong>Goal:</strong> Introduce the principles of functional programming
+      in a way that’s relevant to modern JavaScript and React — especially the
+      idea of <strong>pure functions</strong>.
+    </p>
+
+    <h2>📚 Introduction</h2>
+    <p>
+      In previous lessons, we explored how functions can be passed around and
+      used as values. Now, we’ll zoom out to a broader coding philosophy —
+      <strong>functional programming</strong>. This mindset is core to writing
+      clean React components and predictable code.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🧠 What Is Functional Programming?</h2>
+    <p>A style of writing code where:</p>
+    <ul>
+      <li>Functions are treated as values</li>
+      <li>Functions avoid changing state or mutating data</li>
+      <li>Data is often transformed rather than mutated</li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>💡 What Is a Pure Function?</h2>
+    <p>A function is <strong>pure</strong> if:</p>
+    <ul>
+      <li>It always returns the same output for the same input</li>
+      <li>
+        It has no side effects (it doesn’t modify anything outside its scope)
+      </li>
+    </ul>
+
+    <h3>✅ Example of a Pure Function:</h3>
+    <pre><code>function double(x) &#123;
+  return x * 2;
+&#125;</code></pre>
+
+    <h3>❌ Impure Function (has side effects):</h3>
+    <pre><code>let total = 0;
+
+function addToTotal(x) &#123;
+  total += x; // modifies external state
+&#125;</code></pre>
+
+    <p>Pure functions show up everywhere in modern JavaScript:</p>
+    <ul>
+      <li>
+        Array methods like <code>.map()</code>, <code>.filter()</code>, and
+        <code>.reduce()</code>
+      </li>
+      <li>Reducer functions (e.g., <code>useReducer</code>)</li>
+      <li>Custom utility functions used in React apps</li>
+    </ul>
+    <p>This mindset helps you write better, more maintainable code.</p>
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>⚛️ Why It Matters in React</h2>
+    <ul>
+      <li>
+        React components should behave like
+        <strong>pure functions of props and state</strong>
+      </li>
+      <li>
+        Pure functions are <strong>predictable</strong> — essential for
+        efficient re-renders
+      </li>
+      <li>They are easier to <strong>test, debug, and reuse</strong></li>
+    </ul>
+
+    <p>
+      When you return JSX from a component, you're writing a pure function of
+      its inputs.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🔁 Recap</h2>
+    <ul>
+      <li>
+        Functional programming emphasizes immutability and function purity
+      </li>
+      <li>Pure functions are predictable and side-effect-free</li>
+      <li>React’s component model is built around pure functions</li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🧪 Your Turn</h2>
+    <p>Try writing your own pure functions that:</p>
+    <ul>
+      <li>Take an array and return a new array with doubled values</li>
+      <li>
+        Accept a string and return the uppercase version (without modifying the
+        original)
+      </li>
+      <li>
+        Transform a list of numbers into formatted currency strings (e.g.,
+        <code>formatToUSD(5)</code> → <code>"$5.00"</code>)
+      </li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>📚 Optional Further Reading</h2>
+    <ul>
+      <li>
+        <a
+          href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions"
+          target="_blank"
+          >MDN: JavaScript Functions</a
+        >
+      </li>
+      <li>
+        <a
+          href="https://react.dev/learn/passing-props-to-a-component"
+          target="_blank"
+          >React Docs: Components as Pure Functions</a
+        >
+      </li>
+      <li>
+        <a
+          href="https://mostly-adequate.gitbooks.io/mostly-adequate-guide/content/"
+          target="_blank"
+          >Mostly Adequate Guide to Functional Programming</a
+        >
+      </li>
+    </ul>
+  </body>
+</html>

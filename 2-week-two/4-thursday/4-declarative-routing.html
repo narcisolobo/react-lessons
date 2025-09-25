@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Declarative Routing &ndash; Your First Routes!</title>
+    <link rel="stylesheet" href="../../../css/pico.amber.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Declarative Routing &ndash; Your First Routes!</h1>
+      <p>
+        <strong>Goal:</strong> Understand how to define your application's pages
+        using React Router's <code>Routes</code> and
+        <code>Route</code> components, and implement your first declarative
+        routes.
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Introduction: Mapping URLs to Components</h2>
+      <p>
+        You've successfully installed React Router and set up the
+        <code>BrowserRouter</code>
+        at the root of your application. Now, it's time for the exciting part:
+        declaring your routes!
+      </p>
+
+      <p>
+        <strong>Declarative routing</strong> means you define what components
+        should render for specific URL paths directly within your JSX. This
+        makes your routing logic easy to read and understand, as it looks just
+        like your UI.
+      </p>
+
+      <p>
+        In this lesson, we'll create a couple of simple page components and then
+        tell React Router exactly which URLs should display them. We will use
+        absolute paths (starting with <code>/</code>) for our routes in this
+        lesson.
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Optional Setup: Quick Styling with Pico CSS</h2>
+      <p>
+        For a clean and easy way to add some basic styling to your app without
+        writing much CSS, you can use Pico CSS. This is entirely optional, but
+        it will make your pages look nicer during development!
+      </p>
+
+      <ol>
+        <li>
+          <strong>Install Pico CSS</strong>: Open your terminal in your
+          project's root and run:
+          <pre><code>npm install @picocss/pico</code></pre>
+        </li>
+        <li>
+          <strong>Import Pico CSS</strong>: Open your
+          <code>src/App.jsx</code> file and add the following import statement
+          at the very top:
+          <pre><code>// src/App.jsx
+import '@picocss/pico/css/pico.min.css';
+// ... rest of your imports ...</code></pre>
+        </li>
+      </ol>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Step 1: Create Your Page Components</h2>
+      <p>
+        It's good practice to organize your "page" components (components that
+        represent a full screen or view) into a separate directory.
+      </p>
+
+      <ol>
+        <li>
+          <strong>Create a <code>pages</code> directory</strong>: Inside your
+          <code>src</code> folder, create a new folder named
+          <code>pages</code> (<code>src/pages/</code>).
+        </li>
+        <li>
+          <strong>Create <code>HomePage.jsx</code></strong
+          >:
+          <pre><code>// src/pages/HomePage.jsx
+function HomePage() {
+  return (
+    &lt;section&gt;
+      &lt;h1&gt;Home&lt;/h1&gt;
+      &lt;p&gt;Welcome to Gizmos, Inc.!&lt;/p&gt;
+    &lt;/section&gt;
+  );
+}
+
+export default HomePage;</code></pre>
+        </li>
+        <li>
+          <strong>Create <code>AboutPage.jsx</code>:</strong>
+          <pre><code>// src/pages/AboutPage.jsx
+function AboutPage() {
+  return (
+    &lt;section&gt;
+      &lt;h1&gt;About Us&lt;/h1&gt;
+      &lt;p&gt;Learn more about Gizmos, Inc.&lt;/p&gt;
+    &lt;/section&gt;
+  );
+}
+
+export default AboutPage;</code></pre>
+        </li>
+      </ol>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Step 2: Define Your Routes in <code>App.jsx</code></h2>
+      <p>
+        Now, let's tell React Router which paths should render which components.
+        You'll use the <code>Routes</code> and <code>Route</code> components for
+        this.
+      </p>
+
+      <p>Open your <code>src/App.jsx</code> file and set up your routes:</p>
+      <pre><code>// src/App.jsx
+import '@picocss/pico/css/pico.min.css'; // Optional: if you installed Pico CSS
+import { Routes, Route } from 'react-router';
+import HomePage from './pages/HomePage'; // Import your page components
+import AboutPage from './pages/AboutPage';
+
+function App() {
+  return (
+    // Optional: Add a container div for Pico CSS layout
+    &lt;div className=&quot;container&quot;&gt;
+      {/* Routes define which component renders for which path */}
+      &lt;Routes&gt;
+        {/* Route for the root path (/) */}
+        &lt;Route path=&quot;/&quot; element={&lt;HomePage /&gt;} /&gt;
+        {/* Route for the /about path */}
+        &lt;Route path=&quot;/about&quot; element={&lt;AboutPage /&gt;} /&gt;
+      &lt;/Routes&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default App;</code></pre>
+
+      <h3>Explanation:</h3>
+
+      <ul>
+        <li>
+          We import <code>Routes</code> and <code>Route</code> from
+          <code>react-router</code>.
+        </li>
+        <li>
+          The <code>&lt;Routes&gt;</code> component acts as a wrapper for all
+          our individual routes.
+        </li>
+        <li>
+          Each <code>&lt;Route&gt;</code> component defines a specific path and
+          the element (the component or JSX) to render for that path.
+          <ul>
+            <li>
+              <code>path="/"</code>: This matches the root URL (e.g.,
+              <code>http://localhost:5173/</code>).
+            </li>
+            <li>
+              <code>path="/about"</code>: This matches the
+              <code>/about</code> URL.
+            </li>
+          </ul>
+        </li>
+      </ul>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Step 3: Test Your Routes!</h2>
+      <p>
+        Now, it's time to see your routing in action. You'll test your routes by
+        directly changing the URL in your browser's address bar.
+      </p>
+
+      <ol>
+        <li>
+          Run your app: If it's not already running, start your development
+          server (<code>npm run dev</code>).
+        </li>
+        <li>
+          Use the browser's address bar:
+          <ul>
+            <li>
+              Type <code>http://localhost:5173/</code> directly into your
+              browser's address bar and press <kbd>Enter</kbd>. You should see
+              the content of your <code>HomePage</code>.
+            </li>
+            <li>
+              Now, change the URL to
+              <code>http://localhost:5173/about</code> and press
+              <kbd>Enter</kbd>. You should see the content of your
+              <code>AboutPage</code>.
+            </li>
+          </ul>
+        </li>
+        <li>
+          Try browser buttons: Use your browser's back and forward buttons to
+          navigate between your pages.
+        </li>
+      </ol>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Your Turn:</h2>
+
+      <ul>
+        <li>Implement the setup for Pico CSS (optional).</li>
+        <li>
+          Create your <code>src/pages</code> directory and the
+          <code>HomePage.jsx</code> and <code>AboutPage.jsx</code> components.
+        </li>
+        <li>
+          Modify your <code>src/App.jsx</code> to define the routes as shown.
+        </li>
+        <li>
+          Test all your routes using direct URL entry and your browser's history
+          buttons.
+        </li>
+      </ul>
+      <p>
+        You've now implemented your first basic declarative routes! This is the
+        foundation for building multi-page SPAs.
+      </p>
+    </div>
+  </body>
+</html>

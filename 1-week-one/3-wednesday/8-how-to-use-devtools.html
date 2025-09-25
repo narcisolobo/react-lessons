@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>How to Use React DevTools</title>
+    <link rel="stylesheet" href="../../css/pico.amber.min.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>🚀 How to Use React DevTools</h1>
+      <p>
+        <strong>Goal: </strong>Learn how to open and use the React DevTools in your browser to inspect component structure, props, and state—essential for debugging React apps.
+      </p>
+
+      <h2>📘 Intro</h2>
+      <p>
+        Now that you’ve installed React DevTools, let’s walk through how to actually use them in your React project.
+        These tools give you deep insight into how your app works behind the scenes—especially useful for working with forms and component state.
+      </p>
+
+      <ol>
+        <li>
+          <strong>Open Developer Tools:</strong> Right-click anywhere on your
+          web page and select "Inspect" or press <kbd>F12</kbd> (or
+          <kbd>Ctrl+Shift+I</kbd> / <kbd>Cmd+Option+I</kbd> on Mac).
+        </li>
+
+        <li>
+          <strong>Find the React Tabs:</strong> You should now see two new tabs
+          in your developer console: <strong>"Components"</strong> and
+          <strong>"Profiler"</strong>. Click on the
+          <strong>"Components"</strong> tab.
+        </li>
+
+        <li>
+          <strong>The Components Tab:</strong>
+          <ul>
+            <li>
+              On the left sidebar, you'll see a tree-like structure representing
+              your React component hierarchy. You can expand and collapse
+              components to see their children.
+            </li>
+            <li>Click on your component in the component tree.</li>
+            <li>
+              On the right sidebar, you'll see two important sections:
+              <ul>
+                <li>
+                  <code>props</code>: Shows any props being passed into the component.
+                </li>
+                <li>
+                  <code>state</code>: Displays the current value of the component’s state.
+                </li>
+              </ul>
+            </li>
+            <li>
+              <strong>Live Editing State:</strong> Try updating your state.
+              Watch the state value in the DevTools update in real-time! You can
+              also <em>click on the state value and edit it directly</em>—great
+              for testing scenarios without touching your source code.
+            </li>
+          </ul>
+        </li>
+      </ol>
+
+      <p>
+        This immediate feedback loop between your inputs, component state, and the DevTools UI is
+        powerful for understanding and debugging React behavior—especially in controlled components.
+      </p>
+
+      <h2>📌 Recap</h2>
+      <p>Here’s what we covered in this lesson:</p>
+      <ol>
+        <li>Open React DevTools via your browser’s DevTools (<kbd>F12</kbd>).</li>
+        <li>Navigate to the Components tab.</li>
+        <li>Locate your component in the component tree.</li>
+        <li>Inspect and modify its state and props.</li>
+        <li>Test UI reactions by editing state directly in DevTools.</li>
+      </ol>
+      <p>
+        The more comfortable you get using React DevTools, the faster you'll be at diagnosing bugs and
+        improving your component logic.
+      </p>
+
+      <h2>🧠 Your Turn</h2>
+      <p>
+        Open one of your own React apps. Use the React DevTools to find a component,
+        examine its props and state, and try changing the state directly in DevTools to see the effect!
+      </p>
+
+      <h2>📚 Further Reading</h2>
+      <ul>
+        <li>
+          <a href="https://react.dev/learn/debugging-components" target="_blank">
+            React Docs – Debugging Components
+          </a>
+        </li>
+        <li>
+          <a href="https://react.dev/reference/react/useState" target="_blank">
+            React Docs – useState
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Tools" target="_blank">
+            MDN – Browser Developer Tools Overview
+          </a>
+        </li>
+      </ul>
+    </div>
+  </body>
+</html>

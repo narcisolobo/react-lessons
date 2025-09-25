@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Controlled Components</title>
+    <link rel="stylesheet" href="../../css/pico.amber.min.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>
+        📘 Lesson: Mastering Form Inputs with Controlled Components in React
+      </h1>
+
+      <p>
+        <strong>Goal: </strong>
+        Learn how to manage form inputs in React using "controlled components."
+        This will give you precise control over form data, making your forms
+        more predictable and easier to work with.
+      </p>
+
+      <h2>🧭 Introduction</h2>
+      <p>
+        In earlier lessons, you learned about JSX and React's `useState` hook to
+        manage UI state. But how do we apply that knowledge to real-world input
+        forms—like search boxes or signup pages?
+      </p>
+      <p>
+        In plain HTML, input fields keep track of their own state. But in React,
+        we want React to manage everything— including what’s typed into a form
+        field. That’s where "controlled components" come in. They ensure that
+        all input state lives in React, not the DOM.
+      </p>
+
+      <h2>🧠 Why Do We Need to "Control" Inputs?</h2>
+      <p>
+        In standard HTML, form elements like <code>&lt;input&gt;</code>,
+        <code>&lt;textarea&gt;</code>, and <code>&lt;select&gt;</code> naturally
+        maintain their own state. When you type into an input field, the browser
+        updates its value internally.
+      </p>
+      <p>
+        However, React applications are built around the concept of state
+        managing the UI. To make React the "single source of truth" for your
+        application's data, including what's in your form fields, we use
+        controlled components. This means React state dictates the value of the
+        input field, and any changes to the input field update the React state.
+      </p>
+      <p>This approach gives you:</p>
+      <ul>
+        <li>
+          <strong>Predictable Data Flow:</strong> You always know where the data
+          for your input lives (in React state).
+        </li>
+        <li>
+          <strong>Easier Validation:</strong> You can validate input data on
+          every change.
+        </li>
+        <li>
+          <strong>Dynamic Manipulation:</strong> You can easily format, modify,
+          or react to input changes.
+        </li>
+        <li>
+          <strong>Centralized Form Data:</strong> All form data can be managed
+          within your component's state, ready to be submitted or used
+          elsewhere.
+        </li>
+      </ul>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>🔧 What is a Controlled Input?</h2>
+      <p>
+        A controlled input is an input element whose value is controlled by
+        React state.
+      </p>
+      <p>To create a controlled input, you need three key things:</p>
+      <ol>
+        <li>
+          <strong>State Variable:</strong> A piece of state in your React
+          component to hold the current value of the input.
+        </li>
+        <li>
+          <strong><code>value</code> Prop</strong>: The input element's
+          <code>value</code> attribute is set to this state variable.
+        </li>
+        <li>
+          <strong><code>onChange</code> Handler:</strong> A function that
+          updates the state variable whenever the user types or changes the
+          input.
+        </li>
+      </ol>
+      <p>Let's see it in action!</p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>📝 Implementing a Basic Controlled Text Input</h2>
+      <p>Imagine we want a simple text input to capture a user's name.</p>
+      <pre><code>import React, { useState } from 'react';
+
+function NameForm() {
+  // 1. State Variable: Initialize state to hold the input's value.
+  const [name, setName] = useState(''); // Start with an empty string
+
+  // 3. onChange Handler: This function updates the state.
+  const handleNameChange = (event) => {
+    // event.target.value holds the current value of the input field
+    setName(event.target.value);
+  };
+
+  const handleSubmit = (event) => {
+    event.preventDefault(); // Prevent default form submission (page reload)
+    alert(\`A name was submitted: \${name}\`);
+  };
+
+  return (
+    &lt;form onSubmit={handleSubmit}&gt;
+      &lt;label&gt;
+        Name:
+        &lt;input
+          type="text"
+          // 2. value Prop: Connect the input's value to our state.
+          value={name}
+          // 3. onChange Handler: Call our function when the input changes.
+          onChange={handleNameChange}
+        /&gt;
+      &lt;/label&gt;
+      &lt;button type="submit"&gt;Submit&lt;/button&gt;
+      &lt;p&gt;Current name in state: {name}&lt;/p&gt; {/* See it update live! */}
+    &lt;/form&gt;
+  );
+}
+
+export default NameForm;</code></pre>
+
+      <h3>Explanation:</h3>
+      <ol>
+        <li>
+          <code>useState('')</code>: We declare a state variable
+          <code>name</code> and a function <code>setName</code> to update it.
+          It's initialized as an empty string.
+        </li>
+        <li>
+          <code>value={name}</code>: We tell the <code>&lt;input&gt;</code> that
+          its current value should always be what's in our
+          <code>name</code> state. No matter what, React ensures this.
+        </li>
+        <li>
+          <code>onChange={handleNameChange}</code>: When the user types in the
+          input field, the <code>onChange</code> event fires.
+          <ul>
+            <li>
+              The <code>handleNameChange</code> function receives an
+              <code>event</code> object.
+            </li>
+            <li>
+              <code>event.target</code> refers to the DOM element that triggered
+              the event (our <code>&lt;input&gt;</code>).
+            </li>
+            <li>
+              <code>event.target.value</code> contains the current text content
+              of the input field.
+            </li>
+            <li>
+              We call <code>setName(event.target.value)</code> to update our
+              React state with this new value.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Re-render:</strong> Because the state (<code>name</code>) has
+          changed, React re-renders the <code>NameForm</code> component. The
+          <code>&lt;input&gt;</code> field's value is now updated to reflect the
+          new state, and the <code>&lt;p&gt;</code> tag also shows the live
+          update.
+        </li>
+      </ol>
+      <p>
+        This cycle – user types → <code>onChange</code> fires → state updates →
+        component re-renders → input shows new state value – is the core of
+        controlled components. React is now in full control of the input's data.
+      </p>
+
+      <h2>🔁 Recap</h2>
+      <ul>
+        <li>Controlled components are inputs tied to React state.</li>
+        <li>
+          They use the <code>value</code> prop and <code>onChange</code> handler
+          to stay in sync.
+        </li>
+        <li>
+          This allows validation, formatting, and submission logic to stay
+          centralized.
+        </li>
+        <li>React becomes the single source of truth for form data.</li>
+      </ul>
+
+      <h2>🧪 Your Turn</h2>
+      <ol>
+        <li>
+          Create a component called <code>EmailForm</code> with an input field
+          controlled by React state.
+        </li>
+        <li>Show the current value below the field as the user types.</li>
+        <li>
+          Add a "Reset" button that clears the input by resetting the state.
+        </li>
+      </ol>
+
+      <h2>📚 Optional Further Reading</h2>
+      <ul>
+        <li>
+          <a href="https://reactjs.org/docs/forms.html" target="_blank"
+            >React Docs: Forms</a
+          >
+        </li>
+        <li>
+          <a
+            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/text"
+            target="_blank"
+            >MDN: &lt;input type="text"&gt;</a
+          >
+        </li>
+        <li>
+          <a
+            href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/input_event"
+            target="_blank"
+            >MDN: input Event</a
+          >
+        </li>
+      </ul>
+    </div>
+  </body>
+</html>

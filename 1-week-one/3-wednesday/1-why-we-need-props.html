@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Why We Need Props</title>
+  </head>
+  <body>
+    <h1>📘 Why We Need Props</h1>
+    <p>
+      <strong>Goal:</strong> Understand why we use props to make React
+      components customizable and dynamic.
+    </p>
+
+    <h2>🧩 Intro</h2>
+    <p>
+      So far, you’ve built reusable components — great job! But... have you
+      noticed something?
+    </p>
+
+    <p>
+      Let’s say we use our <code>ProfileCard</code> component multiple times:
+    </p>
+
+    <pre><code>function App() {
+  return (
+    &lt;div&gt;
+      &lt;ProfileCard /&gt;
+      &lt;ProfileCard /&gt;
+      &lt;ProfileCard /&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+
+    <p>But all three cards look the same. Why?</p>
+
+    <p>
+      Because everything inside <code>ProfileCard</code> is
+      <strong>hardcoded</strong>:
+    </p>
+
+    <pre><code>function ProfileCard() {
+  return (
+    &lt;div className="card"&gt;
+      &lt;h2&gt;Sir Pounce-a-Lot&lt;/h2&gt;
+      &lt;p&gt;First cat to orbit the moon.&lt;/p&gt;
+      &lt;img src="https://placecats.com/200/200" alt="cat" /&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🤔 What If…</h2>
+    <ul>
+      <li>We wanted one card for <strong>Sir Pounce-a-Lot</strong></li>
+      <li>One for <strong>Miss Whiskers</strong></li>
+      <li>And one for <strong>Admiral Meow</strong></li>
+      <li>Each with a different image and description</li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>💡 We Need a Way to Customize Each Component</h2>
+    <p>
+      That’s where <strong>props</strong> come in. Props let us
+      <em>pass information</em> into a component — so we can reuse it with
+      different content each time.
+    </p>
+    <p>Coming up next you’ll learn:</p>
+    <ul>
+      <li>How to pass props into a component</li>
+      <li>How to access them inside your component function</li>
+      <li>How to replace hardcoded values with dynamic ones</li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🔁 Recap</h2>
+    <ul>
+      <li>Hardcoded components can't adapt to different content</li>
+      <li>Props allow you to customize each component instance</li>
+      <li>This keeps your code DRY and more flexible</li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>📂 Your Turn</h2>
+    <p>
+      Think of some components that would function better with props passed to
+      them.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>📚 Optional Further Reading</h2>
+    <ul>
+      <li>
+        <a
+          href="https://react.dev/learn/passing-props-to-a-component"
+          target="_blank"
+          >React Docs: Passing Props to a Component</a
+        >
+      </li>
+      <li>
+        <a href="https://react.dev/learn/describing-the-ui" target="_blank"
+          >React Docs: Describing the UI</a
+        >
+      </li>
+      <li>
+        <a
+          href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions"
+          target="_blank"
+          >MDN: JavaScript Functions</a
+        >
+      </li>
+      <li>
+        <a
+          href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Object_initializer"
+          target="_blank"
+          >MDN: Object Initializers (useful for props)</a
+        >
+      </li>
+    </ul>
+  </body>
+</html>

@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lesson 1: Building a Moviedex: Displaying & Adding Movies</title>
+    <link rel="stylesheet" href="../../../css/pico.amber.min.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Lesson 1: Building a Moviedex: Displaying & Adding Movies</h1>
+      <p>
+        <strong>Goal</strong>: Learn how to combine component structure, state
+        management, list rendering, and controlled forms to create the basic
+        functionality for adding and displaying movies in your very own
+        Moviedex!
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Introduction: From Birds to Blockbusters!</h2>
+      <p>
+        Last week, you became a pro at managing a list of birds &ndash;
+        displaying them, filtering them, and updating their status. This week,
+        we're applying all those exact same patterns to a new, fun project: your
+        personal <strong>Moviedex</strong>! Think of it as a collection of
+        movies you want to watch, or have watched.
+      </p>
+
+      <p>
+        While the content is different, the underlying React principles are the
+        same:
+      </p>
+
+      <ul>
+        <li>You'll manage a list of movie objects in state.</li>
+        <li>You'll use <code>map()</code> to display each movie.</li>
+        <li>You'll use a controlled form to add new movies.</li>
+        <li>And you'll use "Lifted State" to make everything interactive.</li>
+      </ul>
+      <p>Let's dive in and start building our Moviedex!</p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h3>Step 1: Project Setup & Preparing for Movie Data</h3>
+      <p>
+        First, ensure you have a clean React project ready (from our "Getting
+        Started" section in the week's overview). No need to prepare an external
+        data file for now &ndash; your movies will start from scratch!
+      </p>
+
+      <h3>Step 2: Managing Your Movie List State</h3>
+      <p>
+        Your main Moviedex component will manage the <code>movies</code> array
+        in its state. This is crucial because if you want to add, update, or
+        delete movies, they need to be part of your component's state.
+      </p>
+
+      <ol>
+        <li>
+          <strong>Create <code>MoviedexApp.jsx</code>:</strong> This will be
+          your main parent component for the Moviedex.
+        </li>
+        <li>
+          <strong>Import <code>useState</code>:</strong>
+          <pre><code>// src/MoviedexApp.jsx
+import { useState } from 'react'; // Don't forget useState!
+// No need to import movieData here, we're starting empty!
+
+function MoviedexApp() {
+  // Initialize your movies state as an empty array
+  const [movies, setMovies] = useState([]);
+
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;My Moviedex&lt;/h1&gt;
+      {/* Movies will be displayed here */}
+    &lt;/div&gt;
+  );
+}
+
+export default MoviedexApp;</code></pre>
+        </li>
+        <strong
+          >Render <code>MoviedexApp</code> in <code>App.jsx</code>:</strong
+        >
+        Make sure your
+        <code>App.jsx</code>
+        renders your
+        <code>MoviedexApp</code>
+        component.
+        <ul>
+          <li>
+            Note: When you first run your app, your Moviedex will be empty. This
+            is expected! You'll add movies in Step 4.
+          </li>
+        </ul>
+      </ol>
+
+      <h3>Step 3: Displaying Your Movies with MovieCard</h3>
+      <p>
+        Now, let's create a child component to display each individual movie.
+      </p>
+
+      <ol>
+        <li>
+          Create <code>MovieCard.jsx</code>: This component will be responsible
+          for rendering the details of a single movie object.
+          <pre><code>// src/MovieCard.jsx
+
+function MovieCard({ movie }) {
+  // Expects a 'movie' object as a prop
+  return (
+    &lt;div
+      style={{
+        border: &quot;1px solid #ccc&quot;,
+        padding: &quot;10px&quot;,
+        margin: &quot;10px&quot;,
+        borderRadius: &quot;8px&quot;,
+      }}&gt;
+      &lt;h3&gt;
+        {movie.title} ({movie.year})
+      &lt;/h3&gt;
+      &lt;p&gt;Status: {movie.watched ? &quot;Watched&quot; : &quot;Unwatched&quot;}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default MovieCard;
+</code></pre>
+        </li>
+        <li>
+          <strong>Map Over movies State in MoviedexApp:</strong>
+
+          <ul>
+            <li>
+              Back in <code>MoviedexApp.jsx</code>, use the
+              <code>map()</code> method to iterate over your movies state array.
+            </li>
+            <li>
+              For each <code>movie</code> object, render a
+              <code>MovieCard</code> component.
+            </li>
+            <li>
+              Crucially: Pass the <code>movie</code> object as a prop to
+              <code>MovieCard</code> and remember to add a unique
+              <code>key</code> prop.
+            </li>
+            <li>Also, add a conditional message for when the list is empty!</li>
+          </ul>
+          <pre><code>// src/MoviedexApp.jsx (updated)
+// ... (imports and useState) ...
+
+function MoviedexApp() {
+  const [movies, setMovies] = useState([]); // Still an empty array initially
+
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;My Moviedex&lt;/h1&gt;
+      {movies.length === 0 ? (
+        &lt;p&gt;Your Moviedex is empty! Add a movie below.&lt;/p&gt;
+      ) : (
+        &lt;div
+          style={{
+            display: &quot;grid&quot;,
+            gridTemplateColumns: &quot;repeat(auto-fit, minmax(250px, 1fr))&quot;,
+            gap: &quot;20px&quot;,
+          }}&gt;
+          {movies.map((movie) =&gt; (
+            &lt;MovieCard key={movie.id} movie={movie} /&gt;
+          ))}
+        &lt;/div&gt;
+      )}
+    &lt;/div&gt;
+  );
+}
+
+// ... (export) ...
+</code></pre>
+        </li>
+      </ol>
+
+      <h3>
+        Step 4: Adding New Movies with AddMovieForm (Controlled Component with
+        Validations!)
+      </h3>
+      <p>
+        Now, let's build a form to allow users to add new movies to our
+        Moviedex! This will be a controlled component that leverages "Lifting
+        State Up" to pass new movie data from the form (child) to
+        <code>MoviedexApp</code> (parent). We'll be adding basic front-end
+        validations.
+      </p>
+
+      <ol>
+        <li>
+          <strong>Create <code>AddMovieForm.jsx</code>:</strong>
+
+          <ul>
+            <li>
+              This component will contain two controlled inputs: one for the
+              movie <code>title</code> and one for the <code>year</code>.
+            </li>
+            <li>
+              It will have its own state for both input values (e.g.,
+              <code>
+                const [newMovieTitle, setNewMovieTitle] = useState('');
+              </code>
+              and
+              <code>
+                const [newMovieYear, setNewMovieYear] = useState(''); </code
+              >).
+            </li>
+            <li>
+              It will also need state variables to manage any validation error
+              messages for the title and year.
+            </li>
+            <li>
+              Each input will have its own <code>onChange</code> handler and
+              <code>value</code> prop.
+            </li>
+            <li>
+              The <code>year</code> input should be <code>type="number"</code>.
+            </li>
+          </ul>
+          <pre><code>// src/AddMovieForm.jsx
+import { useState } from 'react'; // Don't forget useState!
+
+function AddMovieForm({ onAddMovie }) {
+  // Will receive callback from parent
+  const [newMovieTitle, setNewMovieTitle] = useState('');
+  const [newMovieYear, setNewMovieYear] = useState('');
+  // NEW: State for validation errors
+  const [titleError, setTitleError] = useState('');
+  const [yearError, setYearError] = useState('');
+
+  const handleSubmit = (event) => {
+    event.preventDefault(); // Stop page reload!
+
+    // NEW: Perform validations
+    let isValid = true;
+    // Reset errors before validating
+    setTitleError('');
+    setYearError('');
+
+    if (newMovieTitle.trim().length < 2) {
+      setTitleError('Title must be at least 2 characters.');
+      isValid = false;
+    }
+    // Basic year validation: check if it's empty or not a valid number (simple)
+    if (!newMovieYear.trim() || isNaN(parseInt(newMovieYear.trim(), 10))) {
+      setYearError('Year is required and must be a number.');
+      isValid = false;
+    } else if (
+      parseInt(newMovieYear.trim(), 10) < 1888 ||
+      parseInt(newMovieYear.trim(), 10) > new Date().getFullYear() + 5
+    ) {
+      // Simple range check
+      setYearError(
+        `Year must be between 1888 and ${new Date().getFullYear() + 5}.`
+      );
+      isValid = false;
+    }
+
+    if (isValid) {
+      // Call parent function, passing both title and year
+      onAddMovie(newMovieTitle.trim(), parseInt(newMovieYear.trim(), 10)); // Convert year to number
+      setNewMovieTitle(''); // Clear the input after submission
+      setNewMovieYear(''); // Clear the year input
+    }
+    // If not isValid, error messages will be displayed by state updates
+  };
+
+  return (
+    &lt;form
+      onSubmit={handleSubmit}
+      style={{
+        marginBottom: &apos;20px&apos;,
+        padding: &apos;15px&apos;,
+        border: &apos;1px solid #eee&apos;,
+        borderRadius: &apos;8px&apos;,
+      }}&gt;
+      &lt;div&gt;
+        {&apos; &apos;}
+        {/* Wrap input and error in a div for better layout */}
+        &lt;input
+          type=&quot;text&quot;
+          placeholder=&quot;Movie Title&quot;
+          value={newMovieTitle}
+          onChange={(e) =&gt; setNewMovieTitle(e.target.value)}
+          style={{
+            padding: &apos;8px&apos;,
+            marginRight: &apos;10px&apos;,
+            width: &apos;200px&apos;,
+            borderColor: titleError ? &apos;red&apos; : &apos;&apos;,
+          }}
+        /&gt;
+        {/* NEW: Conditionally render error message */}
+        {titleError &amp;&amp; (
+          &lt;p style={{ color: &apos;red&apos;, fontSize: &apos;0.8em&apos;, margin: &apos;5px 0&apos; }}&gt;
+            {titleError}
+          &lt;/p&gt;
+        )}
+      &lt;/div&gt;
+
+      &lt;div&gt;
+        {&apos; &apos;}
+        {/* Wrap input and error in a div */}
+        &lt;input
+          type=&quot;number&quot; // Use type=&quot;number&quot; for year
+          placeholder=&quot;Year&quot;
+          value={newMovieYear}
+          onChange={(e) =&gt; setNewMovieYear(e.target.value)}
+          style={{
+            padding: &apos;8px&apos;,
+            marginRight: &apos;10px&apos;,
+            width: &apos;100px&apos;,
+            borderColor: yearError ? &apos;red&apos; : &apos;&apos;,
+          }}
+        /&gt;
+        {/* NEW: Conditionally render error message */}
+        {yearError &amp;&amp; (
+          &lt;p style={{ color: &apos;red&apos;, fontSize: &apos;0.8em&apos;, margin: &apos;5px 0&apos; }}&gt;
+            {yearError}
+          &lt;/p&gt;
+        )}
+      &lt;/div&gt;
+
+      &lt;button
+        type=&quot;submit&quot;
+        style={{ padding: &apos;8px 15px&apos;, cursor: &apos;pointer&apos;, marginTop: &apos;10px&apos; }}&gt;
+        Add Movie
+      &lt;/button&gt;
+    &lt;/form&gt;
+  );
+}
+
+export default AddMovieForm;
+</code></pre>
+        </li>
+        <li>
+          <strong
+            >Define <code>handleAddMovie</code> in
+            <code>MoviedexApp.jsx</code> (Parent):</strong
+          >
+
+          <ul>
+            <li>This function will receive the title and the year.</li>
+            <li>
+              It will create a new movie object and update the
+              <code>movies</code> state. Remember to generate a unique
+              <code>id</code> for the new movie.
+            </li>
+          </ul>
+          <pre><code>// src/MoviedexApp.jsx (updated)
+import { useState } from "react";
+import AddMovieForm from "./AddMovieForm"; // Import the new form component
+import MovieCard from "./MovieCard"; // Already here
+
+function MoviedexApp() {
+  const [movies, setMovies] = useState([]); // Starts empty!
+
+  // Function to add a new movie to the list
+  const handleAddMovie = (title, year) => {
+    // Simple ID generation: find max ID or start at 1 if list is empty
+    const newId =
+      movies.length > 0 ? Math.max(...movies.map((m) => m.id)) + 1 : 1;
+    const newMovie = {
+      id: newId,
+      title: title,
+      year: year,
+      watched: false,
+    };
+    setMovies((prevMovies) => [...prevMovies, newMovie]); // Add immutably
+  };
+
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;My Moviedex&lt;/h1&gt;
+      &lt;AddMovieForm onAddMovie={handleAddMovie} /&gt;
+      {/* Render the form and pass the function */}
+      {movies.length === 0 ? (
+        &lt;p&gt;Your Moviedex is empty! Add a movie above.&lt;/p&gt;
+      ) : (
+        &lt;div
+          style={{
+            display: &quot;grid&quot;,
+            gridTemplateColumns: &quot;repeat(auto-fit, minmax(250px, 1fr))&quot;,
+            gap: &quot;20px&quot;,
+          }}&gt;
+          {movies.map((movie) =&gt; (
+            &lt;MovieCard key={movie.id} movie={movie} /&gt;
+          ))}
+        &lt;/div&gt;
+      )}
+    &lt;/div&gt;
+  );
+}
+
+export default MoviedexApp;
+</code></pre>
+        </li>
+      </ol>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Your Turn:</h2>
+
+      <ul>
+        <li>
+          Create <code>MoviedexApp.jsx</code> and <code>MovieCard.jsx</code> as
+          shown, and render <code>MoviedexApp</code> in <code>App.jsx</code>.
+          Verify you see the &quot;Your Moviedex is empty!&quot; message.
+        </li>
+        <li>
+          Create <code>AddMovieForm.jsx</code> with two controlled inputs (<code
+            >title</code
+          >
+          and <code>year</code>) and state variables for validation errors.
+        </li>
+        <li>
+          Implement the validation logic within <code>AddMovieForm</code>'s
+          <code>handleSubmit</code> function.
+        </li>
+        <li>
+          Conditionally render the error messages below each input field in
+          <code>AddMovieForm</code>.
+        </li>
+        <li>
+          Implement <code>handleAddMovie</code> in <code>MoviedexApp</code> to
+          receive both title and year, and pass it down as a prop to
+          <code>AddMovieForm</code>.
+        </li>
+        <li>
+          Run your app! You should now be able to add new movies (with both
+          title and year) to your Moviedex using the form, and see them appear
+          in the list!
+        </li>
+        <li>
+          Use React DevTools to observe the <code>movies</code> state in
+          <code>MoviedexApp</code> and the input/error states in
+          <code>AddMovieForm</code> as you interact.
+        </li>
+      </ul>
+    </div>
+  </body>
+</html>

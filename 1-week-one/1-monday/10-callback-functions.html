@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Callback Functions in JavaScript</title>
+  </head>
+  <body>
+    <h1>🔁 Callback Functions in JavaScript</h1>
+    <p>
+      <strong>Goal:</strong> Understand how callback functions work in
+      JavaScript, how to use them with higher-order functions, and how ES6
+      syntax like arrow functions improves their usability.
+    </p>
+
+    <h2>📚 Introduction</h2>
+    <p>
+      When a function meets another function… this is the heart of callbacks —
+      functions being passed around as values.
+    </p>
+    <p>
+      <strong>Note:</strong> Callback functions <em>predate</em> ES6. They're
+      part of core JavaScript, but ES6 features like
+      <code>arrow functions</code> make them easier and cleaner to write.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>💡 What Is a Callback?</h2>
+    <p>
+      A <strong>callback</strong> is a function passed into another function as
+      an argument — and then called later by that function.
+    </p>
+    <p>Remember: functions are values in JavaScript. They can be:</p>
+    <ul>
+      <li>Assigned to variables</li>
+      <li>Passed as arguments</li>
+      <li>Returned from other functions</li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🧱 A Filtering Example</h2>
+    <pre><code>function filter(nums) &#123;
+  const arr = [];
+  for (const num of nums) &#123;
+    if (num % 2 === 1) &#123;
+      arr.push(num);
+    &#125;
+  &#125;
+  return arr;
+&#125;</code></pre>
+    <p>
+      This works great — but only for odd numbers. What if we want to reuse this
+      logic?
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🧱 Helper Functions as Callbacks</h2>
+    <pre><code>function isOdd(num) &#123;
+  return num % 2 === 1;
+&#125;
+
+function isEven(num) &#123;
+  return num % 2 === 0;
+&#125;</code></pre>
+
+    <p>Let’s rewrite <code>filter</code> to use a callback:</p>
+    <pre><code>function filter(nums, callback) &#123;
+  const arr = [];
+  for (const num of nums) &#123;
+    if (callback(num)) &#123;
+      arr.push(num);
+    &#125;
+  &#125;
+  return arr;
+&#125;
+
+const myNums = [1, 2, 3, 4, 5, 6];
+
+const odds = filter(myNums, isOdd);
+console.log(odds); // [1, 3, 5]
+
+const evens = filter(myNums, isEven);
+console.log(evens); // [2, 4, 6]</code></pre>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🧠 Higher-Order Functions</h2>
+    <p>
+      A <strong>higher-order function</strong> is any function that takes
+      another function as a parameter or returns a function.
+    </p>
+    <ul>
+      <li><code>filter</code> is the higher-order function</li>
+      <li><code>isOdd</code> and <code>isEven</code> are the callbacks</li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>⚡ Anonymous Functions as Callbacks</h2>
+    <pre><code>function transform(nums, callback) &#123;
+  const arr = [];
+  for (const num of nums) &#123;
+    arr.push(callback(num));
+  &#125;
+  return arr;
+&#125;
+
+const doubled = transform([1, 2, 3], function (num) &#123;
+  return num * 2;
+&#125;);
+
+console.log(doubled); // [2, 4, 6]</code></pre>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🏹 Arrow Functions as Callbacks</h2>
+    <pre><code>const tripled = transform([1, 2, 3], num =&gt; num * 3);
+console.log(tripled); // [3, 6, 9]</code></pre>
+    <p>
+      This form is especially common when using built-in array methods like
+      <code>.map()</code>, <code>.filter()</code>, or <code>.forEach()</code>.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🔁 Recap</h2>
+    <p>
+      Callback functions allow us to make our code more abstract and reusable.
+      By passing functions as arguments, we can build flexible higher-order
+      functions like <code>filter</code> and <code>transform</code>. ES6 arrow
+      functions make writing callbacks more concise and readable.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🧪 Your Turn</h2>
+    <p>
+      Write a <code>transform</code> function that accepts an array and a
+      callback.
+    </p>
+    <p>The callback should run on each item in the array.</p>
+    <ul>
+      <li>Double each number</li>
+      <li>Convert numbers to strings with a <code>$</code> sign</li>
+      <li>Replace all numbers less than 3 with <code>"small"</code></li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>📚 Optional Further Reading</h2>
+    <ul>
+      <li>
+        <a
+          href="https://developer.mozilla.org/en-US/docs/Glossary/Callback_function"
+          target="_blank"
+          >MDN: Callback Functions</a
+        >
+      </li>
+      <li>
+        <a href="https://javascript.info/callbacks" target="_blank"
+          >JavaScript.info: Callbacks</a
+        >
+      </li>
+      <li>
+        <a
+          href="https://eloquentjavascript.net/05_higher_order.html"
+          target="_blank"
+          >Eloquent JavaScript: Higher-Order Functions</a
+        >
+      </li>
+    </ul>
+  </body>
+</html>

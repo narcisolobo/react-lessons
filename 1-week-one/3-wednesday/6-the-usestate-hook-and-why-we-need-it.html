@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>The useState Hook and Why We Need It</title>
+  </head>
+  <body>
+    <h1>The <code>useState</code> Hook and Why We Need It</h1>
+    <p>
+      <strong>Goal: </strong>Understand why React components need state, what problems it solves, and what the <code>useState</code> hook does.
+    </p>
+
+    <h2>📘 Intro</h2>
+    <p>
+      So far, your components have been static — they display information passed through props but don’t change once rendered.
+      In this lesson, we’ll look at what it takes to make components dynamic and responsive to user interaction.
+    </p>
+    <p>What if you want your component to:</p>
+    <ul>
+      <li>Respond to a user clicking a button?</li>
+      <li>Track how many times something has happened?</li>
+      <li>Show or hide something based on interaction?</li>
+    </ul>
+    <p>
+      👉 You need your component to <strong>remember something</strong> and
+      <strong>update</strong> when it changes.
+    </p>
+
+    <h2>📦 But Props Are Read-Only</h2>
+    <p>
+      Props let you pass data <em>into</em> a component — but the component can’t change them.
+    </p>
+    <pre><code>function Counter(&#123; start &#125;) &#123;
+  // ❌ This won't work:
+  start = start + 1;
+&#125;</code></pre>
+    <p>React will give you a warning or just ignore your changes.</p>
+    <blockquote>
+      Props are like function arguments — once received, they shouldn’t be
+      modified.
+    </blockquote>
+
+    <h2>🔁 What We Need Is "Component Memory"</h2>
+    <p>We want a component to:</p>
+    <ul>
+      <li>Store a value (like a count)</li>
+      <li>Update that value when something happens (like a button click)</li>
+      <li>Automatically re-render the component when that value changes</li>
+    </ul>
+    <p>That’s what <strong>state</strong> is for.</p>
+
+    <h2>💡 React Gives Us <code>useState</code></h2>
+    <p>
+      <code>useState</code> is a special function (a "hook") that lets a component:
+    </p>
+    <ul>
+      <li><strong>Remember a value</strong></li>
+      <li><strong>Update that value</strong></li>
+      <li><strong>Re-render</strong> when the value changes</li>
+    </ul>
+    <p>You’ll learn how it works in the next lesson.</p>
+
+    <h2>🧪 Real-World Examples of State</h2>
+    <ul>
+      <li>A counter that tracks how many times you clicked</li>
+      <li>A form that remembers what the user typed</li>
+      <li>A modal that shows or hides based on user actions</li>
+    </ul>
+
+    <h2>📌 Recap</h2>
+    <ul>
+      <li>Props let you pass data into a component, but you can’t change them internally.</li>
+      <li>To create interactive components, you need to store and update data — this is what state provides.</li>
+      <li><code>useState</code> is the React Hook that allows function components to have state.</li>
+    </ul>
+
+    <h2>🧠 Your Turn</h2>
+    <p>
+      Think of a UI element you’ve used that changes when you interact with it — a counter, toggle switch, or form. 
+      Try to describe what “state” it’s keeping track of.
+    </p>
+
+    <h2>📚 Further Reading</h2>
+    <ul>
+      <li><a href="https://react.dev/reference/react/useState" target="_blank">React: useState Hook (Official Docs)</a></li>
+      <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions" target="_blank">MDN: JavaScript Functions</a></li>
+      <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_Operators" target="_blank">MDN: Expressions and Operators</a></li>
+    </ul>
+  </body>
+</html>

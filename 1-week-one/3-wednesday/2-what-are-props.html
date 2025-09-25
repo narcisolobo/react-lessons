@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>What Are Props?</title>
+  </head>
+  <body>
+    <h1>📘 Lesson: What Are Props?</h1>
+    <p>
+      <strong>Goal:</strong> Understand how props let you pass data into React
+      components to make them flexible and reusable.
+    </p>
+
+    <h2>📦 Intro</h2>
+    <p>
+      Props (short for <strong>properties</strong>) are how we
+      <em>pass data into a component</em> in React.
+    </p>
+
+    <p>
+      Think of a component like a <strong>function</strong> — and props are like
+      its <strong>parameters</strong>.
+    </p>
+
+    <pre><code>function greet(name) {
+  console.log("Hello, " + name);
+}
+
+greet("Ada");
+greet("Alan");</code></pre>
+
+    <p>React components can work the same way:</p>
+
+    <pre><code>&lt;ProfileCard name="Sir Pounce-a-Lot" /&gt;
+&lt;ProfileCard name="Miss Whiskers" /&gt;</code></pre>
+
+    <p>
+      You’re passing in data — and the component will use that data to customize
+      what it renders.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>📝 A Quick Note About JSX</h2>
+    <p>Props might <strong>look like HTML attributes</strong>:</p>
+
+    <pre><code>&lt;img src="https://placecats.com/200/200" alt="cat" /&gt;</code></pre>
+
+    <p>But in React, you’re <strong>not limited to strings</strong>.</p>
+
+    <p>
+      You can pass <em>any valid JavaScript expression</em> using
+      <code>&#123;&#125;</code>:
+    </p>
+
+    <pre><code>&lt;ProfileCard name="Ada" age=&#123;205&#125; isFavorite=&#123;true&#125; /&gt;</code></pre>
+
+    <p>You can pass:</p>
+    <ul>
+      <li>Strings</li>
+      <li>Numbers</li>
+      <li>Booleans</li>
+      <li>Arrays</li>
+      <li>Objects</li>
+      <li>Even functions</li>
+    </ul>
+
+    <p>
+      You’ll mostly pass simple strings or numbers for now — but this
+      flexibility is one of React’s strengths.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🛠 Coming Up Next</h2>
+    <p>You’ll learn:</p>
+    <ul>
+      <li>How to <strong>read props</strong> inside your component</li>
+      <li>How to <strong>use them in JSX</strong></li>
+      <li>How to make your component <strong>dynamic and reusable</strong></li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🔁 Recap</h2>
+    <ul>
+      <li>
+        Props are inputs passed into components — like parameters to a function.
+      </li>
+      <li>They allow components to be reused with different data.</li>
+      <li>
+        You can pass many types of values: strings, numbers, booleans, and more.
+      </li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>📂 Your Turn</h2>
+    <p>
+      Take a moment to think about how you'd want to reuse the
+      <code>ProfileCard</code> component for different cats.
+    </p>
+    <ul>
+      <li>What kinds of details would you want to change for each one?</li>
+      <li>
+        What if you had a dozen cats to list—would copying and pasting the same
+        card over and over be ideal?
+      </li>
+      <li>
+        How would passing in a name, image, or description help you avoid
+        repeating code?
+      </li>
+    </ul>
+    <p>
+      No need to write any new code yet — just get comfortable with the idea
+      that a component can be customized with different values.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>📚 Optional Further Reading</h2>
+    <ul>
+      <li>
+        <a
+          href="https://react.dev/learn/passing-props-to-a-component"
+          target="_blank"
+          >React Docs: Passing Props to a Component</a
+        >
+      </li>
+      <li>
+        <a href="https://react.dev/learn/describing-the-ui" target="_blank"
+          >React Docs: Describing the UI</a
+        >
+      </li>
+      <li>
+        <a
+          href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions"
+          target="_blank"
+          >MDN: JavaScript Functions</a
+        >
+      </li>
+      <li>
+        <a
+          href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Object_initializer"
+          target="_blank"
+          >MDN: Object Initializers</a
+        >
+      </li>
+    </ul>
+  </body>
+</html>

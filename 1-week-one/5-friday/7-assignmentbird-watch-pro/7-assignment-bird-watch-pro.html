@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Assignment: BirdWatch Pro</title>
+    <link rel="stylesheet" href="../../../../css/pico.amber.min.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Assignment: BirdWatch Pro - Build It From Scratch!</h1>
+      <h2>Due: End of Day Friday</h2>
+      <p>
+        Welcome to your first major React application build! You've spent the
+        week mastering fundamental React concepts like components, props, state,
+        rendering lists, filtering, and the crucial "Lifting State Up" pattern.
+      </p>
+
+      <p>
+        Now it's time to apply everything you've learned. Your task is to build
+        <strong>BirdWatch Pro</strong>, an interactive bird tracking
+        application. You will be given the data and a visual guide for the
+        finished app. Your challenge is to decide how to use the React patterns
+        and JavaScript methods from our lessons to recreate it.
+      </p>
+
+      <p>
+        <strong>Your Goal</strong>: Recreate the app shown in the provided
+        screenshot, implementing all the features outlined below. Think back to
+        our Pokemon examples and how those patterns can be adapted here!
+      </p>
+      <figure style="margin-bottom: 1.5rem">
+        <img
+          src="./images/birdwatch-pro-initial-state.png"
+          alt="BirdWatch Pro"
+          style="display: block"
+          width="1200"
+          height="823" />
+        <figcaption>BirdWatch Pro - Initial State</figcaption>
+      </figure>
+
+      <figure>
+        <img
+          src="./images/birdwatch-pro-filtered-state.png"
+          alt="BirdWatch Pro"
+          style="display: block"
+          width="1200"
+          height="823" />
+        <figcaption>BirdWatch Pro - Filtered State</figcaption>
+      </figure>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <p><strong>Important Note on Styling:</strong></p>
+      <p>
+        This assignment is focused on
+        <strong> React functionality and component architecture </strong>, not
+        CSS styling. You are
+        <strong
+          >not required to match the visual design of the screenshot
+          exactly</strong
+        >. Your primary goal is to make the app functional and readable,
+        demonstrating your mastery of the React concepts.
+      </p>
+
+      <p>
+        You are free to do as much or as little styling as you are comfortable
+        with, and to style the project to your own aesthetics. This is not a
+        styling challenge.
+      </p>
+
+      <p>
+        Here are some approaches you could take for styling, based on what
+        you've learned:
+      </p>
+
+      <ul>
+        <li>
+          <strong>Global CSS file</strong>: Using <code>index.css</code> or
+          <code>App.css</code> to define styles.
+        </li>
+        <li>
+          <strong>Inline style props</strong>: Using
+          <code>style={{backgroundColor: &apos;blue&apos;}}</code> directly in
+          your JSX.
+        </li>
+        <li>
+          <strong>CSS Modules</strong>: If you prefer, using
+          <code>.module.css</code> files for scoped styles.
+        </li>
+        <li>
+          <strong>Bootstrap</strong>: You can link to Bootstrap via a CDN in the
+          <code> &lt;head&gt; </code> of your <code>index.html</code> file to
+          get quick styling (the screenshot uses Bootstrap).
+        </li>
+      </ul>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Getting Started:</h2>
+      <ol>
+        <li>
+          <strong>Start a New React Project:</strong> If you haven't already,
+          create a fresh React project using Vite:
+          <pre><code>npm create vite@latest my-birdwatch-pro
+cd my-birdwatch-pro
+npm install
+npm run dev</code></pre>
+        </li>
+        <li>
+          <strong>Prepare Your Bird Data:</strong>
+          <ul>
+            <li>
+              In your <code>src</code> folder (or a new
+              <code>src/data</code> folder), create a new file named
+              <code>birdData.js</code>.
+            </li>
+            <li>
+              Paste the following array of bird objects into it:
+              <pre><code>// src/birdData.js
+export const birdData = [
+  {
+    id: 1,
+    type: "Shoebill",
+    description:
+      "A large, stork-like bird with a unique shoe-shaped bill. Known for its motionless, statue-like hunting style and piercing stare. Found in East African swamps.",
+    watched: false,
+    image: "/images/shoebill.jpg",
+  },
+  {
+    id: 2,
+    type: "Potoo Bird",
+    description:
+      "Masters of camouflage, these nocturnal birds perfectly mimic tree stumps. Their huge yellow eyes and wide mouths give them a perpetually surprised or grumpy look.",
+    watched: true,
+    image: "/images/potoo-bird.jpg",
+  },
+  {
+    id: 3,
+    type: "Kakapo",
+    description:
+      "The world's only flightless, nocturnal parrot. Endemic to New Zealand, they are critically endangered and known for smelling like flowers and being incredibly friendly.",
+    watched: false,
+    image: "/images/kakapo.jpg",
+  },
+  {
+    id: 4,
+    type: "Hoatzin",
+    description:
+      "A bizarre, pheasant-sized bird from the Amazon. Juveniles have claws on their wings to cling to branches, and adults are known for a unique, unpleasant smell.",
+    watched: false,
+    image: "/images/hoatzin.jpg",
+  },
+  {
+    id: 5,
+    type: "Secretarybird",
+    description:
+      "A large, terrestrial bird of prey native to Africa. Known for its long, stork-like legs, crest of feathers, and its unique method of stomping prey to death.",
+    watched: true,
+    image: "/images/secretary-bird.jpg",
+  },
+  {
+    id: 6,
+    type: "Frogmouth",
+    description:
+      "Often mistaken for owls, these nocturnal birds are expert camouflagers. Their wide, frog-like mouths and flat faces make them look incredibly unique, often appearing grumpy or tired.",
+    watched: false,
+    image: "/images/frogmouth.jpg",
+  },
+  {
+    id: 7,
+    type: "Kea",
+    description:
+      "An incredibly intelligent and mischievous parrot endemic to New Zealand. Known for its curiosity and tendency to investigate (and often dismantle) anything new, including cars and buildings.",
+    watched: true,
+    image: "/images/kea.jpg",
+  },
+  {
+    id: 8,
+    type: "Oilbird",
+    description:
+      "The only nocturnal, fruit-eating bird in the world that navigates by echolocation, much like bats. They live in caves and make loud clicking sounds.",
+    watched: false,
+    image: "/images/oilbird.jpg",
+  },
+  {
+    id: 9,
+    type: "Common Nighthawk",
+    description:
+      "These birds have surprisingly large mouths and often perch lengthwise on tree branches (not crosswise like most birds) or even flat on the ground, making them masters of camouflage.",
+    watched: true,
+    image: "/images/common-nighthawk.jpg",
+  },
+];</code></pre>
+            </li>
+          </ul>
+        </li>
+      </ol>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>BirdWatch Pro Features to Implement:</h2>
+      <p>
+        Your BirdWatch Pro app must implement the following core
+        functionalities:
+      </p>
+      <ol>
+        <li>
+          <strong>Display All Birds:</strong>
+
+          <ul>
+            <li>
+              The app should display a list of all birds from the
+              <code>birdData</code>
+              array.
+            </li>
+            <li>
+              Each bird should have its own dedicated card showing its
+              <code>type</code>, <code>description</code>, and current
+              <code>watched</code> status.
+            </li>
+            <li>
+              Hint: Think about "<strong>
+                Rendering Lists in React: The Power of
+                <code>.map()</code> and the <code>key</code> Prop </strong
+              >" and "<strong>Understanding Parent and Child Components</strong
+              >". Your main app component will likely be a "list" component
+              managing state, and each bird will be a "card" component
+              displaying props.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Filter Birds (View All / View Unwatched):</strong>
+
+          <ul>
+            <li>
+              Include a button (or toggle) at the top of the app that allows the
+              user to switch between:
+            </li>
+            <li>Showing <strong>all</strong> birds.</li>
+            <li>Showing <strong>only unwatched</strong> birds.</li>
+            <li>
+              The button's text should clearly indicate its current state (e.g.,
+              "Hide Watched" vs. "Show All Birds").
+            </li>
+            <li>
+              Hint: Revisit "<strong>
+                Dynamic Display: Filtering Lists with
+                <code>.filter()</code> and State </strong
+              >".
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Toggle Watched Status:</strong>
+
+          <ul>
+            <li>
+              On <em>each bird card</em>, there should be a button that allows
+              the user to mark the bird as <code>watched</code> or
+              <code>unwatched</code>.
+            </li>
+            <li>
+              The button's text should update dynamically (e.g., "Mark as
+              watched" if <code>watched: false</code>, "Mark as unwatched" if
+              <code>watched: true</code>).
+            </li>
+            <li>
+              Clicking the button should <strong>toggle</strong> the
+              <code>watched</code> status of that specific bird in the
+              application's state.
+            </li>
+            <li>
+              Hint: This is a classic "Lifting State Up" scenario. Refer to
+              "<strong
+                >Interacting Upwards: Lifting State Up (Part 1 - Updating
+                Data)</strong
+              >" on how child components update parent state.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Delete Bird:</strong>
+
+          <ul>
+            <li>
+              On <em>each bird card</em>, there should be a "Delete" button.
+            </li>
+            <li>
+              Clicking this button should permanently remove that bird from the
+              displayed list and from the application's state.
+            </li>
+            <li>
+              Hint: Another "Lifting State Up" example. Refer to "<strong>
+                Interacting Upwards: Lifting State Up (Part 2 - Deleting Data) </strong
+              >" on how child components trigger deletion in parent state.
+            </li>
+          </ul>
+        </li>
+      </ol>
+      <hr style="border-top: 1px solid darkgray" />
+      <h2>Visual Guide:</h2>
+      <p>
+        Please refer to the attached screenshot for how the finished BirdWatch
+        Pro app should generally look and function.
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>🌟 Bonus Challenge: Bring Your Birds to Life with Images!</h2>
+      <p>
+        Your <code>birdData.js</code> file already includes an
+        <code>image</code> property with paths!
+      </p>
+
+      <ol>
+        <li>
+          <strong>Prepare Your Images:</strong>
+
+          <ul>
+            <li>
+              You will be provided with a zip file containing an
+              <code>images</code> folder.
+            </li>
+            <li>
+              Extract this <code>images</code> folder and place it directly
+              inside your React project's <code>/public</code> folder. The
+              structure should be
+              <code>/public/images/your-bird-image.jpg</code>.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Modify Your <code>BirdCard.jsx</code> Component:</strong>
+
+          <ul>
+            <li>
+              Inside your <code>BirdCard</code> component's JSX, add an
+              <img /> tag.
+            </li>
+            <li>
+              Set its <code>src</code> attribute to the
+              <code>bird.image</code> property from the bird prop you receive.
+              Remember, paths for files in <code>public</code> start with a
+              <code>/</code>.
+            </li>
+            <li>
+              <strong>Crucially</strong>: Always include an
+              <code>alt</code> attribute for accessibility (e.g.,
+              <code>alt={ bird.type }</code>).
+            </li>
+            <li>
+              You can add some basic inline styling (e.g., <code>width</code>,
+              <code>height</code>, <code>objectFit</code>) to make the images
+              look good within the card, similar to the screenshot.
+            </li>
+          </ul>
+        </li>
+      </ol>
+      <p>Run your app and enjoy seeing images for each of your bird cards!</p>
+      <hr style="border-top: 1px solid darkgray" />
+      <p>
+        Good luck, future React developer! This assignment is designed to let
+        your React skills soar!
+      </p>
+    </div>
+  </body>
+</html>

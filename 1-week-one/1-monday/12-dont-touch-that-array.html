@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>
+      Don’t Touch That Array! (Immutable Tricks for React-Ready Code)
+    </title>
+  </head>
+  <body>
+    <h1>
+      🚫 Don’t Touch That Array!
+      <span style="font-weight: normal"
+        >(Immutable Tricks for React-Ready Code)</span
+      >
+    </h1>
+    <p>
+      <strong>Goal:</strong> Learn how to work with arrays and objects in
+      JavaScript <strong>without mutating them</strong>. This is especially
+      important in React, where immutability helps trigger updates and keep your
+      UI in sync.
+    </p>
+
+    <h2>📚 Introduction</h2>
+    <p>
+      In earlier lessons, we explored how pure functions and state immutability
+      lead to more predictable code. Now, we’ll look at some common JavaScript
+      operations — like updating arrays or objects — and learn how to do them
+      without mutation. This is critical for writing clean, React-friendly code.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>💥 Why Avoid Mutation?</h2>
+    <ul>
+      <li>Mutation means changing the original array or object</li>
+      <li>React relies on <strong>new references</strong> to detect changes</li>
+      <li>
+        Immutability makes your code <strong>more predictable</strong> and
+        <strong>easier to debug</strong>
+      </li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🔄 Common Tasks: Mutable vs Immutable</h2>
+    <table border="1" cellpadding="8">
+      <thead>
+        <tr>
+          <th>Task</th>
+          <th>Mutation (Not Preferred)</th>
+          <th>Immutable Alternative</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Add to end of array</td>
+          <td><code>arr.push(item)</code></td>
+          <td><code>[...arr, item]</code></td>
+        </tr>
+        <tr>
+          <td>Add to beginning</td>
+          <td><code>arr.unshift(item)</code></td>
+          <td><code>[item, ...arr]</code></td>
+        </tr>
+        <tr>
+          <td>Remove last item</td>
+          <td><code>arr.pop()</code></td>
+          <td><code>arr.slice(0, -1)</code></td>
+        </tr>
+        <tr>
+          <td>Remove first item</td>
+          <td><code>arr.shift()</code></td>
+          <td><code>arr.slice(1)</code></td>
+        </tr>
+        <tr>
+          <td>Update array value</td>
+          <td><code>arr[i] = x</code></td>
+          <td><code>arr.map((val, i) => ...)</code></td>
+        </tr>
+        <tr>
+          <td>Remove by index</td>
+          <td><code>arr.splice(i, 1)</code></td>
+          <td><code>arr.filter((_, i) => i !== x)</code></td>
+        </tr>
+        <tr>
+          <td>Add/update object field</td>
+          <td><code>obj.key = val</code></td>
+          <td><code>{ ...obj, key: val }</code></td>
+        </tr>
+        <tr>
+          <td>Remove object field</td>
+          <td><code>delete obj.key</code></td>
+          <td><code>const &#123; key, ...rest &#125; = obj</code></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>✅ Real-World Examples</h2>
+
+    <h3>Add an Item to an Array (Without push)</h3>
+    <pre><code>const fruits = ["apple", "banana"];
+const newFruits = [...fruits, "cherry"];
+console.log(newFruits); // ["apple", "banana", "cherry"]</code></pre>
+
+    <h3>Update an Object (Without Mutation)</h3>
+    <pre><code>const user = &#123; name: "Ada", age: 30 &#125;;
+const updatedUser = &#123; ...user, age: 31 &#125;;
+console.log(updatedUser); // &#123; name: "Ada", age: 31 &#125;</code></pre>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>⚛️ Why It Matters in React</h2>
+    <ul>
+      <li>React uses shallow comparisons to detect changes</li>
+      <li>
+        Mutating an array or object doesn't change its reference — so React may
+        not re-render
+      </li>
+      <li>
+        Returning a <strong>new array or object</strong> ensures your component
+        updates correctly
+      </li>
+    </ul>
+
+    <p>
+      In short: <strong>Don’t touch the original — make a copy instead!</strong>
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🧪 Your Turn</h2>
+    <ul>
+      <li>
+        Use spread syntax to add an item to an array without using
+        <code>.push()</code>
+      </li>
+      <li>
+        Write a function that removes an item by index using
+        <code>.filter()</code>
+      </li>
+      <li>Use <code>.map()</code> to update an array of objects</li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🔁 Recap</h2>
+    <ul>
+      <li>
+        Mutation can cause bugs and prevent React from re-rendering properly
+      </li>
+      <li>
+        Use immutable operations like spread syntax, <code>.map()</code>, and
+        <code>.filter()</code>
+      </li>
+      <li>Immutability improves code predictability and maintainability</li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>📚 Optional Further Reading</h2>
+    <ul>
+      <li>
+        <a
+          href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax"
+          target="_blank"
+          >MDN: Spread Syntax</a
+        >
+      </li>
+      <li>
+        <a
+          href="https://react.dev/learn/keeping-components-pure"
+          target="_blank"
+          >React Docs: Keeping Components Pure</a
+        >
+      </li>
+      <li>
+        <a
+          href="https://redux.js.org/style-guide/style-guide#immutable-update-patterns"
+          target="_blank"
+          >Redux Style Guide: Immutable Update Patterns</a
+        >
+      </li>
+    </ul>
+  </body>
+</html>

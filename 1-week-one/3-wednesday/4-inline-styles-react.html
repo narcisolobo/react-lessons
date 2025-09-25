@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Inline Styles in React</title>
+  </head>
+  <body>
+    <h1>📘 Mini Lesson: Inline Styles in React</h1>
+    <p>
+      <strong>Goal:</strong> Learn how to apply styles directly to elements
+      using JavaScript objects in React.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🧭 Intro</h2>
+    <p>
+      In traditional HTML and CSS, styles are often managed in separate files.
+      But in React, you can style elements inline using JavaScript objects. This
+      technique is useful for quick styling or dynamically changing styles based
+      on props or state.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🔍 What Are Inline Styles?</h2>
+    <p>
+      In React, you can apply styles directly to elements using the
+      <code>style</code> attribute — but with a twist:
+    </p>
+    <ul>
+      <li>You pass a <strong>JavaScript object</strong>, not a CSS string</li>
+      <li>
+        Property names use <strong>camelCase</strong> instead of kebab-case
+        (e.g., <code>backgroundColor</code> instead of
+        <code>background-color</code>)
+      </li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🛠 Basic Example</h2>
+    <pre><code>function Welcome() &#123;
+  const boxStyle = &#123;
+    backgroundColor: "lightblue",
+    padding: "1rem",
+    borderRadius: "8px"
+  &#125;;
+
+  return &lt;div style=&#123;boxStyle&#125;&gt;Welcome to React!&lt;/div&gt;;
+&#125;</code></pre>
+
+    <p>You can also define the style object directly inside the JSX:</p>
+
+    <pre><code>&lt;div style=&#123;&#123; color: "white", backgroundColor: "black" &#125;&#125;&gt;
+  Inline styling!
+&lt;/div&gt;
+</code></pre>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>⚠️ Syntax Reminders</h2>
+    <ul>
+      <li>
+        Values go in quotes (for strings) or directly (for numbers, booleans)
+      </li>
+      <li>Property names must be in <strong>camelCase</strong></li>
+      <li>
+        You must pass a <strong>JavaScript object</strong> — not a CSS string
+      </li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🎯 When to Use Inline Styles</h2>
+    <p>Use inline styles when:</p>
+    <ul>
+      <li>You're working on a <strong>small demo</strong></li>
+      <li>
+        You want to <strong>dynamically change styles</strong> based on props or
+        state
+      </li>
+      <li>You don’t want to manage a separate CSS file</li>
+    </ul>
+
+    <p>Use CSS Modules for:</p>
+    <ul>
+      <li>Large components</li>
+      <li>Complex visual design</li>
+      <li>Reusable class-based styling</li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🔁 Recap</h2>
+    <ul>
+      <li>React inline styles are passed using the <code>style</code> prop</li>
+      <li>You must use a JavaScript object, not a CSS string</li>
+      <li>Property names use camelCase formatting</li>
+      <li>Inline styles are great for dynamic or small-scale styling needs</li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>✍️ Your Turn</h2>
+    <p>
+      Create a <code>Mood</code> component that renders a message and uses
+      inline styles based on a prop called <code>emotion</code>.
+    </p>
+
+    <p><strong>Steps:</strong></p>
+    <ol>
+      <li>
+        Define a <code>moodStyles</code> object with a few emotions as keys
+        (e.g., happy, angry, sad)
+      </li>
+      <li>Inside the component, read the <code>emotion</code> prop</li>
+      <li>
+        Use <code>style=&#123;moodStyles[emotion]&#125;</code> to apply the
+        matching style
+      </li>
+    </ol>
+
+    <p>Example usage:</p>
+    <pre><code>&lt;Mood emotion="happy" /&gt;
+&lt;Mood emotion="angry" /&gt;</code></pre>
+
+    <p>
+      Try changing the <code>emotion</code> value to see how the styles update!
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>📚 Optional Further Reading</h2>
+    <ul>
+      <li>
+        <a
+          href="https://react.dev/learn/passing-props-to-a-component"
+          target="_blank"
+          >React Docs: Passing Props to a Component</a
+        >
+      </li>
+      <li>
+        <a
+          href="https://react.dev/reference/react-dom/components/common#style"
+          target="_blank"
+          >React Docs: style Prop</a
+        >
+      </li>
+    </ul>
+  </body>
+</html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>What is React Router?</title>
+    <link rel="stylesheet" href="../../../css/pico.amber.min.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>What is React Router?</h1>
+      <p>
+        <strong>Goal:</strong> Understand the fundamental need for client-side
+        routing in Single-Page Applications (SPAs) and get a high-level overview
+        of React Router's evolution and its different modes, focusing on the
+        declarative approach we'll use in this course.
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>The Need for a Routing Library in SPAs</h2>
+      <p>
+        You've built Single-Page Applications (SPAs) that deliver a fast and
+        seamless user experience by avoiding full page reloads. This is
+        fantastic for interactivity! However, traditional multi-page websites
+        offer crucial navigation features that SPAs don't inherently provide:
+      </p>
+
+      <ul>
+        <li>
+          <strong>Unique URLs:</strong> Each "page" (or view) has its own
+          distinct URL (e.g., <code>www.mywebapp.com/dashboard</code>,
+          <code>www.mywebapp.com/settings</code>).
+        </li>
+        <li>
+          <strong>Bookmarkability:</strong> Users can bookmark specific sections
+          of your site.
+        </li>
+        <li>
+          <strong>Shareability:</strong> Users can share direct links to
+          particular content.
+        </li>
+        <li>
+          <strong>Browser History:</strong> The browser's back and forward
+          buttons work as expected, navigating through the application's views.
+        </li>
+      </ul>
+      <p>
+        Without a routing library, a React SPA would live at a single URL (e.g.,
+        www.mywebapp.com), making these essential web behaviors impossible. A
+        <strong>client-side routing library</strong> solves this by letting your
+        React application manage URL changes and display different components
+        based on the URL, all without a full page refresh.
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+      <h2>Overview of React Router: Evolution and Modes</h2>
+      <p>
+        <strong>React Router</strong> is arguably the most popular and
+        influential client-side routing library for React. It has evolved
+        significantly since its inception, adapting to the changing landscape of
+        web development.
+      </p>
+
+      <p>
+        From its beginnings as primarily a declarative routing library that
+        mapped URLs to components, React Router (and the team behind it) has
+        expanded its vision to address more complex web challenges, influencing
+        and integrating with patterns seen in full-stack web frameworks.
+      </p>
+
+      <p>
+        Today, we can think of React Router's capabilities in roughly three
+        conceptual "modes" or approaches:
+      </p>
+
+      <ol>
+        <li>
+          <strong>Declarative Mode (Our Focus):</strong>
+
+          <ul>
+            <li>
+              <strong>Concept:</strong> This is the traditional way React Router
+              has worked, and it's what we'll be concentrating on in this
+              course. You declare your routes using JSX components, which makes
+              your routing logic feel very "React-like."
+            </li>
+            <li>
+              <strong>Major Features:</strong>
+              <ul>
+                <li>
+                  <strong>Component-based routing:</strong> Define routes
+                  directly with <code>Route</code> components.
+                </li>
+                <li>
+                  <strong>Link navigation:</strong> Use
+                  <code>Link</code> components to navigate without full page
+                  reloads.
+                </li>
+                <li>
+                  <strong>URL parameters:</strong> Extract dynamic values from
+                  the URL (e.g., <code>/users/:id</code>).
+                </li>
+                <li>
+                  <strong>Programmatic navigation:</strong> Imperatively
+                  navigate using hooks like <code>useNavigate</code>.
+                </li>
+                <li>
+                  <strong>Common Components/Hooks:</strong>
+                  <code>BrowserRouter</code>, <code>Routes</code>,
+                  <code>Route</code>, <code>Link</code>, <code>Navigate</code>,
+                  <code>useParams</code>, <code>useNavigate</code>.
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Data Mode:</strong>
+
+          <ul>
+            <li>
+              <strong>Concept:</strong> More recent additions to React Router
+              introduce patterns for handling data loading and mutations
+              directly within your routes. This helps with common SPA problems
+              like managing loading states, error states, and data revalidation
+              without complex <code>useEffect</code> chains in every component.
+            </li>
+            <li>
+              <strong>Major Features:</strong> <code>loader</code> functions
+              (for data fetching), <code>action</code> functions (for data
+              mutations/form submissions), <code>useLoaderData</code>,
+              <code>useActionData</code> hooks.
+            </li>
+            <li>
+              <strong>Relationship to Frameworks:</strong> These data handling
+              capabilities are heavily inspired by patterns found in full-stack
+              frameworks (like <strong>Remix</strong>, also created by the React
+              Router team), bringing "web standards" approaches to data
+              management in the browser.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Framework Mode:</strong>
+
+          <ul>
+            <li>
+              <strong>Concept:</strong> This isn't a "mode" you directly use
+              within React Router itself, but rather represents how core React
+              Router ideas and the data mode have formed the foundation for
+              powerful full-stack web frameworks like Remix. Frameworks like
+              Remix or Next.js (which has its own routing system but tackles
+              similar problems) build on these principles to offer server-side
+              rendering, automatic data fetching, and a comprehensive developer
+              experience from front-end to back-end.
+            </li>
+            <li>
+              <strong>Major Features:</strong> Server-side rendering (SSR),
+              static site generation (SSG), automatic code splitting, integrated
+              deployment.
+            </li>
+            <li>
+              <strong>Our Context:</strong> While these are advanced topics
+              you'll encounter later in your career, it's good to know that the
+              declarative routing you're learning today is a foundational piece
+              of the entire modern React ecosystem.
+            </li>
+          </ul>
+        </li>
+      </ol>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Focus for This Course: Declarative Routing</h2>
+      <p>
+        For this course, our primary focus will be on
+        <strong> React Router's Declarative Mode </strong>. This is the most
+        common and fundamental way you'll implement routing in many React
+        applications, especially client-side SPAs.
+      </p>
+
+      <p>
+        When designing a routing solution, developers often choose between
+        different top-level router components or ways to structure their routes.
+        In this course, we will specifically use the
+        <strong>BrowserRouter</strong>. It's the standard router for web
+        applications that use HTML5 history API, keeping your UI in sync with
+        the clean URLs you see in the address bar (e.g.,
+        <strong>my-app.com/about</strong>).
+      </p>
+
+      <p>
+        We will be discussing and using the following essential React Router
+        components and hooks:
+      </p>
+
+      <ul>
+        <li>
+          <code>BrowserRouter:</code> The high-level router component that wraps
+          your application and enables client-side routing.
+        </li>
+        <li>
+          <code>Routes:</code> A container for your
+          <code>Route</code> components, which will render the first child
+          <code>Route</code> that matches the current URL.
+        </li>
+        <li>
+          <code>Route:</code> Defines a specific URL path and the component/JSX
+          element to render when that path is matched.
+        </li>
+        <li>
+          <code>Link:</code> A component used to create navigation links. It
+          prevents a full page reload and handles client-side navigation.
+        </li>
+        <li>
+          <code>Navigate:</code> A component used for programmatic navigation
+          (e.g., redirecting a user after login or when a page is not found).
+          It's useful inside JSX.
+        </li>
+        <li>
+          <code>useNavigate:</code> A hook that returns a function you can call
+          to navigate programmatically (e.g., when a button is clicked or after
+          an API call completes). It's useful inside event handlers or
+          useEffect.
+        </li>
+        <li>
+          <code>useParams:</code> A hook that allows you to access dynamic
+          parameters from the URL (e.g., the <code>id</code> from
+          <code>/users/:id</code>).
+        </li>
+      </ul>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Your Turn:</h2>
+
+      <ul>
+        <li>
+          Take some time to read through this overview. Focus on understanding
+          why client-side routing is needed and what each of the core
+          components/hooks (especially <code>BrowserRouter</code>,
+          <code>Routes</code>, <code>Route</code>, <code>Link</code>) are for.
+        </li>
+        <li>
+          Mentally map how a traditional website's navigation might translate
+          into these React Router concepts.
+        </li>
+        <li>Be ready to start implementing these in the next lesson!</li>
+      </ul>
+    </div>
+  </body>
+</html>

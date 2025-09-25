@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Multiple Inputs in One Form</title>
+    <link rel="stylesheet" href="../../css/pico.amber.min.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>🤔 What about Multiple Inputs in One Form?</h1>
+      <p><strong>Goal:</strong> Learn how to handle multiple controlled form inputs in a single React component using either individual state handlers or a generic approach.</p>
+
+      <h2>Intro</h2>
+      <p>
+        In the last lesson, you learned how to use controlled components to handle input fields in React. But what happens when you have more than one input in a form?
+      </p>
+      <p>This lesson will show you two approaches to managing multiple inputs: separate handlers or a generic handler that can manage multiple values at once.</p>
+
+      <p>You can handle multiple controlled inputs in a single component:</p>
+      <ol>
+        <li>Add a piece of state for each input.</li>
+        <li>Write a separate handler for each, OR...</li>
+        <li>
+          Write a generic handler if your input name attributes match your state
+          keys.
+        </li>
+      </ol>
+
+      <p>Example with separate handlers (simpler to start):</p>
+      <pre><code>function RegistrationForm() {
+  const [username, setUsername] = useState('');
+  const [email, setEmail] = useState('');
+
+  const handleUsernameChange = (e) => setUsername(e.target.value);
+  const handleEmailChange = (e) => setEmail(e.target.value);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    alert(`Username: ${username}, Email: ${email}`);
+  };
+
+  return (
+    &lt;form onSubmit={handleSubmit}&gt;
+      &lt;div&gt;
+        &lt;label&gt;Username: &lt;/label&gt;
+        &lt;input type=&quot;text&quot; value={username} onChange={handleUsernameChange} /&gt;
+      &lt;/div&gt;
+      &lt;div&gt;
+        &lt;label&gt;Email: &lt;/label&gt;
+        &lt;input type=&quot;email&quot; value={email} onChange={handleEmailChange} /&gt;
+      &lt;/div&gt;
+      &lt;button type=&quot;submit&quot;&gt;Register&lt;/button&gt;
+    &lt;/form&gt;
+  );
+}</code></pre>
+
+      <h2>(Advanced Tip for later: Generic Handler)</h2>
+      <p>
+        You can give your input elements <code>name</code> attributes that match
+        your state property names. Then, a single handler can update the correct
+        piece of state.
+      </p>
+      <pre><code>// ... (inside a component)
+const [formData, setFormData] = useState({ username: '', email: '' });
+
+const handleChange = (event) => {
+  const { name, value, type, checked } = event.target;
+  setFormData(prevFormData => ({
+    ...prevFormData,
+    [name]: type === 'checkbox' ? checked : value
+  }));
+};
+
+// ... (inside the jsx return statement)
+  &lt;input name=&quot;username&quot; value={formData.username} onChange={handleChange} /&gt;
+  &lt;input name=&quot;email&quot; value={formData.email} onChange={handleChange} /&gt;</code></pre>
+
+      <h2>🚫 A Quick Note on Uncontrolled Components</h2>
+
+      <p>
+        React also allows for "uncontrolled components," where form data is
+        handled by the DOM itself (like in traditional HTML). You typically use
+        a "ref" to get the form values when needed (e.g., on submit).
+      </p>
+
+      <p>
+        While sometimes useful for simpler cases or integrating with non-React
+        code,
+        <strong
+          >controlled components are generally the recommended approach in
+          React</strong
+        >
+        because they align better with React's declarative style and state
+        management principles.
+      </p>
+
+      <h2>Recap</h2>
+      <ul>
+        <li>You can manage multiple inputs with multiple pieces of state and handlers.</li>
+        <li>Or you can use a single piece of state and a generic handler based on input names.</li>
+        <li>Controlled components keep your form data in sync with React state.</li>
+      </ul>
+
+      <h2>Your Turn</h2>
+      <p>
+        Try modifying the form to include additional fields like a password or a checkbox for newsletter subscription. Can you extend both the separate and generic handler approaches?
+      </p>
+
+      <h2>Optional Further Reading</h2>
+      <ul>
+        <li><a href="https://react.dev/learn/sharing-state-between-components" target="_blank">React Docs: Sharing State Between Components</a></li>
+        <li><a href="https://react.dev/learn/forms" target="_blank">React Docs: Forms</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input" target="_blank">MDN: &lt;input&gt; element</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement" target="_blank">MDN: HTMLFormElement</a></li>
+      </ul>
+    </div>
+  </body>
+</html>

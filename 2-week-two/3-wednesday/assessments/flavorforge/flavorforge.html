@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Assessment: FlavorForge - Your Personal Recipe Recipeer!</title>
+    <link rel="stylesheet" href="../../../../../css/pico.amber.min.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Assessment: FlavorForge - Your Personal Recipe Recipeer!</h1>
+      <div
+        style="
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+          gap: 2rem;
+          margin-block: 2rem;
+        ">
+        <figure>
+          <img
+            src="./flavorforge-files/flavorforge-empty.png"
+            alt="FlavorForge - Empty"
+            style="display: block; width: 100%" />
+          <figcaption>FlavorForge - empty</figcaption>
+        </figure>
+        <figure>
+          <img
+            src="./flavorforge-files/flavorforge-all-recipes.png"
+            alt="FlavorForge - All recipes"
+            style="display: block; width: 100%" />
+          <figcaption>FlavorForge - All recipes</figcaption>
+        </figure>
+        <figure>
+          <img
+            src="./flavorforge-files/flavorforge-uncooked-only.png"
+            alt="FlavorForge - Uncooked only"
+            style="display: block; width: 100%" />
+          <figcaption>FlavorForge - Uncooked only</figcaption>
+        </figure>
+        <figure>
+          <img
+            src="./flavorforge-files/flavorforge-validations.png"
+            alt="FlavorForge - Validations"
+            style="display: block; width: 100%" />
+          <figcaption>FlavorForge - Validations</figcaption>
+        </figure>
+      </div>
+      <hr style="border-top: 1px solid darkgray" />
+      <p>
+        Welcome to your next significant React challenge! You've successfully
+        navigated the complexities of state, props, component composition, list
+        rendering, and interactive lists. Now, it's time to build a personal
+        recipe recipeer.
+      </p>
+
+      <p>
+        <strong>This is your assessment for Intro to React</strong>. Your task
+        is to create <strong>FlavorForge</strong>, an application that allows
+        users to manage their recipes, as depicted in the screenshots above.
+        This assessment will test your mastery of component structure, state
+        management, list rendering, conditional rendering, conditional
+        rendering, and data interaction from the past two weeks.
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+      <h2>Assessment Rules & Guidelines:</h2>
+      <ul>
+        <li>
+          <strong>Time Limit:</strong> You have 5 hours to complete this
+          assessment.
+        </li>
+
+        <li>
+          <strong>Requirements for Passing:</strong> A score of
+          <strong> 75% (9 out of 12 points) </strong> or higher is required to
+          pass this assessment.
+        </li>
+
+        <li>
+          <strong>Open-Book Assessment - What You ARE Allowed To Do:</strong>
+
+          <ul>
+            <li>
+              Refer to all class materials, slides, notes, and past assignments.
+            </li>
+            <li>
+              Use online resources (e.g., MDN, W3Schools, Stack Overflow).
+            </li>
+            <li>Look up syntax, examples, and documentation.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>What You are NOT Allowed To Do:</strong>
+
+          <ul>
+            <li>Ask other students for help.</li>
+            <li>Collaborate with your classmates.</li>
+            <li>
+              Use AI tools like ChatGPT, Google Gemini, or GitHub Copilot.
+            </li>
+          </ul>
+        </li>
+
+        <li>
+          <strong>Important Advice for Your Success:</strong>
+          <ul>
+            <li>
+              <strong>Take a deep breath</strong> — you&rsquo;ve been learning
+              and practicing these skills every day. You know more than you
+              think!
+            </li>
+            <li>
+              If a particular feature is slowing you down significantly,
+              <strong>skip it</strong>
+              and come back to it later. Sometimes, working on another feature
+              can give you new insight or help you debug a previous one. Focus
+              on getting the core functionality working first.
+            </li>
+            <li>
+              <strong>Remember:</strong> You can ask your instructors for help
+              if you get stuck. We can&rsquo;t give you the answers, but we can
+              <strong> point you in the right direction </strong>. There&rsquo;s
+              no penalty for asking a question. You&rsquo;ve got this.
+            </li>
+            <li>
+              <strong>Check the Rubric</strong>: Before you submit your
+              assessment, take a moment to
+              <strong>review the rubric page carefully</strong>. Use it as a
+              checklist to ensure you've addressed all requirements and best
+              practices. This will help you catch any last-minute details!
+            </li>
+          </ul>
+        </li>
+      </ul>
+      <hr style="border-top: 1px solid darkgray" />
+      <h2>Important Note on Styling:</h2>
+      <p>
+        This assignment is focused on
+        <strong> React functionality and component architecture </strong>, not
+        CSS styling. You are
+        <strong>
+          not required to match the visual design of the screenshots exactly </strong
+        >. Your primary goal is to make the app functional and readable,
+        demonstrating your mastery of the React concepts.
+      </p>
+
+      <p>
+        You are free to do as much or as little styling as you are comfortable
+        with, and to style the project to your own aesthetics. This is not a
+        styling challenge!
+      </p>
+
+      <p>
+        Here are some approaches you could take for styling, based on what
+        you've learned:
+      </p>
+
+      <ul>
+        <li>
+          <strong>Global CSS file:</strong> Using <code>index.css</code> or
+          <code>App.css</code> to define styles.
+        </li>
+        <li>
+          <strong>Inline style props:</strong> Using
+          <code>style={{backgroundColor: &apos;blue&apos;}}</code> directly in
+          your JSX.
+        </li>
+        <li>
+          <strong>CSS Modules:</strong> If you prefer, using
+          <code>.module.css</code> files for scoped styles.
+        </li>
+        <li>
+          <strong>Bootstrap:</strong> You can link to Bootstrap via a CDN in the
+          <code> &lt;head&gt; </code> of your <code>index.html</code> file to
+          get quick styling.
+        </li>
+      </ul>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h3>Getting Started:</h3>
+      <ol>
+        <li>
+          <strong>Start a New React Project:</strong> If you haven't already,
+          create a fresh React project using Vite:
+          <pre><code>npm create vite@latest flavorForge
+cd flavorForge
+npm install
+npm run dev</code></pre>
+        </li>
+        <li>
+          <strong>Initial Recipe Data:</strong>
+
+          <ul>
+            <li>
+              Your FlavorForge app should start with an
+              <strong>empty</strong> list of recipes. Your main application
+              component (e.g., <code>App.jsx</code> or a new
+              <code>FlavorForge.jsx</code>) should initialize its
+              <code>recipes</code> state as an empty array:
+              <code>const [recipes, setRecipes] = useState([]);</code>.
+            </li>
+            <li>All recipes will be added by the user through your form.</li>
+          </ul>
+        </li>
+        <hr style="border-top: 1px solid darkgray" />
+      </ol>
+
+      <h2>FlavorForge Features to Implement:</h2>
+      <p>
+        Your FlavorForge app must implement all the functionalities shown in the
+        screenshots above and discussed in your lessons:
+      </p>
+
+      <ol>
+        <li>
+          <strong>Display Recipes:</strong>
+
+          <ul>
+            <li>Your app should display a list of recipes.</li>
+            <li>
+              Each recipe should have its own card or list item showing its
+              <code>name</code>, <code>description</code>, a "cooked" status
+              indicator, buttons for "Mark as cooked/uncooked" and "Delete
+              recipe."
+            </li>
+            <li>
+              The message "Your FlavorForge is empty. Add a recipe above."
+              should be displayed when the list is empty, as shown in
+              <code>flavorforge-empty.png</code>.
+            </li>
+            <li>
+              Hint: Apply patterns from "Rendering Lists in React: The Power of
+              <code>.map()</code> and the <code>key</code> Prop" and
+              "Understanding Parent and Child Components."
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Add Recipe:</strong>
+
+          <ul>
+            <li>
+              Include two controlled input fields: one for
+              <strong>"Recipe Name"</strong> (text input) and one for
+              <strong>"Description"</strong> (textarea). Provide an "Add Recipe"
+              button.
+            </li>
+            <li>
+              When the form is submitted, a new recipe object should be added to
+              the list. Each new recipe should have a unique ID, the name and
+              description from the inputs, and initially be
+              <code>cooked: false</code>.
+            </li>
+            <li>The input fields should clear after submission.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Front-end Validations:</strong>
+          <ul>
+            <li>
+              Both the "Recipe name" and "Description" fields are
+              <strong>required</strong>.
+            </li>
+            <li>
+              "Recipe name" must have a
+              <strong>minimum length of 2 characters</strong>.
+            </li>
+            <li>
+              "Description" must have a
+              <strong>minimum length of 10 characters</strong>.
+            </li>
+            <li>
+              If validation fails (as shown in
+              <code>flavorforge-validations.png</code>), display clear error
+              messages below the respective input fields. The form should
+              <strong>not</strong> add the recipe if there are any validation
+              errors.
+            </li>
+            <li>
+              Hint: Refer to "Building a Moviedex: Displaying & Adding Movies"
+              for controlled forms and "Phase 3: Front-end Validations" from
+              your earlier forms assignment. Remember to manage error states,
+              conditionally render messages, and prevent submission if
+              <code>isValid</code> is <code>false</code>.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Toggle Cooked Status:</strong>
+
+          <ul>
+            <li>
+              Each recipe card should have a button to toggle its
+              <code>cooked</code> status.
+            </li>
+            <li>
+              Clicking this button should toggle the
+              <code>cooked</code> status of that specific recipe (from
+              <code>true</code> to <code>false</code>, or <code>false</code> to
+              <code>true</code>).
+            </li>
+            <li>
+              The button's text should update dynamically (e.g., "Mark as
+              cooked" if <code>cooked: false</code>, "Mark as uncooked" if
+              <code>cooked: true</code>).
+            </li>
+            <li>
+              The visual indication of a recipe being cooked (e.g., changing its
+              background color, a text message like "You have cooked this
+              recipe.") is <strong>up to you</strong>! Feel free to implement
+              the visual change in a way that best reflects your own aesthetic.
+            </li>
+            <li>
+              <strong>Hint</strong>: This is a "Lifting State Up" scenario.
+              Refer to "Interacting Upwards: Lifting State Up (Part 1 - Updating
+              Data)."
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Delete Recipe:</strong>
+
+          <ul>
+            <li>Each recipe card should have a "Delete recipe" button.</li>
+            <li>
+              Clicking this button should permanently remove that recipe from
+              the list.
+            </li>
+            <li>
+              <strong>Hint:</strong> Another "Lifting State Up" example. Refer
+              to "Interacting Upwards: Lifting State Up (Part 2 - Deleting
+              Data)."
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Filter Recipes (View All / Hide Cooked):</strong>
+
+          <ul>
+            <li>
+              Include a toggle switch or button (as shown in
+              <code>flavorforge-all-recipes.png</code>) that allows the user to
+              switch between:
+              <ul>
+                <li>
+                  Showing <strong>all</strong> recipes (both cooked and
+                  uncooked).
+                </li>
+                <li>
+                  Showing <strong>only uncooked</strong> recipes (hiding cooked
+                  ones).
+                </li>
+              </ul>
+            </li>
+            <li>
+              The toggle/button's label should clearly indicate its current
+              state (e.g., "View all" vs. "Hide cooked").
+            </li>
+            <li>
+              <strong>Hint:</strong> Revisit "Dynamic Display: Filtering Lists
+              with <code>.filter()</code> and State."
+            </li>
+          </ul>
+        </li>
+      </ol>
+
+      <hr style="border-top: 1px solid darkgray" />
+      <h2>Visual Guide:</h2>
+      <p>
+        Please refer to the screenshots above for how the finished FlavorForge
+        app should generally look and function:
+      </p>
+
+      <ul>
+        <li>
+          <code>flavorforge-all-recipes.png</code>: Shows the app with all
+          recipes visible and the "Hide cooked" option.
+        </li>
+        <li>
+          <code>flavorforge-uncooked-only.png</code>: Shows the app with only
+          uncooked recipes visible and the "View all" option.
+        </li>
+        <li>
+          <code>flavorforge-validations.png</code>: Demonstrates how validation
+          error messages should appear for "Recipe name" and "Description."
+        </li>
+        <li>
+          <code>flavorforge-empty.png</code>: Shows the app's initial empty
+          state.
+        </li>
+      </ul>
+      <hr style="border-top: 1px solid darkgray" />
+      <p>
+        <strong
+          >Good luck, future React developer! This assessment is designed to let
+          your React skills sizzle!</strong
+        >
+      </p>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Passing and Receiving Props</title>
+</head>
+
+<body>
+    <h1>📘 Lesson: Passing and Receiving Props</h1>
+    <p><strong>Goal:</strong> Learn how to pass data into components using props and how to access and use them inside
+        your component functions.</p>
+
+    <h2>📚 Intro</h2>
+    <p>
+        In the last lesson, you learned that <strong>props</strong> are like parameters
+        for your components — they let you pass in data so components can be reused with
+        different content. Now, let's learn how to actually pass and receive those props.
+    </p>
+
+    <h2>📤 Passing Props</h2>
+    <p>
+        To customize a component, you can pass it <strong>props</strong> — like
+        giving it input values.
+    </p>
+
+    <pre><code>&lt;ProfileCard
+  name="Sir Pounce-a-Lot"
+  image="https://placecats.com/200/200"
+  description="First cat to orbit the moon."
+/&gt;</code></pre>
+
+    <p>
+        These look like HTML attributes, but you’re actually passing
+        <strong>JavaScript values</strong>.
+    </p>
+    <ul>
+        <li>Strings are in quotes: <code>"Sir Pounce-a-Lot"</code></li>
+        <li>
+            Other values (numbers, booleans, arrays, objects) go in
+            <code>&#123;&#125;</code>
+        </li>
+    </ul>
+
+    <h2>📥 Receiving Props</h2>
+    <p>
+        Inside the component, you can access those values using
+        <strong>destructuring</strong>:
+    </p>
+
+    <pre><code>function ProfileCard(&#123; name, image, description &#125;) &#123;
+  return (
+    &lt;div className="card"&gt;
+      &lt;img src=&#123;image&#125; alt=&#123;name&#125; /&gt;
+      &lt;h2&gt;&#123;name&#125;&lt;/h2&gt;
+      &lt;p&gt;&#123;description&#125;&lt;/p&gt;
+    &lt;/div&gt;
+  );
+&#125;</code></pre>
+
+    <p>
+        Each prop becomes a <strong>variable</strong> inside the component. You
+        can use them just like any other variable in JSX.
+    </p>
+
+    <h2>🛠 Alternate Syntax: <code>props.name</code></h2>
+    <p>You can also skip destructuring and use <code>props</code> directly:</p>
+
+    <pre><code>function ProfileCard(props) &#123;
+  return (
+    &lt;div&gt;
+      &lt;h2&gt;&#123;props.name&#125;&lt;/h2&gt;
+    &lt;/div&gt;
+  );
+&#125;</code></pre>
+
+    <p>
+        ✅ Both styles work — but destructuring is cleaner, especially as your
+        components grow.
+    </p>
+
+    <h2>🔁 Multiple Components</h2>
+    <p>
+        Now that your component is reusable, you can use it as many times as you
+        want — with different props each time:
+    </p>
+
+    <pre><code>&lt;ProfileCard
+  name="Miss Whiskers"
+  image="https://placecats.com/200/201"
+  description="Retired spy. Loves naps."
+/&gt;
+
+&lt;ProfileCard
+  name="Admiral Meow"
+  image="https://placecats.com/200/202"
+  description="Commands the living room fleet."
+/&gt;</code></pre>
+
+    <h2>⚠️ Common Mistakes</h2>
+    <ul>
+        <li>
+            Forgetting to wrap non-string values in <code>&#123;&#125;</code>:
+        </li>
+        <pre><code>// ❌ Wrong:
+&lt;ProfileCard age=5 /&gt;
+
+// ✅ Right:
+&lt;ProfileCard age=&#123;5&#125; /&gt;</code></pre>
+        <li>Misspelling a prop name (React won’t warn you)</li>
+        <li>Trying to access a prop you didn’t pass</li>
+    </ul>
+
+    <h2>📦 Recap</h2>
+    <ul>
+        <li>Props let you customize a component when you use it</li>
+        <li>You can pass data into a component using JSX attributes</li>
+        <li>Inside the component, use destructuring to read each prop</li>
+        <li>This is how we build dynamic, reusable UIs in React</li>
+    </ul>
+
+<h2>✍️ Your Turn</h2>
+<p>Try creating your own component that uses props!</p>
+
+<p><strong>Your challenge:</strong></p>
+<ol>
+  <li>Create a new component called <code>&lt;AnimalCard&gt;</code>.</li>
+  <li>Pass it the following props:
+    <ul>
+      <li><code>name</code>: the animal's name</li>
+      <li><code>species</code>: the type of animal</li>
+      <li><code>fact</code>: a fun fact about it</li>
+    </ul>
+  </li>
+  <li>Use those props to display a custom card in JSX.</li>
+</ol>
+
+<p>Here’s an example of how you might use your component:</p>
+
+<pre><code>&lt;AnimalCard
+  name="Bubbles"
+  species="Elephant"
+  fact="Can paint with her trunk!"
+/&gt;
+</code></pre>
+
+<p>And inside the component, you’ll use destructuring to display those props.</p>
+
+<p>Don’t worry about styling — focus on structure and using props correctly.</p>
+
+<p><strong>✅ Bonus:</strong> Try rendering multiple <code>AnimalCard</code> components with different data!</p>
+
+
+    <h2>📚 Optional Further Reading</h2>
+    <ul>
+        <li> <a href="https://react.dev/learn/passing-props-to-a-component" target="_blank" rel="noopener noreferrer">
+                React Docs – Passing Props to a Component </a> </li>
+    </ul>
+</body>
+
+</html>

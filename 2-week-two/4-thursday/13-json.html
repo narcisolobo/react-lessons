@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JSON: The Language of Web Data</title>
+    <link rel="stylesheet" href="../../../css/pico.amber.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>JSON: The Language of Web Data</h1>
+      <p>
+        <strong>Goal:</strong> Understand what JSON (JavaScript Object Notation)
+        is, why it's the standard format for web APIs, and how its structure
+        directly relates to JavaScript objects and arrays.
+      </p>
+
+      <h2>Introduction: How APIs Speak</h2>
+      <p>
+        In the previous lesson, we learned that APIs allow different software
+        applications to communicate. But when a server sends data back to your
+        React application, what format does that data come in? Most commonly, it
+        uses JSON. Think of JSON as the universal language that web APIs speak
+        when they send data back and forth.
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>What is JSON?</h2>
+      <p>
+        JSON (JavaScript Object Notation) is a lightweight data-interchange
+        format. It's designed to be:
+      </p>
+
+      <ul>
+        <li>
+          <strong>Human-readable:</strong> Easy for developers to understand at
+          a glance.
+        </li>
+        <li>
+          <strong>Machine-readable:</strong> Easy for computers to parse and
+          generate.
+        </li>
+        <li>
+          <strong>Language-independent:</strong> Although its syntax is derived
+          from JavaScript, JSON can be used with any programming language. This
+          makes it incredibly versatile for communication between different
+          systems.
+        </li>
+      </ul>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>JSON Structure: Building Blocks of Data</h2>
+      <p>
+        JSON data is fundamentally built upon two common structures, very
+        similar to those you use in JavaScript:
+      </p>
+
+      <ol>
+        <li>
+          <strong>Objects:</strong>
+
+          <ul>
+            <li>
+              JSON objects are collections of <strong>key/value pairs</strong>.
+            </li>
+            <li>
+              They are represented by <strong>curly braces</strong>
+              <code>{}</code>.
+            </li>
+            <li>
+              Keys must be strings, enclosed in double quotes (e.g.,
+              <code>"name"</code>).
+            </li>
+            <li>
+              Values can be strings, numbers, booleans (<code>true</code> or
+              <code>false</code>), <code>null</code>, arrays, or other JSON
+              objects.
+            </li>
+            <li>
+              Example:
+              <pre><code>{
+  "title": "The Matrix",
+  "year": 1999,
+  "watched": false,
+  "director": "The Wachowskis"
+}</code></pre>
+            </li>
+          </ul>
+        </li>
+        <li>
+          Arrays:
+
+          <ul>
+            <li>JSON arrays are ordered <code>lists</code> of values.</li>
+            <li>They are represented by square brackets <code>[]</code>.</li>
+            <li>
+              Values within an array can be any valid JSON data type (strings,
+              numbers, objects, etc.).
+            </li>
+            <li>
+              Example:
+              <pre><code>[
+  { "id": 1, "product": "Laptop" },
+  { "id": 2, "product": "Mouse" },
+  { "id": 3, "product": "Keyboard" }
+]</code></pre>
+            </li>
+          </ul>
+        </li>
+      </ol>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>JSON and JavaScript: A Perfect Match</h2>
+      <p>
+        The "JavaScript Object Notation" part of JSON is no accident! JSON's
+        syntax is a subset of JavaScript object literal syntax. This makes
+        working with JSON data in JavaScript (and thus React) incredibly
+        straightforward:
+      </p>
+
+      <ul>
+        <li>
+          <strong>Easy Parsing:</strong> JavaScript has built-in methods to
+          quickly convert a JSON string (which is what you'll receive from an
+          API) into a native JavaScript object or array that you can use
+          directly. The primary method for this is <code>JSON.parse()</code>.
+          <pre><code>const jsonString = '{"name": "Alice", "age": 30}';
+const jsObject = JSON.parse(jsonString);
+console.log(jsObject.name); // Output: Alice</code></pre>
+        </li>
+        <li>
+          <strong>Easy Stringification:</strong> You can also easily convert a
+          JavaScript object or array into a JSON string
+          (<code>JSON.stringify()</code>) if you need to send data to a server
+          via an API.
+          <pre><code>const jsData = { city: "New York", temperature: 25 };
+const jsonStringToSend = JSON.stringify(jsData);
+console.log(jsonStringToSend); // Output: '{"city":"New York","temperature":25}'</code></pre>
+        </li>
+      </ul>
+      <p>
+        When your React application makes an API request, the data it receives
+        will typically be a JSON string. Your JavaScript code will then need to
+        turn that string into an object or array that you can work with directly
+        in your components to update state and render your UI.
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Exploring Your First API: The Pokémon API!</h2>
+      <p>
+        To get a hands-on feel for JSON data coming from an API, let's take a
+        quick look at the PokéAPI. This is a free and publicly available API
+        that provides data about Pokémon.
+      </p>
+
+      <ol>
+        <li>
+          <strong>Open Your Browser:</strong> Open a new tab in your web
+          browser.
+        </li>
+        <li>
+          <strong>Navigate to the API Endpoint:</strong>
+          <ul>
+            <li>
+              Visit
+              <a href="https://pokeapi.co/api/v2/pokemon?limit=20">this link</a>
+              in your browser (or type it into your browser's address bar and
+              click
+              <kbd>Enter</kbd>).
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Observe the Response:</strong>
+          <ul>
+            <li>
+              You should see a page full of text. This is the JSON string
+              response from the API!
+            </li>
+            <li>
+              If your browser has a JSON formatter extension installed (like
+              <a
+                href="https://chromewebstore.google.com/detail/jsonview/gmegofmjomhknnokphhckolhcffdaihd?hl=en&pli=1"
+                >JSONView</a
+              >
+              for Chrome/Firefox), it might automatically format it nicely for
+              you. Otherwise, it will just be raw text.
+            </li>
+            <li>
+              Take a moment to examine its structure: you'll see a main JSON
+              object, which contains keys like <code>"count"</code>,
+              <code>"next"</code>, <code>"previous"</code>, and a
+              <code>"results"</code> array.
+            </li>
+            <li>
+              The <code>"results"</code> array contains a list of Pokémon
+              objects, each with a <code>"name"</code> and a <code>"url"</code>.
+            </li>
+          </ul>
+        </li>
+      </ol>
+      <p>
+        This is exactly the kind of JSON data your React applications will
+        receive from APIs. You've just seen a raw API response firsthand! We'll
+        return to this specific Pokémon API endpoint in a later lesson when we
+        learn how to fetch this data directly into your React application using
+        JavaScript code.
+      </p>
+    </div>
+  </body>
+</html>

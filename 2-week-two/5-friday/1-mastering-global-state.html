@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mastering Global State</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Mastering Global State: Context API & <code>useReducer</code></h1>
+      <p>
+        <strong>Goal:</strong> Get a high-level overview of why and how React
+        provides built-in solutions for managing global application state, and
+        what to expect in this series of lessons covering the Context API and
+        the <code>useReducer</code> hook.
+      </p>
+      <h2>Introduction: The Challenge of Global State</h2>
+      <p>
+        You've become skilled at managing state within individual components
+        (<code>useState</code>) and sharing it between directly related
+        components ("Lifting State Up"). But what happens when you have a piece
+        of state that needs to be accessed or modified by many different
+        components, scattered across your application's tree, without a direct
+        parent-child relationship?
+      </p>
+
+      <p>
+        This is the challenge of <str>global state management</str>. Think about
+        common examples:
+      </p>
+
+      <ul>
+        <li>The currently logged-in user's information.</li>
+        <li>A universal theme preference (light/dark mode).</li>
+        <li>
+          Items in a shopping cart that can be added from anywhere and viewed
+          from a separate cart icon.
+        </li>
+      </ul>
+      <p>
+        Passing props manually through every single layer (prop drilling)
+        quickly becomes unmanageable for truly global data.
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>React's Built-In Solutions for Global State</h2>
+      <p>
+        React provides powerful, built-in solutions to manage this global state:
+        the Context API and the <code>useReducer</code> hook. While they serve
+        different primary purposes, they are often combined to create a robust
+        and efficient global state management system.
+      </p>
+
+      <ul>
+        <li>
+          <strong>Context API:</strong> Primarily designed to solve prop
+          drilling, allowing you to "teleport" data to any component in the tree
+          without manually passing props at every level.
+        </li>
+        <li>
+          <strong><code>useReducer</code> Hook:</strong> Primarily designed to
+          manage complex state logic (especially when updates involve multiple
+          interdependent values or specific action types), centralizing state
+          transitions.
+        </li>
+      </ul>
+      <p>
+        When combined, <code>useReducer</code> handles the "how" of state
+        updates (the logic), and Context API handles the "where" (making that
+        state and dispatch function available globally).
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>What to Expect in This Series: Your Global State Roadmap</h2>
+      <p>
+        This series of lessons will guide you through understanding and
+        implementing these powerful tools:
+      </p>
+
+      <ol>
+        <li>
+          <strong>Introduction to the Context API:</strong>
+          <p>
+            We'll start by diving deeper into the problem of prop drilling and
+            see how the basic <code>createContext()</code>,
+            <code>Context.Provider</code>, and <code>useContext()</code> pattern
+            provides an elegant solution.
+          </p>
+        </li>
+        <li>
+          <strong>Managing State with useReducer:</strong>
+          <p>
+            Next, we'll focus specifically on the <code>useReducer</code> hook
+            itself. You'll learn its core concepts (<code>reducer</code>
+            function, <code>dispatch</code>, <code>action</code>s) and see how
+            it offers a structured way to manage complex state logic, even
+            within a single component.
+          </p>
+        </li>
+        <li>
+          <strong
+            >Global State Management: Context API with
+            <code>useReducer</code>:</strong
+          >
+          <p>
+            Finally, we'll bring it all together! You'll learn how to combine
+            the Context API and <code>useReducer</code> to build a comprehensive
+            global state management system, allowing any component to read state
+            and dispatch actions to update it.
+          </p>
+        </li>
+      </ol>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <p>
+        By the end of this series, you'll have a strong grasp of how React
+        handles global state internally, equipping you with essential patterns
+        for building more scalable and maintainable applications.
+      </p>
+    </div>
+  </body>
+</html>

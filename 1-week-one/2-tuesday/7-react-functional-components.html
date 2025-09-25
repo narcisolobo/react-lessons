@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>React Functional Components</title>
+  </head>
+  <body>
+    <h1>📘 React Functional Components</h1>
+    <p>
+      <strong>Goal:</strong> Learn how to define and use functional components
+      in React to build modular, reusable pieces of UI.
+    </p>
+
+    <h2>📘 Intro</h2>
+    <p>
+      A <strong>component</strong> is a small, reusable chunk of code that
+      describes part of a user interface.
+    </p>
+    <p>
+      You can think of a React app like a bunch of LEGO bricks — each one is a
+      component. When you build a component, you're defining what it should look
+      like and how it should behave.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🧱 Functional Components</h2>
+    <p>
+      A <strong>functional component</strong> is just a JavaScript function that
+      returns JSX.
+    </p>
+    <pre><code>function Welcome() {
+  return &lt;h1&gt;Hello, React!&lt;/h1&gt;;
+}</code></pre>
+
+    <p>That’s a functional component. It returns some UI.</p>
+    <p>
+      React components always start with a capital letter (<code>Welcome</code>,
+      not <code>welcome</code>). This helps React know what’s a component vs a
+      regular HTML element.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🛠 Making Your Own Component</h2>
+    <p>Let’s create a component that displays a simple card.</p>
+    <p>
+      Open <code>App.jsx</code> and add this new component
+      <strong>above</strong> the <code>App</code> function:
+    </p>
+
+    <pre><code>function InfoCard() {
+  return (
+    &lt;div className="card"&gt;
+      &lt;h2&gt;React is cool 😎&lt;/h2&gt;
+      &lt;p&gt;This was made using a custom component!&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+
+    <p>Then use it inside the App component like this:</p>
+
+    <pre><code>function App() {
+  return (
+    &lt;div&gt;
+      &lt;InfoCard /&gt;
+      &lt;InfoCard /&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+
+    <p>
+      React reuses the component code for each <code>&lt;InfoCard /&gt;</code>.
+      You’ve now created a reusable component!
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>❗ Rules of Functional Components</h2>
+    <ul>
+      <li>Must start with a capital letter (e.g., <code>MyComponent</code>)</li>
+      <li>Must return JSX (wrapped in one parent element)</li>
+      <li>Write them like regular JS functions</li>
+      <li>Keep them short, simple, and focused on one job</li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>✅ Recap</h2>
+    <ul>
+      <li>Components let you reuse UI like functions reuse logic</li>
+      <li>Functional components are the standard in modern React</li>
+      <li>You use JSX to describe what the UI should look like</li>
+      <li>You can define and use components in the same file</li>
+    </ul>
+
+    <p>
+      Later, we'll learn how to organize components into separate files and
+      folders.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🧪 Your Turn</h2>
+    <p>
+      Try building your own functional component! Create something simple like a
+      <code>ProfileCard</code> or <code>AlertBox</code>, and render it multiple
+      times inside your <code>App</code> component. What happens when you change
+      the text or structure?
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>📚 Optional Further Reading</h2>
+    <ul>
+      <li>
+        <a href="https://react.dev/learn/your-first-component" target="_blank"
+          >React Docs: Your First Component</a
+        >
+      </li>
+      <li>
+        <a
+          href="https://react.dev/learn/passing-props-to-a-component"
+          target="_blank"
+          >React Docs: Passing Props</a
+        >
+      </li>
+      <li>
+        <a
+          href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions"
+          target="_blank"
+          >MDN: JavaScript Functions</a
+        >
+      </li>
+      <li>
+        <a
+          href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function"
+          target="_blank"
+          >MDN: Function Declaration</a
+        >
+      </li>
+    </ul>
+  </body>
+</html>

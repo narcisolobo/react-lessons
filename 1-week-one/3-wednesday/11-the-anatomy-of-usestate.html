@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>The Anatomy of useState</title>
+</head>
+<body>
+  <h1>The Anatomy of <code>useState</code></h1>
+
+  <p><strong>Goal: </strong>Understand how <code>useState</code> works under the hood, what it returns, and how to use it with different data types.</p>
+
+  <h2>📘 Intro</h2>
+  <p>When you call <code>useState</code>, you’re asking React to give your component a piece of memory that it can update over time.</p>
+
+  <pre><code>const [count, setCount] = useState(0);</code></pre>
+
+  <ul>
+    <li><code>count</code> is the <strong>current value</strong> of the state</li>
+    <li><code>setCount</code> is a <strong>function that updates</strong> that value</li>
+  </ul>
+
+  <h2>📦 Destructuring the Pair</h2>
+  <p><code>useState</code> returns an array with two elements. We use <strong>array destructuring</strong> to unpack them:</p>
+
+  <pre><code>const [value, setValue] = useState("something");</code></pre>
+
+  <p>Think of it like:</p>
+
+  <pre><code>const statePair = useState("something");
+const value = statePair[0];
+const setValue = statePair[1];</code></pre>
+
+  <h2>🔢 The Initial Value</h2>
+  <p>The value you pass to <code>useState()</code> is the <strong>initial value</strong> — the state starts here when the component first renders.</p>
+
+  <pre><code>useState(0) // starts at 0
+useState("Ada") // starts with "Ada"</code></pre>
+
+  <p>This initial value is only used once — React will keep track of the state after that.</p>
+
+  <h2>🧪 State with Different Data Types</h2>
+
+  <h3>🟦 Number</h3>
+  <pre><code>const [count, setCount] = useState(0);</code></pre>
+
+  <h3>🟨 String</h3>
+  <pre><code>const [name, setName] = useState("Ada");</code></pre>
+
+  <h3>🟩 Boolean</h3>
+  <pre><code>const [isVisible, setIsVisible] = useState(true);</code></pre>
+
+  <h3>🟥 Object</h3>
+  <pre><code>const [user, setUser] = useState(&#123; name: "Ada", age: 205 &#125;);</code></pre>
+
+  <h3>🟪 Array</h3>
+  <pre><code>const [items, setItems] = useState(["apple", "banana"]);</code></pre>
+
+  <p>📌 You can store <strong>any type</strong> of data in state — not just numbers!</p>
+
+  <h2>🔁 Recap</h2>
+  <ul>
+    <li><code>useState</code> lets you add memory to your component</li>
+    <li>It returns a pair: the current value and a function to update it</li>
+    <li>You use destructuring to get both values</li>
+    <li>You can store strings, booleans, objects, arrays, and more</li>
+  </ul>
+
+  <h2>🧪 Your Turn</h2>
+  <p>Create three state variables using <code>useState</code>:</p>
+  <ul>
+    <li>A string for a user's name</li>
+    <li>A boolean for whether a modal is open</li>
+    <li>An array of to-do items</li>
+  </ul>
+
+  <h2>📚 Further Reading</h2>
+  <ul>
+    <li>
+      <a href="https://react.dev/reference/react/useState" target="_blank">React Docs – useState</a>
+    </li>
+    <li>
+      <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment" target="_blank">MDN – Destructuring Assignment</a>
+    </li>
+    <li>
+      <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures" target="_blank">MDN – JavaScript Data Types and Structures</a>
+    </li>
+  </ul>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dynamic Display: Filtering Lists</title>
+    <link rel="stylesheet" href="../../css/pico.amber.min.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>
+        Lesson 3: Dynamic Display: Filtering Lists with
+        <code>.filter()</code> and State
+      </h1>
+      <p>
+        <strong>Goal</strong>: Learn how to dynamically change which items from
+        a list are displayed based on user interaction, by combining the
+        <code>filter()</code> method with React's <code>useState</code> hook.
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Intro</h2>
+      <p>
+        In this lesson, you'll learn how to display only certain items from a
+        list in your React component. We'll start with a quick refresher on the
+        <code>filter()</code> method, then explore how to use it with
+        <code>map()</code> to render lists in React. Finally, we'll make this
+        filtering dynamic using React state and user input.
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>The <code>.filter()</code> Method in JavaScript</h2>
+      <p>
+        Just like <code>map()</code>, <code>filter()</code> is another
+        incredibly useful array method that you've used before. Remember,
+        <code>filter()</code> creates a new array containing only the elements
+        that pass a specific test (i.e., for which the callback function returns
+        <code>true</code>). It's perfect for selectively displaying parts of
+        your data.
+      </p>
+      <pre><code>const ages = [10, 25, 18, 30, 15];
+const adults = ages.filter(age => age >= 18);
+
+console.log(adults); // Output: [25, 18, 30]
+
+const words = ["apple", "banana", "cat", "dog"];
+const wordsStartingWithB = words.filter(word => word.startsWith('b'));
+
+console.log(wordsStartingWithB); // Output: ["banana"]</code></pre>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Combining <code>.filter()</code> and <code>.map()</code> in React</h2>
+      <p>
+        In React, you'll often combine <code>filter()</code> and
+        <code>map()</code> when rendering lists. You first filter your data
+        based on some criteria, and then map over the filtered results to
+        display them as JSX elements.
+      </p>
+
+      <p>
+        Let's see how we could display only the "caught" Pokemon from our
+        <code>pokemonData</code> list:
+      </p>
+      <pre><code>// Inside your PokemonList.jsx component (for demonstration purposes):
+import { pokemonData } from './pokemonData'; // Assuming pokemonData is imported
+
+// ... inside the PokemonList function ...
+
+const caughtPokemon = pokemonData.filter(pokemon => pokemon.caught === true);
+
+return (
+  &lt;div&gt;
+    &lt;h1&gt;My Pokedex&lt;/h1&gt;
+    &lt;h2&gt;Caught Pokemon&lt;/h2&gt;
+    &lt;div className=&quot;pokemon-grid&quot;&gt;
+      {caughtPokemon.map(pokemon =&gt; (
+        &lt;PokemonCard key={pokemon.id} pokemon={pokemon} /&gt;
+      ))}
+    &lt;/div&gt;
+  &lt;/div&gt;
+);</code></pre>
+      <p>
+        In this example, we've hardcoded the filter to only show caught Pokemon.
+        But what if we want the user to be able to toggle between "all Pokemon"
+        and "only caught Pokemon"?
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Making Filters Dynamic with useState</h2>
+      <p>
+        To allow users to control what they see, the condition for your
+        <code>filter()</code>
+        method needs to be managed by <strong>React's state</strong>. This way,
+        when a user interacts with a button or a checkbox, the state updates,
+        which then re-renders your component with the new filtered list.
+      </p>
+
+      <p>
+        Here's how you'd make the "show only caught Pokemon" feature dynamic:
+      </p>
+
+      <ol>
+        <li>
+          <strong>Introduce a new state variable</strong>: This variable will
+          control whether the filter is active or not.
+          <strong
+            >Remember to import <code>useState</code> from
+            <code>'react'</code>!</strong
+          >
+          <pre><code>// At the top of your file:
+import { useState } from 'react';
+// ... rest of your imports ...
+
+// Inside your PokemonList function:
+const [showOnlyCaught, setShowOnlyCaught] = useState(false); // Starts showing all</code></pre>
+        </li>
+        <li>
+          <strong>Add a UI control</strong>: Provide a button (or checkbox,
+          etc.) that updates this new state variable when clicked.
+          <pre><code>&lt;button onClick={() =&gt; setShowOnlyCaught(!showOnlyCaught)}&gt;
+  {showOnlyCaught ? &apos;Show All Pokemon&apos; : &apos;Show Only Caught&apos;}
+&lt;/button&gt;</code></pre>
+          <ul>
+            <li>
+              <strong>Conditional Button Text</strong>: Notice the
+              <strong>ternary operator</strong> here! It makes the button text
+              change dynamically based on the <code>showOnlyCaught</code> state,
+              giving the user clear feedback.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Conditionally Filter Your Data</strong>: Use this state
+          variable to decide which array to map over.
+          <pre><code>// src/PokemonList.jsx (updated from previous lessons)
+import { useState } from "react"; // <--- Make sure useState is imported!
+import { pokemonData } from "./pokemonData";
+import PokemonCard from "./PokemonCard";
+
+function PokemonList() {
+  // State to control our filter
+  const [showOnlyCaught, setShowOnlyCaught] = useState(false);
+
+  // Determine which list of Pokemon to display based on the state
+  const displayedPokemon = showOnlyCaught
+    ? pokemonData.filter((pokemon) => pokemon.caught === true) // Filter if showOnlyCaught is true
+    : pokemonData; // Otherwise, show all Pokemon
+
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;My Pokedex&lt;/h1&gt;
+      {/* Button to toggle the filter state */}
+      &lt;button
+        onClick={() =&gt; setShowOnlyCaught(!showOnlyCaught)}
+        style={{ marginBottom: &quot;20px&quot;, padding: &quot;10px&quot; }}&gt;
+        {showOnlyCaught ? &quot;Show All Pokemon&quot; : &quot;Show Only Caught&quot;}
+      &lt;/button&gt;
+
+      &lt;div
+        className=&quot;pokemon-grid&quot;
+        style={{
+          display: &quot;grid&quot;,
+          gridTemplateColumns: &quot;repeat(auto-fit, minmax(200px, 1fr))&quot;,
+          gap: &quot;20px&quot;,
+        }}&gt;
+        {/* Map over the conditionally filtered array */}
+        {displayedPokemon.map((pokemon) =&gt; (
+          &lt;PokemonCard key={pokemon.id} pokemon={pokemon} /&gt;
+        ))}
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default PokemonList;
+</code></pre>
+        </li>
+      </ol>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Recap</h2>
+      <ul>
+        <li>
+          You can use <code>.filter()</code> to select parts of an array based
+          on a condition.
+        </li>
+        <li>
+          In React, you often combine <code>filter()</code> with
+          <code>map()</code> to render only the items you want.
+        </li>
+        <li>
+          <code>useState</code> lets you dynamically update what gets filtered
+          based on user input.
+        </li>
+        <li>
+          By toggling a state variable, you can control whether to show all
+          items or just a subset.
+        </li>
+      </ul>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Your Turn:</h2>
+      <ul>
+        <li>Update your <code>PokemonList.jsx</code> component.</li>
+        <li>
+          <strong
+            >Make sure you import <code>useState</code> at the top of the
+            file!</strong
+          >
+        </li>
+        <li>Add the <code>showOnlyCaught</code> state variable.</li>
+        <li>Implement the button to toggle this state.</li>
+        <li>
+          Modify your <code>map()</code> call to conditionally use
+          <code>filter()</code> based on the <code>showOnlyCaught</code> state.
+        </li>
+        <li>
+          Run your app and test the button! See how your list of Pokemon changes
+          dynamically.
+        </li>
+        <li>
+          <strong>Don't forget to open your React DevTools!</strong> Watch the
+          <code>showOnlyCaught</code>
+          state change in the "Components" tab as you click the button.
+        </li>
+      </ul>
+
+      <h2>Optional Further Reading</h2>
+      <ul>
+        <li>
+          <a
+            href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter"
+            target="_blank"
+            >MDN: Array.prototype.filter()</a
+          >
+        </li>
+        <li>
+          <a href="https://react.dev/reference/react/useState" target="_blank"
+            >React Docs: useState</a
+          >
+        </li>
+        <li>
+          <a href="https://react.dev/learn/rendering-lists" target="_blank"
+            >React Docs: Rendering Lists</a
+          >
+        </li>
+      </ul>
+    </div>
+  </body>
+</html>

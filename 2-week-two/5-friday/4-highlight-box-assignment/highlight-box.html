@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Build a Reusable HighlightBox Component</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Build a Reusable <code>HighlightBox</code> Component</h1>
+      <img
+        src="./highlight-box-files/highlight-box.png"
+        alt="Final result"
+        style="display: bloc; margin-bottom: 1.5rem" />
+
+      <p>
+        <strong>Goal:</strong>
+        Practice using the <code>children</code> prop, along with custom
+        <code>variant</code> and optional <code>title</code> props, to create a
+        flexible and reusable <code>HighlightBox</code> component that can
+        display emphasized content with dynamic background styling.
+      </p>
+
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Introduction:</h2>
+      <p>
+        You've just learned about the <code>children</code> prop, which is
+        essential for creating components that act as flexible wrappers or
+        containers. For this assignment, you'll apply this concept by building a
+        <code>HighlightBox</code> component. This component will be perfect for
+        displaying important messages, alerts, or emphasized content, visually
+        set apart by a dynamic background color and an optional title.
+      </p>
+
+      <h3>Important Note on Styling:</h3>
+      <p>
+        Focus on the functionality of the <code>children</code>,
+        <code>variant</code>, and <code>title</code> props. Simple inline styles
+        or basic CSS classes (if you set up a global stylesheet like
+        <code>index.css</code>) are perfectly fine for this assignment.
+      </p>
+
+      <h2>Getting Started:</h2>
+      <ol>
+        <li>
+          <strong>Start a New React Project</strong>: If you haven't already,
+          create a fresh React project using Vite:
+          <pre><code>npm create vite@latest highlight-box
+cd highlight-box
+npm install
+npm run dev</code></pre>
+        </li>
+        <li>
+          <strong>Add Base CSS (Optional):</strong> Create a
+          <code>src/index.css</code> file and paste the following basic styling.
+          This will provide the general <code>.container</code> and
+          <code>.alert</code> classes that your <code>HighlightBox</code> can
+          use. This CSS is optional; you are free to style your project however
+          you like.
+          <pre><code>/* src/index.css */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  font-size: larger;
+  line-height: 1.5rem;
+}
+
+.container {
+  max-width: 800px;
+  margin: 2rem auto;
+}
+
+.alert {
+  padding: 0.5rem 1.5rem;
+  border: 1px solid rgb(25, 25, 25);
+  border-radius: 0.5rem;
+  margin-bottom: 1.5rem;
+}</code></pre>
+          <ul>
+            <li>
+              Make sure your <code>main.jsx</code> imports this CSS file:
+              <code>import './index.css';</code>.
+            </li>
+          </ul>
+        </li>
+      </ol>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Features to Implement:</h2>
+      <ol>
+        <li>
+          <strong>Create the <code>HighlightBox.jsx</code> Component:</strong>
+
+          <ul>
+            <li>
+              Create a new functional component file (e.g.,
+              <code>src/components/HighlightBox.jsx</code>).
+            </li>
+            <li>
+              This component must accept and render the
+              <code>children</code> prop.
+            </li>
+            <li>
+              It must accept a <code>variant</code> prop (e.g.,
+              <code>"warning"</code>, <code>"success"</code>,
+              <code>"info"</code>, <code>"danger"</code>). This prop will
+              dictate the background color of the box.
+              <ul>
+                <li>
+                  Hint: You'll need a way to map these variant strings to actual
+                  color values. Consider using a JavaScript object (e.g.,
+                  <code>colorMap</code>) to store these mappings.
+                </li>
+                <li>
+                  Hint: Apply the background color dynamically using an inline
+                  <code>style</code> attribute on its main
+                  <code>div</code> element.
+                </li>
+              </ul>
+            </li>
+            <li>
+              It should accept an optional <code>title</code> prop. If the
+              <code>title</code> prop is provided, display it as a heading
+              (e.g., <code>&lt;h2&gt;</code> or <code>&lt;h3&gt;</code>) at the
+              top of the <code>HighlightBox</code>, before the
+              <code>children</code> content.
+              <ul>
+                <li>
+                  Hint: Use conditional rendering to show the
+                  <code>title</code> only if it exists.
+                </li>
+              </ul>
+            </li>
+            <li>
+              Apply the <code>alert</code> CSS class (from
+              <code>index.css</code>, if you're using it) to the main
+              <code>div</code> of your <code>HighlightBox</code> for basic
+              border and padding.
+            </li>
+            <li>Add <code>role="alert"</code> for accessibility.</li>
+          </ul>
+        </li>
+        <li>
+          <strong
+            >Use the <code>HighlightBox</code> Component in
+            <code>App.jsx</code>:</strong
+          >
+
+          <ul>
+            <li>
+              In your <code>src/App.jsx</code> file, import your new
+              <code>HighlightBox</code> component.
+            </li>
+            <li>
+              Wrap your main application content in a <code>div</code> with
+              <code>className="container"</code> (from <code>index.css</code>,
+              if you're using it).
+            </li>
+            <li>
+              Render the <code>HighlightBox</code> component multiple times,
+              demonstrating its flexibility. Here's code you can use:
+            </li>
+          </ul>
+          <pre><code>// src/App.jsx
+
+import HighlightBox from './components/HighlightBox';
+
+function App() {
+  return (
+    &lt;div className=&quot;container&quot;&gt; {/* Use the container class from index.css */}
+      &lt;h1&gt;My &grave;HighlightBox&grave; Practice&lt;/h1&gt;
+
+      &lt;HighlightBox variant=&quot;warning&quot; title=&quot;Confirm Deletion&quot;&gt;
+        &lt;p&gt;Are you sure you want to delete that?&lt;/p&gt;
+        &lt;button style={{ marginTop: &apos;10px&apos; }}&gt;Yes, Delete&lt;/button&gt;
+      &lt;/HighlightBox&gt;
+
+      &lt;HighlightBox variant=&quot;success&quot;&gt;
+        &lt;p&gt;Thank you for logging in. Your session is now active!&lt;/p&gt;
+      &lt;/HighlightBox&gt;
+
+      &lt;HighlightBox variant=&quot;info&quot; title=&quot;Information Update&quot;&gt;
+        &lt;ul&gt;
+          &lt;li&gt;New feature launched.&lt;/li&gt;
+          &lt;li&gt;Check out the new dashboard.&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/HighlightBox&gt;
+
+      &lt;HighlightBox variant=&quot;danger&quot; title=&quot;Error!&quot;&gt;
+        &lt;p&gt;An unexpected error occurred. Please try again later.&lt;/p&gt;
+      &lt;/HighlightBox&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default App;</code></pre>
+        </li>
+      </ol>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Visual Guide:</h2>
+      <p>
+        When you run your app, you should see several distinct boxes (your
+        <code>HighlightBox</code> components). Each box should have a background
+        color that changes dynamically based on the <code>variant</code> prop
+        you pass, and contain the unique content you placed inside its tags.
+        Some should also have a heading based on the <code>title</code> prop.
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Your Turn:</h2>
+
+      <ul>
+        <li>
+          Create <code>HighlightBox.jsx</code> based on the hints, and use it in
+          <code>App.jsx</code> (using the provided <code>App.jsx</code> code).
+        </li>
+        <li>
+          Ensure <code>main.jsx</code> imports your chosen CSS (e.g.,
+          <code>index.css</code>).
+        </li>
+        <li>
+          Test with various <code>variant</code> values and with/without the
+          <code>title</code> prop.
+        </li>
+        <li>Test with different types of <code>children</code> content.</li>
+      </ul>
+      <p>
+        This assignment will solidify your understanding of the
+        <code>children</code> prop and how to create dynamic, reusable
+        components!
+      </p>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Interacting Upwards: Lifting State Up (Part 2 - Deleting Data)
+    </title>
+    <link rel="stylesheet" href="../../css/pico.amber.min.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>
+        Lesson 5: Interacting Upwards: Lifting State Up (Part 2 - Deleting Data)
+      </h1>
+      <section>
+        <p>
+          <strong>Goal: </strong>Reinforce the "Lifting State Up" pattern by implementing
+          functionality for a child component to trigger the deletion of an item
+          from the parent's state, specifically using the
+          <code>filter()</code> method for immutable updates.
+        </p>
+      </section>
+
+      <h2>Intro</h2>
+      <p>
+        In Lesson 4, you mastered how a child component
+        (<code>PokemonCard</code>) can tell its parent
+        (<code>PokemonList</code>) to update a specific item's property (like
+        toggling <code>caught</code> status). The key was passing a function
+        down as a prop, and the child calling that function.
+      </p>
+
+      <p>
+        Deleting an item from a list is just another type of state update!
+        Instead of changing a property on an existing object, we need to remove
+        an entire object from the array that the parent component manages in its
+        state.
+      </p>
+
+      <h2>Deleting Data with filter() and Lifting State Up</h2>
+      <p>
+        Remember how <code>filter()</code> creates a
+        <em>new array</em> containing only the elements that pass a test? This
+        is incredibly useful for deletion in React because it allows us to
+        update our state immutably. Instead of directly modifying the original
+        array, we create a brand new array that simply excludes the item we want
+        to delete.
+      </p>
+
+      <p>
+        Let's add a "Delete" button to our <code>PokemonCard</code> that, when
+        clicked, removes that Pokemon from our <code>PokemonList</code>.
+      </p>
+
+      <ol>
+        <li>
+          <strong
+            >Define the Delete Callback Function in
+            <code>PokemonList.jsx</code> (Parent):</strong
+          >
+          <p>
+            This function will receive the <code>id</code> of the Pokemon to be
+            deleted. Inside it, you'll use <code>filter()</code> to create a new
+            array that excludes that <code>id</code>.
+          </p>
+          <pre><code>// src/PokemonList.jsx
+import { useState } from "react";
+import { pokemonData as initialPokemonData } from "./pokemonData";
+import PokemonCard from "./PokemonCard";
+
+function PokemonList() {
+  const [pokemonList, setPokemonList] = useState(initialPokemonData);
+  const [showOnlyCaught, setShowOnlyCaught] = useState(false); // From Dynamic Lists 3
+
+  // Function to handle marking a Pokemon as caught/uncaught (from Dynamic Lists 4)
+  const handleMarkAsCaught = (idToMark) => {
+    setPokemonList((prevList) =>
+      prevList.map((pokemon) =>
+        pokemon.id === idToMark
+          ? { ...pokemon, caught: !pokemon.caught }
+          : pokemon
+      )
+    );
+  };
+
+  // NEW: Function to handle deleting a Pokemon
+  const handleDeletePokemon = (idToDelete) => {
+    // Update state immutably: filter out the pokemon to be deleted
+    setPokemonList((prevList) =>
+      prevList.filter((pokemon) => pokemon.id !== idToDelete)
+    );
+  };
+
+  // ... rest of the component (filter logic) ...
+  const displayedPokemon = showOnlyCaught
+    ? pokemonList.filter((pokemon) => pokemon.caught === true)
+    : pokemonList;
+
+  return (
+    &lt;div&gt;
+      {/* ... filter button ... */}
+      &lt;div className=&quot;pokemon-grid&quot;&gt;
+        {displayedPokemon.map((pokemon) =&gt; (
+          &lt;PokemonCard
+            key={pokemon.id}
+            pokemon={pokemon}
+            onMarkAsCaught={handleMarkAsCaught} // Pass function from Dynamic Lists 4
+            onDeletePokemon={handleDeletePokemon} // NEW: Pass the delete function
+          /&gt;
+        ))}
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default PokemonList;
+</code></pre>
+        </li>
+        <li>
+          <strong
+            >Receive and Call the Delete Function in
+            <code>PokemonCard.jsx</code> (Child):</strong
+          >
+          <p>
+            Update your <code>PokemonCard</code> component to receive the
+            <code>onDeletePokemon</code> prop. Add a button that, when clicked,
+            calls this function with the <code>pokemon.id</code>.
+          </p>
+          <pre><code>// src/PokemonCard.jsx (updated)
+
+// Receive the new onDeletePokemon prop
+function PokemonCard({ pokemon, onMarkAsCaught, onDeletePokemon }) {
+  return (
+    &lt;div
+      className=&quot;pokemon-card&quot;
+      style={{
+        border: &quot;1px solid #ccc&quot;,
+        padding: &quot;10px&quot;,
+        margin: &quot;10px&quot;,
+        borderRadius: &quot;8px&quot;,
+      }}&gt;
+      &lt;h3&gt;
+        {pokemon.name} - #{pokemon.id}
+      &lt;/h3&gt;
+      &lt;p&gt;Type(s): {pokemon.types.join(&quot;, &quot;)}&lt;/p&gt;
+      &lt;p&gt;Status: {pokemon.caught ? &quot;Caught!&quot; : &quot;Not Caught&quot;}&lt;/p&gt;
+      {!pokemon.caught &amp;&amp; (
+        &lt;button
+          onClick={() =&gt; onMarkAsCaught(pokemon.id)}
+          style={{ padding: &quot;8px&quot;, cursor: &quot;pointer&quot;, marginRight: &quot;10px&quot; }}&gt;
+          Mark as Caught
+        &lt;/button&gt;
+      )}
+      {/* NEW: Delete button */}
+      &lt;button
+        onClick={() =&gt; onDeletePokemon(pokemon.id)} // Call the parent's delete function
+        style={{
+          padding: &quot;8px&quot;,
+          cursor: &quot;pointer&quot;,
+          backgroundColor: &quot;#e74c3c&quot;,
+          color: &quot;white&quot;,
+          border: &quot;none&quot;,
+          borderRadius: &quot;4px&quot;,
+        }}&gt;
+        Delete Pokemon
+      &lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default PokemonCard;
+</code></pre>
+        </li>
+      </ol>
+
+            <h2>Recap</h2>
+      <p>
+        In this lesson, you extended the "Lifting State Up" pattern to include deletion. You learned how to:
+      </p>
+      <ul>
+        <li>Use the <code>filter()</code> method to remove items immutably from an array.</li>
+        <li>Define a delete function in a parent component that updates state.</li>
+        <li>Pass that delete function as a prop to a child component.</li>
+        <li>Trigger that function from within the child using a button click.</li>
+      </ul>
+      <p>
+        With this, your components can now both modify and remove data held in shared state, giving you full control over dynamic lists in React.
+      </p>
+
+      <h2>Your Turn</h2>
+      <ol>
+        <li>
+          Update your <code>PokemonList.jsx</code> to include the
+          <code>handleDeletePokemon</code>
+          function and pass it down as a prop.
+        </li>
+        <li>
+          Update <code>PokemonCard.jsx</code> to receive the
+          <code>onDeletePokemon</code> prop and add a "Delete Pokemon" button.
+        </li>
+        <li>
+          Run your app! Click the "Delete" buttons and observe how the Pokemon
+          disappear from your list.
+        </li>
+        <li>
+          Don't forget React DevTools! Watch the <code>pokemonList</code> state
+          array in <code>PokemonList</code> change in size as you delete items.
+        </li>
+      </ol>
+      <p>
+        This lesson completes your introduction to "Lifting State Up," showing
+        you how to both modify existing items and remove items entirely from a
+        parent's state, all while maintaining React's immutable update
+        principles. You now have the fundamental tools to create dynamic,
+        interactive lists in React!
+      </p>
+
+      <h2>Optional Further Reading</h2>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter" target="_blank">MDN: Array.prototype.filter()</a></li>
+        <li><a href="https://reactjs.org/docs/lifting-state-up.html" target="_blank">React Docs: Lifting State Up</a></li>
+      </ul>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>First-Class Functions in JavaScript</title>
+  </head>
+  <body>
+    <h1>🧠 First-Class Functions in JavaScript</h1>
+    <h2>Goal</h2>
+    <p>
+      Understand what it means for functions to be "first-class citizens" in
+      JavaScript and how to use them as values.
+    </p>
+
+    <h2>🔍 Intro</h2>
+    <p>
+      In JavaScript, <strong>functions are first-class citizens</strong>. That
+      means you can treat them like any other value — like numbers, strings, or
+      objects.
+    </p>
+    <p>
+      This unlocks powerful patterns: you can store functions in variables, pass
+      them to other functions, or even return them. These capabilities form the
+      foundation of callbacks, event handlers, and asynchronous code.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>💡 Store a Function in a Variable</h2>
+    <pre><code>function greet() {
+  console.log("Hello!");
+}
+
+const sayHello = greet;
+
+sayHello(); // Hello!
+</code></pre>
+    <p>
+      <strong>💬</strong> We didn’t call <code>greet()</code> — we just assigned
+      it to <code>sayHello</code>. When we call <code>sayHello()</code>, it runs
+      <code>greet</code>.
+    </p>
+
+    <h2>🧪 Try This</h2>
+    <pre><code>function thank() {
+  console.log("Thanks for learning with us.");
+}
+
+let expressGratitude = thank;
+expressGratitude();
+</code></pre>
+    <p>What do you think the output will be?</p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>📦 Functions in Arrays</h2>
+    <pre><code>function one() { console.log("One!"); }
+function two() { console.log("Two!"); }
+
+const actions = [one, two];
+
+for (const action of actions) {
+  action(); // Calls each function in the array
+}
+</code></pre>
+    <p>
+      <strong>💡</strong> You’re not just looping through values — you’re
+      looping through <strong>behaviors</strong>.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🧮 Functions as Arguments (Preview)</h2>
+    <pre><code>function shout(fn) {
+  console.log("AND NOW...");
+  fn();
+  console.log("Thank you, thank you.");
+}
+
+function cheer() {
+  console.log("Wooohooo!");
+}
+
+shout(cheer);
+</code></pre>
+    <p>
+      <strong>🎤</strong> <code>shout</code> takes another function and calls
+      it. That’s the beginning of a <strong>callback</strong>, which we’ll
+      explore next.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🔁 Recap</h2>
+    <ul>
+      <li>Functions can be stored in variables or arrays.</li>
+      <li>You can pass functions to other functions.</li>
+      <li>
+        This flexibility enables callbacks, event listeners, and async code.
+      </li>
+      <li>Functions are just values — and that’s powerful.</li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🧠 Your Turn</h2>
+    <ol>
+      <li>
+        Create a function <code>surprise()</code> that logs any message you
+        like.
+      </li>
+      <li>Assign it to a variable <code>gift</code>.</li>
+      <li>Call <code>gift()</code> and see what happens.</li>
+      <li>
+        <strong>Bonus:</strong> Create an array of three functions. Loop through
+        and call them all.
+      </li>
+    </ol>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>📚 Optional Further Reading</h2>
+    <ul>
+      <li>
+        <a
+          href="https://developer.mozilla.org/en-US/docs/Glossary/First-class_Function"
+          >MDN: First-class functions</a
+        >
+      </li>
+      <li>
+        <a href="https://javascript.info/function-expressions"
+          >JavaScript.info – Function Expressions</a
+        >
+      </li>
+    </ul>
+  </body>
+</html>

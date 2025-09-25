@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Conditional Rendering in React</title>
+  </head>
+  <body>
+    <h1>📘 Conditional Rendering in React</h1>
+    <p><strong>Goal:</strong> Learn how to conditionally display elements for dynamic interfaces in React.</p>
+
+    <h2>Intro</h2>
+    <p>
+      In React, conditional rendering allows you to render different elements or
+      components based on certain conditions. This is a fundamental concept for
+      building dynamic and interactive user interfaces, as it enables your UI to
+      adapt to various states, user permissions, or data availability.
+    </p>
+
+    <p>
+      Imagine you want to show a "Login" button if a user is not logged in, but
+      a "Logout" button if they are. Or perhaps display a loading spinner while
+      data is being fetched, and then show the data once it's ready. Conditional
+      rendering is how you achieve these behaviors.
+    </p>
+
+    <p>
+      React uses standard JavaScript operators and expressions to implement
+      conditional rendering. Let's explore the most common approaches.
+    </p>
+
+    <ol>
+      <li>
+        <h3>Using the <code>if</code> Statement (Outside JSX)</h3>
+        <p>
+          While you can't use
+          <code>if</code> statements directly inside JSX, you can use them
+          before the return statement in your functional component to decide
+          what JSX to return. This is straightforward for simple conditions.
+        </p>
+        <pre><code>function UserGreeting({ isLoggedIn }) {
+  if (isLoggedIn) {
+    return &lt;h1&gt;Welcome back!&lt;/h1&gt;;
+  } else {
+    return &lt;h1&gt;Please sign in.&lt;/h1&gt;;
+  }
+}
+
+// Example Usage in App:
+// &lt;UserGreeting isLoggedIn={true} /&gt;  // Renders "Welcome back!"
+// &lt;UserGreeting isLoggedIn={false} /&gt; // Renders "Please sign in."</code></pre>
+      </li>
+      <li>
+        <h3>The <code>&&</code> (Logical AND) Operator</h3>
+        <p>
+          The logical <code>&&</code> operator is a concise way to conditionally
+          render an element or component only if a condition is true. If the
+          condition on the left side of <code>&&</code> evaluates to true, the
+          expression on the right side (your JSX) will be rendered. If the
+          condition is false, React simply ignores the right side, rendering
+          nothing.
+        </p>
+
+        <p>
+          This works because in JavaScript, if the first operand of
+          <code>&&</code> is falsy, the expression short-circuits and returns
+          the first operand. If the first operand is truthy, it returns the
+          second operand. React treats <code>false</code>, <code>null</code>,
+          <code>undefined</code>, and <code>0</code> as "nothing to render".
+        </p>
+
+        <p>
+          <strong>✅ When to use <code>&&</code>:</strong>
+        </p>
+        <ul>
+          <li>
+            When you want to render something only if a condition is true, and
+            render nothing otherwise.
+          </li>
+        </ul>
+        <pre><code>function Notifications({ unreadMessages }) {
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;Your Inbox&lt;/h1&gt;
+      {unreadMessages.length &gt; 0 &amp;&amp;
+        &lt;h2&gt;You have {unreadMessages.length} unread messages.&lt;/h2&gt;
+      }
+      {/* If unreadMessages.length is 0, the &lt;h2&gt; won&apos;t render */}
+    &lt;/div&gt;
+  );
+}
+
+// Example Usage in App:
+// &lt;Notifications unreadMessages={[&apos;Msg1&apos;, &apos;Msg2&apos;]} /&gt; // Renders "You have 2 unread messages."
+// &lt;Notifications unreadMessages={[]} /&gt;              // Renders nothing below "Your Inbox"</code></pre>
+        <p>
+          Important Note: Be careful with <code>0</code> (zero). If
+          <code>unreadMessages.length</code> was <code>0</code>, the expression
+          <code>0 &amp;&amp; &lt;h2&gt;...&lt;/h2&gt;</code> would evaluate to
+          <code>0</code>, and React would render <code>0</code> on the screen.
+          To avoid this, ensure your condition explicitly evaluates to a boolean
+          (e.g., <code>!!unreadMessages.length</code> or
+          <code>unreadMessages.length &gt; 0</code>).
+        </p>
+      </li>
+      <li>
+        <h3>
+          The Ternary Operator (<code
+            >condition ? trueExpression : falseExpression</code
+          >)
+        </h3>
+        <p>
+          The ternary operator is a powerful and very common way to render one
+          thing if a condition is true, and a different thing if the condition
+          is false. It's an inline <code>if-else</code> statement.
+        </p>
+        <pre><code>{isLoggedIn ? &lt;p&gt;Welcome back!&lt;/p&gt; : &lt;p&gt;Please log in.&lt;/p&gt;}</code></pre>
+        <p>✅ When to use Ternary Operator:</p>
+        <ul>
+          <li>
+            When you need to render one of two possible outcomes based on a
+            condition.
+          </li>
+        </ul>
+        <pre><code>function AuthButton({ isLoggedIn }) {
+  return (
+    &lt;div&gt;
+      {isLoggedIn ? (
+        &lt;button&gt;Logout&lt;/button&gt;
+      ) : (
+        &lt;button&gt;Login&lt;/button&gt;
+      )}
+    &lt;/div&gt;
+  );
+}
+
+// Example Usage in App:
+// &lt;AuthButton isLoggedIn={true} /&gt;  // Renders a "Logout" button
+// &lt;AuthButton isLoggedIn={false} /&gt; // Renders a "Login" button</code></pre>
+        <p>
+          You can also use the ternary operator for simpler inline text changes:
+        </p>
+        <pre><code>function StatusDisplay({ isLoading }) {
+  return (
+    &lt;p&gt;Status: {isLoading ? &apos;Loading data...&apos; : &apos;Data loaded.&apos;}&lt;/p&gt;
+  );
+}
+
+// Example Usage in App:
+// &lt;StatusDisplay isLoading={true} /&gt;  // Renders "Status: Loading data..."
+// &lt;StatusDisplay isLoading={false} /&gt; // Renders "Status: Data loaded."</code></pre>
+      </li>
+      <li>
+        <h3>Element Variables (General Approach)</h3>
+        <p>
+          For more complex conditional rendering scenarios, where you might have
+          multiple <code>if</code> conditions or need to prepare different sets
+          of JSX, you can declare a variable to hold the element you want to
+          render.
+        </p>
+        <pre><code>function Greeting({ userRole }) {
+  let greetingMessage;
+
+  if (userRole === 'admin') {
+    greetingMessage = &lt;h2&gt;Hello, Admin!&lt;/h2&gt;;
+  } else if (userRole === 'moderator') {
+    greetingMessage = &lt;h3&gt;Welcome, Moderator.&lt;/h3&gt;;
+  } else {
+    greetingMessage = &lt;p&gt;Hi there!&lt;/p&gt;;
+  }
+
+  return (
+    &lt;div&gt;
+      {greetingMessage}
+      &lt;p&gt;Enjoy your visit.&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+
+// Example Usage in App:
+// &lt;Greeting userRole=&quot;admin&quot; /&gt;     // Renders "Hello, Admin!"
+// &lt;Greeting userRole=&quot;guest&quot; /&gt;     // Renders "Hi there!"</code></pre>
+      </li>
+    </ol>
+
+    <h2>Recap</h2>
+    <p>You've learned how to display different UI elements conditionally in React using:</p>
+    <ul>
+      <li><code>if</code> statements outside of JSX</li>
+      <li>The logical <code>&&</code> operator</li>
+      <li>The ternary operator (<code>condition ? true : false</code>)</li>
+      <li>Storing JSX in variables for more complex logic</li>
+    </ul>
+
+    <h2>Your Turn</h2>
+    <ol>
+      <li>
+        Create a <code>WelcomeBanner</code> component that:
+        <ul>
+          <li>Accepts a prop <code>isBirthday</code></li>
+          <li>
+            If it’s your birthday, shows 🎉 "Happy Birthday!" using
+            <code>&&</code>
+          </li>
+        </ul>
+      </li>
+      <li>
+        Modify it to show:
+        <ul>
+          <li>🎉 "Happy Birthday!" if <code>isBirthday</code> is true</li>
+          <li>"Have a great day!" otherwise (use <code>? :</code>)</li>
+        </ul>
+      </li>
+      <li>
+        <strong>BONUS:</strong> Try showing nothing at all when
+        <code>isBirthday</code> is false
+      </li>
+    </ol>
+
+    <h2>Optional Further Reading</h2>
+    <ul>
+      <li><a href="https://react.dev/learn/conditional-rendering" target="_blank">React Docs: Conditional Rendering</a></li>
+      <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Conditional_Operator" target="_blank">MDN: Ternary Operator</a></li>
+      <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Logical_AND" target="_blank">MDN: Logical AND (&&)</a></li>
+      <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/if...else" target="_blank">MDN: if...else Statements</a></li>
+    </ul>
+  </body>
+</html>

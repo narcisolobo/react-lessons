@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Your Personal Portfolio & Blog App</title>
+    <link rel="stylesheet" href="../../../../css/pico.amber.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Your Personal Portfolio & Blog App</h1>
+
+      <div
+        style="
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+          gap: 2rem;
+        ">
+        <figure>
+          <img src="./images/home.png" alt="Portfolio Home Page" />
+          <figcaption>Portfolio Home Page</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/about.png" alt="Portfolio About Page" />
+          <figcaption>Portfolio About Page</figcaption>
+        </figure>
+        <figure>
+          <img
+            src="./images/projects-index.png"
+            alt="Portfolio Projects Index Page" />
+          <figcaption>Portfolio Projects Index Page</figcaption>
+        </figure>
+        <figure>
+          <img
+            src="./images/project-details.png"
+            alt="Portfolio Project Details Page" />
+          <figcaption>Portfolio Project Details Page</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/blog-index.png" alt="Portfolio Blog Index Page" />
+          <figcaption>Portfolio Blog Index Page</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/blog-post.png" alt="Portfolio Blog Post Page" />
+          <figcaption>Portfolio Blog Post Page</figcaption>
+        </figure>
+        <figure>
+          <img
+            src="./images/blog-index-archive-expanded.png"
+            alt="Portfolio Blog Index Archive Expanded" />
+          <figcaption>Portfolio Blog Index Archive Expanded</figcaption>
+        </figure>
+      </div>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <p>
+        Congratulations on passing your Intro to React assessment! This
+        assignment is an optional challenge designed for students who are eager
+        to delve deeper into React Router and further solidify their
+        understanding of building multi-page Single-Page Applications.
+      </p>
+
+      <p>
+        Your task is to build a personal Portfolio & Blog App. This project will
+        allow you to apply complex React Router patterns (nested routes, dynamic
+        segments, navigation) and component design principles in a real-world
+        context.
+      </p>
+
+      <p>
+        The screenshots above are provided as a visual example of a completed
+        portfolio and blog application.
+        <strong
+          >You are not required to replicate its specific content or
+          theme</strong
+        >. Instead, feel free to personalize your project, whether by creating a
+        portfolio for yourself, a fictional character, or any other topic that
+        inspires you.
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Important Note on Styling:</h2>
+      <p>
+        This assignment is focused on
+        <strong> React Router functionality and component architecture </strong
+        >, not CSS styling. You are
+        <strong>not required to match the visual design</strong> of the
+        screenshots exactly. Your primary goal is to make the app functional and
+        readable, demonstrating your mastery of React Router.
+      </p>
+
+      <p>
+        You are free to do as much or as little styling as you are comfortable
+        with, and to style the project to your own aesthetics. This is not a
+        styling challenge!
+      </p>
+
+      <p>
+        Here are some approaches you could take for styling, based on what
+        you've learned:
+      </p>
+
+      <ul>
+        <li>
+          <strong>Global CSS file:</strong> Using <code>index.css</code> or
+          <code>App.css</code> to define styles.
+        </li>
+        <li>
+          <strong>Inline style props:</strong> Using
+          <code>style={{backgroundColor: &apos;blue&apos;}}</code> directly in
+          your JSX.
+        </li>
+        <li>
+          <strong>CSS Modules:</strong> If you prefer, using
+          <code>.module.css</code> files for scoped styles.
+        </li>
+        <li>
+          <strong>Bootstrap:</strong> You can link to Bootstrap via a CDN in the
+          <code>&lt;head&gt;</code> of your <code>index.html </code>file to get
+          quick styling.
+        </li>
+        <li>
+          <strong>Pico CSS:</strong> A minimal CSS framework that provides
+          quick, clean styling with semantic HTML.
+        </li>
+      </ul>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Getting Started:</h2>
+      <ol>
+        <li>
+          <strong>Start a New React Project:</strong> If you haven't already,
+          create a fresh React project using Vite:
+          <pre><code>npm create vite@latest portfolio
+cd portfolio
+npm install
+npm run dev</code></pre>
+        </li>
+        <li>
+          <strong>Install React Router:</strong>
+          <pre><code>npm install react-router</code></pre>
+        </li>
+        <li>
+          <strong>Prepare Your Data & Assets:</strong>
+
+          <ul>
+            <li>
+              <strong>
+                You will be provided with a zip archive containing all necessary
+                images and arrays of objects for your projects and blog posts
+              </strong>
+              (should you choose to mimic the given screenshots/example).
+            </li>
+            <li>Extract this zip archive.</li>
+            <li>
+              You should find a data folder (containing projects.js and posts.js
+              arrays) and an images folder (containing all visual assets).
+            </li>
+            <li>Place the data folder into your src directory (src/data/).</li>
+          </ul>
+        </li>
+      </ol>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Your Portfolio & Blog Features (Tiered Challenges):</h2>
+      <p>
+        This assignment is structured into progressive bonus levels. Complete
+        the base level first, then challenge yourself with the higher tiers!
+      </p>
+
+      <h3>Base Level: Home & About Pages</h3>
+      <ol>
+        <li>
+          Set up <code>BrowserRouter</code>: In <code>main.jsx</code>, wrap your
+          <code>App</code> component with <code>BrowserRouter</code> to enable
+          routing.
+        </li>
+        <li>
+          <strong>Create Page Components:</strong>
+          <ul>
+            <li>
+              Create a <code>HomePage.jsx</code> component (e.g., in
+              <code>src/pages/</code>) as your application's landing page.
+            </li>
+            <li>
+              Create an <code>AboutPage.jsx</code> component (e.g., in
+              <code>src/pages/</code>) for your "About Me" section.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Define Top-Level Routes:</strong> In <code>App.jsx</code>, set
+          up <code>Routes</code> and <code>Route</code> components for:
+          <ul>
+            <li>
+              <code>/</code> (root path) pointing to <code>HomePage</code>.
+            </li>
+            <li><code>/about</code> pointing to <code>AboutPage</code>.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Create Navigation:</strong> Create a reusable
+          <code>Nav.jsx</code> component (e.g., in
+          <code>src/components/</code>).
+          <ul>
+            <li>
+              Include <code>NavLinks</code> for "Home" and "About" in your
+              <code>Nav</code> component.
+            </li>
+            <li>
+              Render your <code>Nav</code> component in
+              <code>App.jsx</code> (outside of <code>Routes</code>) so it
+              appears on all pages.
+            </li>
+            <li>
+              Hint: Remember the <code>end</code> prop for your Home
+              <code>NavLink</code>.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Handle 404 (Not Found) Pages:</strong> Implement a catch-all
+          <code>Route path="*"</code> to display a
+          <code>NotFoundPage.jsx</code> component for any unmatched URLs.
+        </li>
+      </ol>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h3>🌟 Jam-Master Bonus: Projects Section</h3>
+      <p>
+        This level introduces a new section with both an index page and dynamic
+        detail pages.
+      </p>
+
+      <ol>
+        <li>
+          <strong>Project Index Page:</strong>
+          <ul>
+            <li>
+              Create a <code>ProjectsIndexPage.jsx</code> component. This page
+              should list all your provided mock projects.
+            </li>
+            <li>
+              Each listed project should be a <code>NavLink</code> or
+              <code>Link</code> to its individual detail page.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Project Details Page:</strong>
+          <ul>
+            <li>
+              Create a <code>ProjectDetailsPage</code>.jsx component. This
+              component will display the full details of a single project.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Implement Nested Routing for Projects:</strong>
+          <ul>
+            <li>
+              In <code>App.jsx</code>, add a parent <code>Route</code> for
+              <code>/projects</code>.
+            </li>
+            <li>
+              Inside this parent <code>Route</code>, add an <code>index</code>
+              <code>Route</code> that renders your
+              <code>ProjectsIndexPage</code>.
+            </li>
+            <li>
+              Inside this parent <code>Route</code>, add a dynamic
+              <code>Route</code> (e.g., <code>path=":projectId"</code>) that
+              renders your <code>ProjectDetailsPage</code>.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Display Dynamic Project Data:</strong>
+          <ul>
+            <li>
+              In <code>ProjectDetailsPage.jsx</code>, use the
+              <code>useParams</code> hook to extract the
+              <code>projectId</code> from the URL.
+            </li>
+            <li>
+              Use this <code>projectId</code> to find and display the
+              corresponding project's data from your provided
+              <code>projects.js</code> array.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Update Navigation:</strong> Add a <code>NavLink</code> for
+          "Projects" in your <code>Nav.jsx</code> component.
+        </li>
+      </ol>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h3>🌟 Maestro Bonus: Blog Section</h3>
+      <p>
+        This level adds a fully functional blog section with its own index and
+        individual post pages.
+      </p>
+      <p><strong>Important Note on Blog Post Data: </strong></p>
+      <p>
+        The <code>posts.js</code> data array you are provided with for this
+        bonus does not contain a unique <code>id</code> property for each post.
+        Instead, each post has a <code>date</code> and a
+        <code>slug</code> property. This means you'll need to adapt your
+        strategy for two things:
+      </p>
+
+      <ol>
+        <li>
+          <strong><code>key</code> Prop for List Rendering:</strong> When you
+          <code>map()</code> over your blog posts to display them, you still
+          need a unique key prop. You have two options here:
+
+          <ul>
+            <li>
+              <strong>Recommended:</strong> You can manually add an
+              <code>id</code> property to each post object in your
+              <code>posts.js</code> data file (e.g., <code>id: 1</code>,
+              <code>id: 2</code>, or even <code>id: Math.random()</code> for
+              local testing if you prefer). This is the simplest approach for
+              adhering to the <code>key</code> prop best practice.
+            </li>
+            <li>
+              <strong>Alternative:</strong> You could use a combination of
+              existing unique properties as your key, such as
+              <code>key={post.slug}</code>. This works well as
+              <code>slug</code> in the provided dataset is guaranteed to be
+              unique and stable.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Finding a Specific Blog Post (for detail page):</strong> Your
+          strategy for finding the correct blog post from the URL parameters
+          will be different than simply matching an id.
+        </li>
+      </ol>
+      <p>Let's proceed with the features:</p>
+      <ol>
+        <li>
+          <strong>Blog Index Page:</strong>
+          <ul>
+            <li>
+              Create a <code>BlogIndexPage.jsx</code> component. This page
+              should list all your provided mock blog posts.
+            </li>
+            <li>
+              Each listed blog post should be a <code>Link</code> to its
+              individual post page.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Blog Post Page:</strong>
+          <ul>
+            <li>
+              Create a <code>BlogPostPage.jsx</code> component. This component
+              will display the full content of a <em>single</em> blog post.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Implement Nested Routing for Blog:</strong>
+          <ul>
+            <li>
+              In <code>App.jsx</code>, add a parent <code>Route</code> for
+              <code>/blog</code>.
+            </li>
+            <li>
+              <strong>Inside</strong> this parent <code>Route</code>, add an
+              <code>index</code> <code>Route</code> that renders your
+              <code>BlogIndexPage</code>.
+            </li>
+            <li>
+              <strong>Inside</strong> this parent <code>Route</code>, add a
+              dynamic <code>Route</code> that matches your post's unique URL
+              pattern: <code>path=":year/:month/:day/:slug"</code> that renders
+              your <code>BlogPostPage</code>.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Display Dynamic Blog Post Data:</strong>
+          <ul>
+            <li>
+              In <code>BlogPostPage.jsx</code>, use the
+              <code>useParams</code> hook to extract the <code>year</code>,
+              <code>month</code>, <code>day</code>, and <code>slug</code> from
+              the URL.
+            </li>
+            <li>
+              <strong>Hint:</strong> Your challenge here is to use these
+              multiple parameters (e.g., combine <code>year</code>,
+              <code>month</code>, <code>day</code> to reconstruct the date, then
+              match it with the <code>slug</code>) to find the correct blog post
+              in your provided <code>posts.js</code> array.
+            </li>
+            <li>
+              <strong>Hint:</strong> If a post corresponding to the URL
+              parameters isn't found in your data (e.g., someone types a wrong
+              slug), consider what you might display (e.g., a "Blog Post Not
+              Found" message, or even redirect to the blog index).
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Update Navigation:</strong> Add a <code>NavLink</code> for
+          "Blog" in your <code>Nav.jsx</code> component.
+        </li>
+      </ol>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h3>✨ Virtuoso Bonus: Blog Archive Section</h3>
+      <p>
+        This is the ultimate challenge! Enhance your blog index page with an
+        interactive archive section.
+      </p>
+
+      <ol>
+        <li>
+          <strong>Group Blog Posts:</strong> In <code>BlogIndexPage.jsx</code>,
+          organize your blog posts into an archive section, typically grouped by
+          year and/or month.
+          <ul>
+            <li>
+              <strong>Hint 1: Data Transformation is Key:</strong> Your
+              <code>posts</code> array is a flat list. To create an archive
+              (like "2024 > December > Post 1"), you'll need to transform this
+              flat list into a nested data structure, perhaps an object where
+              keys are years, and values are objects of months, containing
+              arrays of posts.
+            </li>
+            <li>
+              <strong>Hint 2: Sorting First:</strong> It's often easiest to sort
+              your posts (e.g., by date in descending order) <em>before</em> you
+              start grouping them.
+            </li>
+            <li>
+              <strong>Hint 3: Extracting Year/Month:</strong> For each post,
+              you'll need to programmatically extract the year (e.g., "2024")
+              and month (e.g., "12") from its <code>date</code> string.
+              JavaScript's <code>Date</code> object methods or simple string
+              manipulation can help here.
+            </li>
+            <li>
+              <strong>Hint 4: Dynamic Object Construction:</strong> As you loop
+              through your sorted posts, think about how you can dynamically
+              build your nested archive object. If a year or month doesn't exist
+              yet as a key, create it; otherwise, add the post to the existing
+              array.
+            </li>
+            <li>
+              <strong>Hint 5: Iterating Through the Grouped Data:</strong> Once
+              you have your nested archive object (e.g.,
+              <code>{ 2024: { 12: [post1, post2] } }</code>), you'll use nested
+              <code>map()</code> calls to render your years, then your months,
+              and finally your posts within those months.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Interactive Dropdowns:</strong> Implement dropdowns or
+          expandable sections (as seen in
+          <code>blog-index-archive-expanded.png</code>) for each year/month,
+          revealing the posts within that period.
+          <ul>
+            <li>
+              <strong>Hint on Dropdowns:</strong> Both Bootstrap and Pico CSS
+              provide components for dropdowns. Bootstrap's dropdown component
+              depends on JavaScript for its functionality, so you'll need to
+              ensure you've linked to the Bootstrap JavaScript CDN in your
+              <code>index.html</code> file's <code>&lt;head&gt;</code> or before
+              the closing <code>&lt;/body&gt;</code> tag. Pico CSS, on the other
+              hand, offers a dropdown component that does not require
+              JavaScript.
+            </li>
+            <li>
+              <strong
+                >Hint for Pico CSS
+                <code>details</code>/<code>summary</code>:</strong
+              >
+              If using Pico CSS, investigate the HTML
+              <code>&lt;details&gt;</code> and
+              <code>&lt;summary&gt;</code> tags. They provide native
+              browser-level disclosure widgets that are perfect for
+              expandable/collapsible sections without needing JavaScript to
+              manage their open/closed state.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Conditional Display:</strong> Use <code>useState</code> to
+          manage the visibility of each archive group (e.g.,
+          <code>isExpanded</code> for a year).
+          <ul>
+            <li>
+              Hint: While <code>&lt;details&gt;</code> handles its own toggle,
+              if you choose to implement a custom collapsible section,
+              <code>useState</code> and conditional rendering
+              <code>(&&</code> or ternary) would be key to showing/hiding the
+              content.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>No New Routes Needed:</strong> This functionality should be
+          implemented directly within <code>BlogIndexPage.jsx</code> using
+          filtering, sorting, and conditional rendering based on user
+          interaction (no new React Router routes or
+          <code>useParams</code> required for this specific bonus).
+        </li>
+      </ol>
+    </div>
+  </body>
+</html>

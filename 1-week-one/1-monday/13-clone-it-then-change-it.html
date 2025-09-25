@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Clone It, Then Change It (Working with Objects in JS)</title>
+  </head>
+  <body>
+    <h1>
+      🧱 Clone It, Then Change It
+      <span style="font-weight: normal">(Working with Objects in JS)</span>
+    </h1>
+    <p>
+      <strong>Goal:</strong> Learn how to work with objects
+      <strong>without mutating them</strong>. In React, we want to create new
+      objects rather than change the original — this helps React detect updates
+      and re-render your UI correctly.
+    </p>
+
+    <h2>📚 Introduction</h2>
+    <p>
+      In the last lesson, we explored how immutability improves state handling
+      with arrays. Now we’re focusing on objects — how to safely modify them
+      without mutation. This is essential for writing React code that behaves
+      correctly and predictably.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🧠 Why Avoid Mutation?</h2>
+    <ul>
+      <li>
+        Mutating an object changes it directly — this can cause unexpected bugs
+      </li>
+      <li>
+        React checks object references to detect changes — mutation won’t create
+        a new reference
+      </li>
+      <li>Immutability keeps your code cleaner, safer, and more predictable</li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>📦 Shallow Cloning with Spread</h2>
+    <pre><code>const user = &#123; name: "Ada", age: 30 &#125;;
+
+const clone = &#123; ...user &#125;;
+console.log(clone); // &#123; name: "Ada", age: 30 &#125;</code></pre>
+
+    <p>
+      This creates a shallow copy — a new object with the same top-level
+      properties.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>✏️ Update a Property</h2>
+
+    <h3>❌ Mutation</h3>
+    <pre><code>user.age = 31;</code></pre>
+
+    <h3>✅ Immutable Update</h3>
+    <pre><code>const updatedUser = &#123; ...user, age: 31 &#125;;
+console.log(updatedUser); // &#123; name: "Ada", age: 31 &#125;</code></pre>
+
+    <p>
+      This does <strong>not</strong> change <code>user</code> — it returns a
+      brand new object with the updated field.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>➕ Add a New Property</h2>
+
+    <h3>❌ Mutation</h3>
+    <pre><code>user.role = "admin";</code></pre>
+
+    <h3>✅ Immutable Add</h3>
+    <pre><code>const updatedUser = &#123; ...user, role: "admin" &#125;;
+console.log(updatedUser); // &#123; name: "Ada", age: 30, role: "admin" &#125;</code></pre>
+
+    <p>
+      Spreading <code>user</code> copies everything, then we add the new key.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🧠 Computed Property Names</h2>
+    <p>You can use variables for keys:</p>
+
+    <pre><code>const key = "email";
+const updatedUser = &#123; ...user, [key]: "ada@example.com" &#125;;
+console.log(updatedUser); // &#123; name: "Ada", age: 30, email: "ada@example.com" &#125;</code></pre>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>⚛️ Why It Matters in React</h2>
+    <ul>
+      <li>React only re-renders when a new object reference is created</li>
+      <li>Mutating state directly won’t trigger an update</li>
+      <li>Creating a new object lets React know something has changed</li>
+    </ul>
+
+    <p>
+      <strong>Bottom line:</strong> Don’t change the original — clone it, then
+      change it.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🧪 Your Turn</h2>
+    <ul>
+      <li>Clone an object and change one value</li>
+      <li>Add a new property to an object using spread</li>
+      <li>Use a variable to add a dynamic key to an object</li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🔁 Recap</h2>
+    <ul>
+      <li>
+        Mutating objects changes their reference — which breaks React’s
+        reactivity
+      </li>
+      <li>Use object spread syntax to clone and update safely</li>
+      <li>React needs a new reference to know when to re-render</li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>📚 Optional Further Reading</h2>
+    <ul>
+      <li>
+        <a
+          href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax"
+          target="_blank"
+          >MDN: Spread Syntax</a
+        >
+      </li>
+      <li>
+        <a
+          href="https://react.dev/learn/keeping-components-pure"
+          target="_blank"
+          >React Docs: Keeping Components Pure</a
+        >
+      </li>
+      <li>
+        <a
+          href="https://redux.js.org/style-guide/style-guide#immutable-update-patterns"
+          target="_blank"
+          >Redux Style Guide: Immutable Update Patterns</a
+        >
+      </li>
+    </ul>
+  </body>
+</html>

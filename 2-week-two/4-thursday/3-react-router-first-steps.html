@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>React Router First Steps</title>
+    <link rel="stylesheet" href="../../../css/pico.amber.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>React Router First Steps</h1>
+      <p>
+        Goal: Install React Router and implement the essential BrowserRouter
+        component in your main.jsx file to enable client-side routing for your
+        application.
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Introduction: Getting Ready to Route!</h2>
+      <p>
+        In our previous lessons, you've seen a high-level overview of React
+        Router and how components like <code>BrowserRouter</code>, Routes, and
+        Route work together to build your application's navigation. You even got
+        a sneak peek at <code>BrowserRouter</code>'s role in main.jsx.
+      </p>
+
+      <p>
+        Now, it's time to get hands-on and set up the foundation for routing in
+        your own React project!
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Step 1: Install React Router</h2>
+      <p>
+        First things first, you need to add the <code>react-router</code>
+        package to your project. This package provides all the components and
+        hooks you'll need for web routing.
+      </p>
+
+      <p>
+        Open your terminal in your React project's root directory and run the
+        the following command:
+      </p>
+      <pre><code>npm install react-router</code></pre>
+      <p>Once the installation is complete, you're ready for the next step!</p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>
+        Step 2: Implement <code>BrowserRouter</code> in <code>main.jsx</code>
+      </h2>
+      <p>
+        The <code>BrowserRouter</code> component is the highest-level component
+        from React Router that needs to wrap your entire application. It sets up
+        the routing context, enabling all nested components to use React
+        Router's features.
+      </p>
+
+      <p>
+        You typically place <code>BrowserRouter</code> in your
+        <code>main.jsx</code> file, which is the entry point where your React
+        application is rendered into the DOM.
+      </p>
+
+      <p>Open your <code>src/main.jsx</code> file and modify it as follows:</p>
+      <pre><code>// src/main.jsx
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import App from './App.jsx';
+import { BrowserRouter } from 'react-router'; // NEW: Import BrowserRouter
+
+createRoot(document.getElementById('root')).render(
+  &lt;StrictMode&gt;
+    {/* NEW: Wrap your App component with BrowserRouter */}
+    &lt;BrowserRouter&gt;
+      &lt;App /&gt;
+    &lt;/BrowserRouter&gt;
+  &lt;/StrictMode&gt;
+);</code></pre>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Your Turn:</h2>
+      <ul>
+        <li>Create a new React project.</li>
+        <li>
+          Install <code>react-router</code> using npm (<code
+            >npm install react-router</code
+          >).
+        </li>
+        <li>
+          Modify your <code>src/main.jsx</code> file as shown above, adding the
+          import and the <code>BrowserRouter</code> wrapper.
+        </li>
+        <li>
+          Run your app (<code>npm run dev</code>). You won't see any visual
+          changes yet, but the routing foundation is now in place!
+        </li>
+      </ul>
+    </div>
+  </body>
+</html>

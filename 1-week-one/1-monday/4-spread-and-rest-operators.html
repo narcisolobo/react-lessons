@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>The Spread and Rest Operators</title>
+  </head>
+  <body>
+    <h1>📘 The Spread and Rest Operators</h1>
+    <p>
+      <em
+        >Goal: Understand how to use the <code>...</code> syntax to either
+        expand or gather values in JavaScript — especially useful in functions
+        and when working with arrays or objects in React.</em
+      >
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>👋 Intro</h2>
+    <p>
+      In the last lesson, you learned about destructuring — a way to pull values
+      out of arrays or objects. But what if you want to combine values instead,
+      or handle a flexible number of function arguments?
+    </p>
+    <p>
+      That’s where the <strong>spread</strong> and
+      <strong>rest</strong> operators come in. Both use the
+      <code>...</code> syntax but do the opposite: one expands things, the other
+      collects them.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🔁 Same Syntax, Two Jobs</h2>
+    <p>
+      Both the <strong>spread</strong> and <strong>rest</strong> operators use
+      the same syntax: <code>...</code>. What they do depends on the context:
+    </p>
+
+    <ul>
+      <li><strong>Spread</strong> takes something apart (expands)</li>
+      <li><strong>Rest</strong> gathers things together (collects)</li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>📦 Spread Operator</h2>
+    <p>
+      The spread operator is used to <strong>unpack</strong> values from arrays
+      or objects.
+    </p>
+
+    <h3>✅ Spread in Arrays</h3>
+    <pre><code>const nums = [1, 2, 3];
+const moreNums = [...nums, 4, 5];
+console.log(moreNums); // [1, 2, 3, 4, 5]</code></pre>
+
+    <p>You can also use it to copy arrays:</p>
+    <pre><code>const copy = [...nums];</code></pre>
+
+    <h3>✅ Spread in Objects</h3>
+    <pre><code>const person = { name: "Ada", age: 30 };
+const updatedPerson = { ...person, age: 31 };
+console.log(updatedPerson); // { name: "Ada", age: 31 }</code></pre>
+
+    <p>This is common when updating state in React:</p>
+    <pre><code>setUser(prev => ({ ...prev, loggedIn: true }));</code></pre>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🧺 Rest Operator</h2>
+    <p>
+      The rest operator is used to <strong>collect</strong> values into an
+      array.
+    </p>
+
+    <h3>✅ Logging All Arguments</h3>
+    <pre><code>function logAll(...args) {
+  console.log("You passed:", args);
+}
+
+logAll(1, 2, 3); // You passed: [1, 2, 3]
+logAll("a", "b"); // You passed: ["a", "b"]</code></pre>
+
+    <h3>✅ Counting Arguments</h3>
+    <pre><code>function countArgs(...things) {
+  console.log(`You passed ${things.length} things.`);
+}
+
+countArgs("apple", "banana", "cherry"); // You passed 3 things.</code></pre>
+
+    <h3>✅ Separating the First Argument</h3>
+    <pre><code>function firstAndRest(first, ...others) {
+  console.log("First:", first);
+  console.log("Rest:", others);
+}
+
+firstAndRest("a", "b", "c", "d");
+// First: a
+// Rest: ["b", "c", "d"]</code></pre>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🔁 Recap</h2>
+    <ul>
+      <li><code>...</code> can be used to spread (expand) or rest (collect)</li>
+      <li>Spread is often used for copying or merging arrays/objects</li>
+      <li>Rest is useful for functions with variable arguments</li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🧪 Your Turn</h2>
+    <ul>
+      <li>Use spread to copy an array and add more items</li>
+      <li>Write a function that logs all arguments using the rest operator</li>
+      <li>
+        Write a function that accepts one named argument and collects the rest
+      </li>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>📚 Optional Further Reading</h2>
+    <ul>
+      <li>
+        <a
+          href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax"
+          target="_blank"
+          rel="noopener"
+          >MDN: Spread syntax</a
+        >
+      </li>
+      <li>
+        <a
+          href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/rest_parameters"
+          target="_blank"
+          rel="noopener"
+          >MDN: Rest parameters</a
+        >
+      </li>
+      <li>
+        <a
+          href="https://javascript.info/rest-parameters-spread-operator"
+          target="_blank"
+          rel="noopener"
+          >JavaScript.info: Rest/Spread</a
+        >
+      </li>
+    </ul>
+  </body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Advanced Destructuring Techniques</title>
+  </head>
+  <body>
+    <h1>📚 Advanced Destructuring Techniques</h1>
+    <p><strong>Goal:</strong> Learn powerful ES6 destructuring patterns for working with complex objects, arrays, and function return values efficiently.</p>
+
+    <h2>Intro</h2>
+    <p>
+      If you've learned basic object and array destructuring, you're ready for the next level. In real-world JavaScript, data structures are often nested, incomplete, or unpredictable. This lesson explores advanced destructuring techniques that help you write cleaner and more expressive code when handling such cases. You’ll learn about default values, aliasing, rest properties, nested patterns, and more.
+    </p>
+
+    <h2>Default Values: Handling Undefined Properties and Elements</h2>
+    <p>
+      Destructuring can include <strong>default values</strong> that apply when a property or array element is <code>undefined</code> or missing.
+    </p>
+
+    <h3>✅ Object Destructuring with Default Values:</h3>
+    <pre><code>const user = {
+  name: "Alice",
+  age: 30,
+};
+
+const { name, age, email = "no-email@example.com" } = user;
+console.log(name); // "Alice"
+console.log(age); // 30
+console.log(email); // "no-email@example.com"
+
+const settings = {
+  theme: "light",
+};
+
+const { theme = "dark", language = "en" } = settings;
+console.log(theme); // "light"
+console.log(language); // "en"</code></pre>
+
+    <h3>✅ Array Destructuring with Default Values:</h3>
+    <pre><code>const colors = ["red", "green"];
+const [firstColor, secondColor, thirdColor = "blue"] = colors;
+
+console.log(firstColor); // "red"
+console.log(secondColor); // "green"
+console.log(thirdColor); // "blue"
+
+const numbers = [10];
+const [num1, num2 = 20, num3 = 30] = numbers;
+console.log(num1); // 10
+console.log(num2); // 20
+console.log(num3); // 30</code></pre>
+
+    <h2>Renaming Properties: Aliasing Destructured Variables</h2>
+    <p>
+      You can rename variables while destructuring using the syntax <code>property: alias</code>.
+    </p>
+
+    <h3>✅ Object Destructuring with Renaming:</h3>
+    <pre><code>const person = {
+  fullName: "John Doe",
+  birthYear: 1990,
+};
+
+const { fullName: name, birthYear: yearOfBirth } = person;
+console.log(name); // "John Doe"
+console.log(yearOfBirth); // 1990
+
+const item = {
+  itemId: "A123",
+};
+const { itemId: id, itemName: productTitle = "Unnamed Product" } = item;
+console.log(id); // "A123"
+console.log(productTitle); // "Unnamed Product"</code></pre>
+
+
+    <h2>The Rest Property (<code>...</code>): Collecting Remaining Object Properties</h2>
+    <pre><code>const movie = {
+  title: "Inception",
+  director: "Christopher Nolan",
+  year: 2010,
+  genre: "Sci-Fi",
+  rating: 8.8,
+};
+
+const { title, director, ...details } = movie;
+console.log(title); // "Inception"
+console.log(director); // "Christopher Nolan"
+console.log(details); // { year: 2010, genre: "Sci-Fi", rating: 8.8 }</code></pre>
+
+    <h2>The Rest Element (<code>...</code>): Collecting Remaining Array Elements</h2>
+    <h3>✅ Collecting Remaining Elements:</h3>
+    <pre><code>const numbers = [10, 20, 30, 40, 50, 60];
+const [first, second, ...remainingNumbers] = numbers;
+
+console.log(first); // 10
+console.log(second); // 20
+console.log(remainingNumbers); // [30, 40, 50, 60]
+
+const students = ["Alice", "Bob", "Charlie", "David", "Eve"];
+const [leader, assistant, ...teamMembers] = students;
+console.log(leader); // "Alice"
+console.log(assistant); // "Bob"
+console.log(teamMembers); // ["Charlie", "David", "Eve"]</code></pre>
+
+    <h2>Skipping Elements in Array Destructuring: Selective Extraction</h2>
+    <h3>✅ Skipping Elements:</h3>
+    <pre><code>const data = ["Value A", "Value B", "Value C", "Value D"];
+const [firstValue, , thirdValue] = data;
+
+console.log(firstValue); // "Value A"
+console.log(thirdValue); // "Value C"</code></pre>
+
+
+    <h2>Nested Destructuring: Accessing Deeply Embedded Data</h2>
+    <h3>✅ Nested Objects:</h3>
+    <pre><code>const company = {
+  name: "InnovateCo",
+  address: {
+    street: "123 Tech Lane",
+    city: "Silicon Valley",
+    zip: "90210",
+  },
+  departments: {
+    engineering: {
+      head: "Dr. Smith",
+      employees: 150,
+    },
+  },
+};
+
+const {
+  name,
+  address: { city },
+  departments: {
+    engineering: { head },
+  },
+} = company;
+
+console.log(name); // "InnovateCo"
+console.log(city); // "Silicon Valley"
+console.log(head); // "Dr. Smith"</code></pre>
+
+    <h3>✅ Nested Arrays and Mixed Structures:</h3>
+    <pre><code>const gameResult = {
+  gameId: "G123",
+  players: [
+    ["Alice", 100],
+    ["Bob", 120],
+    ["Charlie", 90],
+  ],
+  winner: "Bob",
+};
+
+const {
+  gameId,
+  players: [, [secondPlayerName, secondPlayerScore]],
+} = gameResult;
+
+console.log(gameId); // "G123"
+console.log(secondPlayerName); // "Bob"
+console.log(secondPlayerScore); // 120</code></pre>
+
+    <h2>Destructuring from a Function Return Value: Direct Assignment</h2>
+    <h3>✅ Destructuring Arrays:</h3>
+    <pre><code>function getCoordinates() {
+  return [10, 25, 5];
+}
+const [x, y, z] = getCoordinates();</code></pre>
+
+    <h3>✅ Destructuring Objects with Defaults:</h3>
+    <pre><code>function getCoordinates() {
+  return [10, 25, 5];
+}
+
+const [x, y, z] = getCoordinates();
+console.log(x, y, z); // 10 25 5
+
+function getUserData(id) {
+  if (id === 1) {
+    return {
+      id: 1,
+      username: "dev_user",
+      status: "active",
+    };
+  }
+  return {};
+}
+
+const { username, status = "inactive" } = getUserData(1);
+console.log(username, status); // "dev_user" "active"
+
+const { username: user2Name, status: user2Status = "unknown" } = getUserData(2);
+console.log(user2Name, user2Status); // undefined "unknown"</code></pre>
+
+    <h2>Recap</h2>
+    <ul>
+      <li>Use default values to prevent <code>undefined</code>.</li>
+      <li>Rename properties when destructuring objects.</li>
+      <li>Use rest properties (<code>...</code>) to gather remaining items.</li>
+      <li>Access nested data cleanly with deep destructuring.</li>
+      <li>Apply destructuring directly to function return values.</li>
+    </ul>
+
+    <h2>Your Turn</h2>
+    <ul>
+      <li>Destructure an object with at least one default and one renamed variable.</li>
+      <li>Write a function that returns an array and destructure its result into three variables.</li>
+      <li>Given a nested object, extract a deeply nested property using destructuring.</li>
+    </ul>
+
+    <h2>Optional Further Reading</h2>
+    <ul>
+      <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment" target="_blank">MDN: Destructuring Assignment</a></li>
+      <li><a href="https://exploringjs.com/es6/ch_destructuring.html" target="_blank">Exploring JS: Destructuring</a></li>
+    </ul>
+  </body>
+</html>

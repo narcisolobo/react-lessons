@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gotta Fetch &rsquo;Em All!</title>
+    <link rel="stylesheet" href="../../../../css/pico.amber.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Gotta Fetch &rsquo;Em All!</h1>
+
+      <div
+        style="
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+          gap: 2rem;
+        ">
+        <figure>
+          <img
+            src="./pokemon-files/images/pokemon-base-level.png"
+            alt="GFEA - Base Level" />
+          <figcaption>GFEA - Base Level</figcaption>
+        </figure>
+        <figure>
+          <img
+            src="./pokemon-files/images/pokemon-jam-master.png"
+            alt="GFEA - Jam-Master Level" />
+          <figcaption>GFEA - Jam-Master Level</figcaption>
+        </figure>
+        <figure>
+          <img
+            src="./pokemon-files/images/pokemon-maestro.png"
+            alt="GFEA - Maestro Level" />
+          <figcaption>GFEA - Maestro Level</figcaption>
+        </figure>
+        <figure>
+          <img
+            src="./pokemon-files/images/pokemon-virtuoso.png"
+            alt="GFEA - Virtuoso Level" />
+          <figcaption>GFEA - Virtuoso Level</figcaption>
+        </figure>
+        <figure>
+          <img
+            src="./pokemon-files/images/pokemon-virtuoso-details-page.png"
+            alt="GFEA - Virtuoso Details Page" />
+          <figcaption>GFEA - Virtuoso Details Page</figcaption>
+        </figure>
+      </div>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <p>
+        Congratulations on completing your Intro to React assessment! This
+        assignment is an optional challenge designed for students who are eager
+        to apply the advanced concepts from our Thursday and Friday optional
+        lectures: consuming Web APIs with <code>useEffect</code>, handling
+        loading/error states, and potentially React Router.
+      </p>
+
+      <p>
+        Your task is to build <str>Gotta Fetch &rsquo;Em All!</str>, a simple
+        Pokédex application that fetches data from the public
+        <a href="https://pokeapi.co/" target="_blank">PokéAPI</a> and displays
+        it with increasing levels of detail and interactivity, as depicted in
+        the screenshots above.
+      </p>
+
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Important Note on Styling:</h2>
+      <p>
+        This assignment is focused on
+        <strong> React Router functionality and component architecture </strong
+        >, not CSS styling. You are
+        <strong>not required to match the visual design</strong> of the
+        screenshots exactly. Your primary goal is to make the app functional and
+        readable, demonstrating your mastery of React Router.
+      </p>
+
+      <p>
+        You are free to do as much or as little styling as you are comfortable
+        with, and to style the project to your own aesthetics. This is not a
+        styling challenge!
+      </p>
+
+      <p>
+        Here are some approaches you could take for styling, based on what
+        you've learned:
+      </p>
+
+      <ul>
+        <li>
+          <strong>Global CSS file:</strong> Using <code>index.css</code> or
+          <code>App.css</code> to define styles.
+        </li>
+        <li>
+          <strong>Inline style props:</strong> Using
+          <code>style={{backgroundColor: &apos;blue&apos;}}</code> directly in
+          your JSX.
+        </li>
+        <li>
+          <strong>CSS Modules:</strong> If you prefer, using
+          <code>.module.css</code> files for scoped styles.
+        </li>
+        <li>
+          <strong>Bootstrap:</strong> You can link to Bootstrap via a CDN in the
+          <code>&lt;head&gt;</code> of your <code>index.html </code>file to get
+          quick styling.
+        </li>
+        <li>
+          <strong>Pico CSS:</strong> A minimal CSS framework that provides
+          quick, clean styling with semantic HTML.
+        </li>
+      </ul>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Getting Started:</h2>
+      <ol>
+        <li>
+          <strong>Start a New React Project:</strong> If you haven't already,
+          create a fresh React project using Vite:
+          <pre><code>npm create vite@latest gotta-fetch-em-all
+cd gotta-fetch-em-all
+npm install
+npm run dev</code></pre>
+        </li>
+        <li>
+          <strong>Install Dependencies (as needed):</strong>
+          <ul>
+            <li>
+              For <strong>Virtuoso Bonus</strong> (details page, routing):
+              <pre><code>npm install react-router</code></pre>
+            </li>
+            <li>
+              For <strong>Lesson 4 (Axios)</strong> content (optional, but good
+              to have if you want to use it for fetching):
+              <pre><code>npm install axios</code></pre>
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>No Initial Data File:</strong>
+
+          <p>
+            Your application will start with an empty list of Pokémon. All data
+            will be fetched directly from the PokéAPI.
+          </p>
+        </li>
+      </ol>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Gotta Fetch &rsquo;Em All! Features (Tiered Bonuses):</h2>
+      <p>
+        This assignment is structured into progressive bonus levels. Complete
+        the base level first, then challenge yourself with the higher tiers!
+      </p>
+
+      <h3>Base Level: Pokédex Preview</h3>
+      <ul>
+        <li>Goal: Fetch and display a simple list of Pok&eacute;mon names.</li>
+        <li>
+          <strong>Implementation:</strong>
+          <ul>
+            <li>
+              Fetch the first 20 Pok&eacute;mon using the API endpoint:
+              https://pokeapi.co/api/v2/pokemon?limit=20
+            </li>
+            <li>Display a simple list of their names.</li>
+            <li>
+              Hint: Apply the concepts from &quot;Fetching Data with
+              <code>useEffect</code> and the Native <code>fetch</code> API&quot;
+              and &quot;Handling Loading and Error States During API
+              Calls&quot;. Remember to manage <code>isLoading</code> and
+              <code>isError</code> states and display appropriate messages.
+            </li>
+          </ul>
+        </li>
+      </ul>
+
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h3>🌟 Jam-Master Bonus: Pagination Journey</h3>
+      <p>
+        This level introduces a new section with both an index page and dynamic
+        detail pages.
+      </p>
+
+      <ul>
+        <li>
+          <strong
+            ><strong>Goal:</strong> Implement basic navigation to fetch and
+            display different pages of Pokémon.</strong
+          >
+        </li>
+        <li>
+          <strong>Implementation:</strong>
+          <ul>
+            <li>
+              Use the <code>next</code> and <code>previous</code> URLs provided
+              in the API response (e.g., <code>response.data.next</code>,
+              <code>response.data.previous</code>) to create "Previous" and
+              "Next" pagination buttons.
+            </li>
+            <li>
+              Disable the "Previous" button when <code>previous</code> is
+              <code>null</code> (on the first page).
+            </li>
+            <li>
+              Disable the "Next" button when <code>next</code> is
+              <code>null</code> (on the last page).
+            </li>
+            <li>
+              Hint: Your <code>useEffect</code> hook will need to re-run
+              whenever the pagination state (e.g., <code>offset</code> or the
+              current API URL) changes.
+            </li>
+            <li>
+              (Optional - Advanced): Consider how you might preserve results
+              while new pages load (e.g., displaying the old list until the new
+              one is ready).
+            </li>
+          </ul>
+        </li>
+      </ul>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h3>🌟 Maestro Bonus: Adjustable Trainer Lens</h3>
+      <ul>
+        <li>
+          <strong>Goal:</strong> Allow the user to control how many Pokémon are
+          displayed per page.
+        </li>
+        <li>
+          <strong>Implementation:</strong>
+          <ul>
+            <li>
+              Add a form input (e.g., <code>type="number"</code>) to allow the
+              user to set how many Pokémon to fetch per page (this will
+              correspond to the <code>limit</code> query parameter in the API
+              URL).
+            </li>
+            <li>Include a "Set" button to apply the new limit.</li>
+            <li>
+              When the form is submitted with a new <code>limit</code>, reset
+              the pagination offset to <code>0</code> (go back to the first page
+              of results with the new limit).
+            </li>
+            <li>
+              Hint: This requires a controlled component for the input and
+              updating your API call's URL dynamically.
+            </li>
+          </ul>
+        </li>
+      </ul>
+
+      <h3>✨ Virtuoso Bonus: Fully Evolved Pokédex</h3>
+      <ul>
+        <li>
+          <strong>Goal:</strong> Fetch detailed information for each Pokémon,
+          display images, and create a separate details page for in-depth stats.
+        </li>
+        <li>
+          <strong>Implementation:</strong>
+          <ul>
+            <li>
+              <strong>Enhanced List Display:</strong> For each Pokémon in the
+              main list:
+              <ul>
+                <li>
+                  After fetching the initial list, use the
+                  <code>.url</code> property provided for each Pokémon (e.g.,
+                  <code>pokemon.url</code>) to fetch its full details via
+                  <code>Promise.all()</code>. This will require a second API
+                  call for each Pokémon.
+                </li>
+                <li>
+                  Display the Pokémon's ID (with zero padding, e.g.,
+                  <code>#0001</code> or <code>#0042</code>).
+                </li>
+                <li>
+                  Display its <code>sprites.front_default</code> (the small
+                  image) using an <img /> tag. You might also implement a
+                  fallback for the image if it's missing.
+                </li>
+              </ul>
+            </li>
+            <li>
+              <strong>Pokémon Details Page:</strong>
+              <ul>
+                <li>
+                  Add a "<strong>View Details</strong>" button or icon for each
+                  Pokémon in the list.
+                </li>
+                <li>
+                  This button should link to a separate, dedicated details page
+                  for that Pokémon (e.g., <code>/pokemon/:id</code>).
+                </li>
+                <li>
+                  <strong>Hint:</strong> Use React Router
+                  (<code>BrowserRouter</code>, <code>Routes</code>,
+                  <code>Route</code>, <code>Link/NavLink</code>,
+                  <code>useParams</code>).
+                </li>
+                <li>
+                  <strong>Hint:</strong> When linking to the details page,
+                  consider how you might pass the already-fetched, enriched
+                  Pokémon object using React Router's <code>state</code> prop on
+                  the <code>Link</code>
+                  component, to avoid refetching on the details page.
+                </li>
+                <li>
+                  On the details page, display:
+                  <ul>
+                    <li>Full Name</li>
+                    <li>Pokédex number (<code>id</code>)</li>
+                    <li>
+                      Larger sprite (e.g.,
+                      <code>sprites.other.dream_world.front_default</code> if
+                      available, or a larger <code>front_default</code>).
+                    </li>
+                    <li>
+                      Types (with optionally more prominent styled badges).
+                    </li>
+                    <li>
+                      Height & weight (in meters and kilograms - often provided
+                      in decimeters and hectograms from API, so you'll need to
+                      convert!).
+                    </li>
+                    <li>
+                      Base stats (e.g., <code>hp</code>, <code>attack</code>,
+                      <code>defense</code>) as a simple chart (e.g., using
+                      styled <code>div</code>s with <code>width</code> based on
+                      stat value; no external charting library required, but if
+                      you want to try one, I recommend
+                      <a href="https://recharts.org/en-US">Recharts</a>).
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+      </ul>
+      <hr style="border-top: 1px solid darkgray" />
+      <h2>Visual Guide:</h2>
+      <p>
+        Please refer to the screenshots above for how the finished FlavorForge
+        app should generally look and function:
+      </p>
+
+      <ul>
+        <li>
+          <code>pokemon-base-level.png</code>: Your initial basic list of
+          Pokémon names.
+        </li>
+        <li>
+          <code>pokemon-jam-master.png</code>: Showing pagination buttons
+          (Previous/Next).
+        </li>
+        <li>
+          <code>pokemon-maestro.png</code>: Demonstrating the input field for
+          adjusting "Results per page."
+        </li>
+        <li>
+          <code>pokemon-virtuoso.png</code>: The enhanced list view with images,
+          IDs, types, and "View Details" buttons.
+        </li>
+        <li>
+          <code>pokemon-virtuoso-details-page.png</code>: A sample individual
+          Pokémon details page.
+        </li>
+      </ul>
+      <hr style="border-top: 1px solid darkgray" />
+      <p>
+        Good luck, future React developer! This assignment is designed to help
+        your React skills evolve!
+      </p>
+    </div>
+  </body>
+</html>

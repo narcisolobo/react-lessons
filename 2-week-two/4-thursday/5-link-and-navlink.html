@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>React Router: Navigating with Link and NavLink</title>
+    <link rel="stylesheet" href="../../../css/pico.amber.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Navigating with <code>Link</code> and <code>NavLink</code></h1>
+      <p>
+        <strong>Goal:</strong> Learn how to use React Router's
+        <code>Link</code> component for effortless client-side navigation, and
+        leverage the <code>NavLink</code> component to easily highlight the
+        currently active page in your navigation bar.
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Introduction: Ditching the Address Bar!</h2>
+      <p>
+        In the last lesson, you successfully set up your first routes and tested
+        them by manually typing URLs into the browser's address bar. While that
+        proved your routes work, it's certainly not how users are expected to
+        interact with a website! We need a better, more intuitive way for users
+        to move between the different views of our application.
+      </p>
+
+      <p>
+        This is where React Router's <code>Link</code> component comes in. It's
+        the primary way to navigate within your Single-Page Application (SPA)
+        without causing a full page refresh.
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Step 1: Navigating with the <code>Link</code> Component</h2>
+      <p>
+        The <code>Link</code> component is React Router's equivalent of an HTML
+        <code>&lt;a&gt;</code> tag, but it's specifically designed for
+        <strong> internal navigation </strong> within your React application.
+        Instead of triggering a full page reload, it uses the HTML5 history API
+        to change the URL and render the appropriate component client-side.
+      </p>
+
+      <ol>
+        <li>
+          <strong>Create Links on Your Pages:</strong>
+          <p>
+            Let's add links on your <code>HomePage</code> and
+            <code>AboutPage</code> so you can easily jump between them.
+          </p>
+
+          <ul>
+            <li>
+              In <code>src/pages/HomePage.jsx</code>:
+              <pre><code>// src/pages/HomePage.jsx
+import { Link } from 'react-router'; // NEW: Import Link
+
+function HomePage() {
+  return (
+    &lt;section&gt;
+      &lt;h1&gt;Home&lt;/h1&gt;
+      &lt;p&gt;Welcome to Gizmos, Inc.!&lt;/p&gt;
+      &lt;p&gt;Go to the &lt;Link to=&quot;/about&quot;&gt;About Us&lt;/Link&gt; page.&lt;/p&gt;
+    &lt;/section&gt;
+  );
+}
+
+export default HomePage;</code></pre>
+            </li>
+            <li>
+              <strong>In src/pages/AboutPage.jsx:</strong>
+              <pre><code>// src/pages/AboutPage.jsx
+import { Link } from 'react-router'; // NEW: Import Link
+
+function AboutPage() {
+  return (
+    &lt;section&gt;
+      &lt;h1&gt;About Us&lt;/h1&gt;
+      &lt;p&gt;Learn more about our Gizmos, Inc.&lt;/p&gt;
+      &lt;p&gt;Go back to the &lt;Link to=&quot;/&quot;&gt;Home&lt;/Link&gt; page.&lt;/p&gt;
+    &lt;/section&gt;
+  );
+}
+
+export default AboutPage;</code></pre>
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong
+            ><code>Link</code> vs. <code>&lt;a&gt;</code> (Anchor Tag):</strong
+          >
+
+          <ul>
+            <li>
+              Use <code>Link</code> (from <code>react-router</code>) for
+              <strong>internal navigation</strong> within your React SPA (i.e.,
+              navigating to another route defined by your
+              <code>Route</code> components).
+            </li>
+            <li>
+              Use a regular <code>&lt;a&gt;</code> tag (HTML anchor) for
+              <strong>external links</strong> (e.g.,
+              <code>href="https://google.com"</code>) or when you
+              <em>intend</em> to cause a full page refresh.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Test Your Page Links:</strong>
+
+          <ul>
+            <li>Run your app (<code>npm run dev</code>).</li>
+            <li>
+              Click the "About Us" link on the Home page, then the "Home" link
+              on the About page. Observe the smooth, refresh-free navigation.
+            </li>
+          </ul>
+        </li>
+      </ol>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Step 2: Centralized Navigation with the Nav Component</h2>
+      <p>
+        For applications with multiple pages, it's best practice to create a
+        centralized navigation component (like a header or navbar) that contains
+        all your <code>Link</code>s.
+      </p>
+
+      <ol>
+        <li>
+          <strong>Create <code>src/components/Nav.jsx</code>:</strong>
+          <pre><code>// src/components/Nav.jsx
+import { Link } from 'react-router'; // Make sure to import Link from react-router
+
+function Nav() {
+  return (
+    &lt;div className=&quot;container&quot;&gt;
+      &lt;nav&gt;
+        &lt;ul&gt;
+          &lt;li&gt;
+            &lt;strong&gt;Gizmos, Inc.&lt;/strong&gt; {/* Or your app&apos;s name */}
+          &lt;/li&gt;
+        &lt;/ul&gt;
+        &lt;ul&gt;
+          &lt;li&gt;
+            &lt;Link to=&quot;/&quot;&gt;Home&lt;/Link&gt;
+          &lt;/li&gt;
+          &lt;li&gt;
+            &lt;Link to=&quot;/about&quot;&gt;About Us&lt;/Link&gt;
+          &lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/nav&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default Nav;</code></pre>
+        </li>
+        <li>
+          <strong>Render <code>Nav</code> in <code>App.jsx</code>:</strong>
+          <p>
+            You'll typically render your <code>Nav</code> component outside of
+            your <code>Routes</code>
+            component, so it appears on every page.
+          </p>
+          <pre><code>// src/App.jsx
+import '@picocss/pico/css/pico.min.css'; // Optional: if you installed Pico CSS
+import { Routes, Route } from 'react-router';
+import HomePage from './pages/HomePage';
+import AboutPage from './pages/AboutPage';
+import Nav from './components/Nav'; // NEW: Import your Nav component
+
+function App() {
+  return (
+    &lt;&gt; {/* Use a Fragment here since Nav and div.container are siblings */}
+      &lt;Nav /&gt; {/* Render your Nav component */}
+      &lt;div className="container"&gt;
+        &lt;Routes&gt;
+          &lt;Route path="/" element={&lt;HomePage /&gt;} /&gt;
+          &lt;Route path="/about" element={&lt;AboutPage /&gt;} /&gt;
+        &lt;/Routes&gt;
+      &lt;/div&gt;
+    &lt;/&gt;
+  );
+}
+
+export default App;</code></pre>
+        </li>
+        <li>
+          <strong>Test the New Navigation:</strong>
+
+          <ul>
+            <li>
+              Run your app. You should now see the "Gizmos, Inc." navigation bar
+              at the top of your pages.
+            </li>
+            <li>
+              Click the "Home" and "About Us" links in the navbar to test
+              navigation.
+            </li>
+          </ul>
+        </li>
+      </ol>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Step 3: Highlighting the Active Page with <code>NavLink</code></h2>
+      <p>
+        While <code>Link</code> is great for navigation, it doesn't inherently
+        tell the user which page they are currently on. For navigation bars,
+        React Router provides the <code>NavLink</code> component, which is
+        specially designed for this!
+      </p>
+
+      <p>
+        <code>NavLink</code> is just like <code>Link</code>, but it
+        automatically adds an active CSS class to the rendered
+        <code>&lt;a&gt;</code> element when its to prop matches the current URL.
+        This allows you to style the active link differently (e.g., make it a
+        brighter color, bold it, etc.).
+      </p>
+
+      <ol>
+        <li>
+          <strong
+            >Replace <code>Link</code> with <code>NavLink</code> in
+            <code>Nav.jsx</code>:</strong
+          >
+          <pre><code>// src/components/Nav.jsx (updated)
+import { NavLink } from 'react-router'; // NEW: Import NavLink
+
+function Nav() {
+  return (
+    &lt;div className=&quot;container&quot;&gt;
+      &lt;nav&gt;
+        &lt;ul&gt;
+          &lt;li&gt;
+            &lt;strong&gt;Gizmos, Inc.&lt;/strong&gt;
+          &lt;/li&gt;
+        &lt;/ul&gt;
+        &lt;ul&gt;
+          &lt;li&gt;
+            {/* Use NavLink instead of Link */}
+            &lt;NavLink to=&quot;/&quot; end&gt; {/* NEW: Add the &apos;end&apos; prop for the root route */}
+              Home
+            &lt;/NavLink&gt;
+          &lt;/li&gt;
+          &lt;li&gt;
+            &lt;NavLink to=&quot;/about&quot;&gt;About Us&lt;/NavLink&gt;
+          &lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/nav&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default Nav;</code></pre>
+        </li>
+        <li>
+          <strong>Understanding the <code>end</code> Prop:</strong>
+
+          <ul>
+            <li>
+              The <code>end</code> prop on a <code>NavLink</code> tells React
+              Router to match the path <em>exactly</em> (or "end" there).
+            </li>
+            <li>
+              For the root path (<code>/</code>), if you don't use
+              <code>end</code>, the "Home" link would <em>always</em> be active
+              because <code>/</code> matches the beginning of
+              <em>every</em> other path (e.g., <code>/about</code> "starts with"
+              <code>/</code>). Using <code>end</code> ensures "Home" is active
+              only when the URL is precisely <code>/</code>.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Test the Edited Navigation:</strong>
+
+          <ul>
+            <li>Run your app and click between "Home" and "About Us".</li>
+            <li>
+              If you are using Pico CSS: You should immediately see the active
+              link appear in a brighter color in your navbar, as Pico CSS has
+              built-in styles for the <code>.active</code> class.
+            </li>
+            <li>
+              If you are not using Pico CSS: You won't see a visual change yet.
+              However, open your browser's DevTools (right-click -> Inspect, or
+              <kbd>F12</kbd>). Inspect the HTML for your navigation links. As
+              you click between "Home" and "About Us", you should see the
+              <code>active</code> class being added to and removed from the
+              <code>&lt;a&gt;</code> tag inside each
+              <code>NavLink</code> component. You can then add your own CSS
+              rules for <code>.active</code> to style it!
+            </li>
+          </ul>
+        </li>
+      </ol>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Your Turn:</h2>
+
+      <ul>
+        <li>
+          Implement the <code>Link</code> components on your
+          <code>HomePage</code> and <code>AboutPage</code>. Test them.
+        </li>
+        <li>
+          Create the <code>Nav.jsx</code> component and integrate it into
+          <code>App.jsx</code>. Test the centralized navigation.
+        </li>
+        <li>
+          Replace <code>Link</code> with <code>NavLink</code> in your
+          <code>Nav.jsx</code> component, remembering the <code>end</code> prop
+          for the home route. Test its active styling.
+        </li>
+        <li>
+          (Optional) If not using Pico CSS, add your own CSS rule to style the
+          <code>.active</code> class for your navigation links.
+        </li>
+      </ul>
+      <p>
+        You now have a fully functional and visually intuitive navigation system
+        for your React application!
+      </p>
+    </div>
+  </body>
+</html>

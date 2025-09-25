@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Global State Management: Context API with useReducer</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Global State Management: Context API with useReducer</h1>
+      <p>
+        <strong>Goal</strong>: Understand how to effectively combine the Context
+        API with the <code>useReducer</code> hook to build a robust and scalable
+        solution for managing complex global application state, avoiding prop
+        drilling for both state and actions.
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Introduction: The Power Couple for Global State</h2>
+      <p>
+        You've learned that the Context API solves "prop drilling" for global
+        values, and <code>useReducer</code> helps manage complex state logic
+        within a single component. When you combine them, you get a powerful
+        pattern for handling more intricate global state in your applications.
+      </p>
+
+      <p>This combination allows:</p>
+
+      <ul>
+        <li>
+          <code>useReducer</code> to centralize and manage all the complex state
+          update logic (including actions with <code>payload</code>s).
+        </li>
+        <li>
+          Context to efficiently provide the current <code>state</code> and the
+          <code>dispatch</code>
+          function to any component in the tree, no matter how deep, without
+          explicit prop passing.
+        </li>
+      </ul>
+      <p>
+        Let's build an <strong>Advanced Theme Manager</strong> where we can
+        control not just light/dark mode, but also a primary color and font size
+        globally.
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h3>Step 1: Define Your Complex Theme State and Reducer</h3>
+      <p>
+        First, we'll define the shape of our global theme state and the
+        <code>reducer</code> function that will handle all its possible
+        transitions. This <code>reducer</code> will manage an object with
+        multiple properties and respond to actions, some of which will carry a
+        <code>payload</code>.
+      </p>
+
+      <ol>
+        <li>
+          <strong>Define <code>initialThemeState</code>:</strong>
+          <p>
+            This object will represent the initial state of our global theme.
+          </p>
+          <pre><code>// src/reducers/themeReducer.js (or just above your ThemeProvider component)
+const initialThemeState = {
+  mode: 'light',         // 'light' or 'dark'
+  primaryColor: 'blue',  // e.g., 'red', 'green', 'blue', 'purple'
+  fontSize: 'medium'     // 'small', 'medium', 'large'
+};</code></pre>
+        </li>
+        <li>
+          <strong>Define <code>themeReducer</code> Function:</strong>
+          <p>
+            This reducer will dictate how the
+            <code>initialThemeState</code> changes in response to dispatched
+            actions.
+          </p>
+          <pre><code>// src/reducers/themeReducer.js (continued)
+const themeReducer = (state, action) => {
+  switch (action.type) {
+    case 'TOGGLE_MODE':
+      // Simple toggle, no payload needed here
+      return { ...state, mode: state.mode === 'light' ? 'dark' : 'light' };
+    case 'SET_PRIMARY_COLOR':
+      // Uses payload: action.payload will be the new color string
+      return { ...state, primaryColor: action.payload };
+    case 'SET_FONT_SIZE':
+      // Uses payload: action.payload will be the new font size string
+      return { ...state, fontSize: action.payload };
+    default:
+      // Always throw an error for unknown action types
+      throw new Error(`Unsupported action type: ${action.type}`);
+  }
+};</code></pre>
+        </li>
+      </ol>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h3>Step 2: Create Contexts and the ThemeProvider Component</h3>
+      <p>
+        To combine Context and <code>useReducer</code>, we'll create a dedicated
+        <code>ThemeProvider</code> component. This component will:
+      </p>
+
+      <ul>
+        <li>Encapsulate the <code>useReducer</code> hook.</li>
+        <li>
+          Create and provide the global <code>state</code> via one Context.
+        </li>
+        <li>
+          Create and provide the <code>dispatch</code> function via another
+          Context. (This is a common pattern to optimize performance, so
+          components that only dispatch actions don't re-render when the state
+          changes).
+        </li>
+      </ul>
+      <ol>
+        <li>
+          <strong>Create Contexts:</strong>
+          <pre><code>// src/contexts/ThemeContexts.jsx (or in src/contexts/index.js)
+import { createContext } from 'react';
+
+// Create two separate Contexts: one for state, one for dispatch
+export const ThemeStateContext = createContext(null); // Initial state value (null or default)
+export const ThemeDispatchContext = createContext(null); // Initial dispatch function (null)</code></pre>
+        </li>
+        <li>
+          <strong>Create <code>ThemeProvider</code> Component:</strong>
+          <p>This component will render the Providers.</p>
+          <pre><code>// src/contexts/ThemeProvider.jsx
+import { useReducer } from 'react';
+import { ThemeStateContext, ThemeDispatchContext } from './ThemeContexts'; // Import the contexts
+// (Include themeReducer and initialThemeState here, or import them from src/reducers/themeReducer.js)
+
+function ThemeProvider({ children }) {
+  const [state, dispatch] = useReducer(themeReducer, initialThemeState); // Use useReducer here
+
+  return (
+    // Provide the state and dispatch to the respective contexts
+    &lt;ThemeStateContext.Provider value={state}&gt;
+      &lt;ThemeDispatchContext.Provider value={dispatch}&gt;
+        {children} {/* Render children that consume context */}
+      &lt;/ThemeDispatchContext.Provider&gt;
+    &lt;/ThemeStateContext.Provider&gt;
+  );
+}
+export default ThemeProvider;</code></pre>
+        </li>
+      </ol>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h3>Step 3: Integrate into <code>App.jsx</code></h3>
+      <p>
+        Now, let's wrap our main application with the
+        <code>ThemeProvider</code> to make the global theme state available
+        everywhere.
+      </p>
+      <pre><code>// src/App.jsx
+import ThemeProvider from './contexts/ThemeProvider'; // Import our new ThemeProvider
+
+// Placeholder components (will create them next)
+function ThemeDisplay() { return &lt;p&gt;Theme Display Placeholder&lt;/p&gt;; }
+function ThemeControls() { return &lt;p&gt;Theme Controls Placeholder&lt;/p&gt;; }
+
+function App() {
+  return (
+    &lt;ThemeProvider&gt; {/* Wrap the app with our ThemeProvider */}
+      &lt;div style={{ padding: &apos;20px&apos;, minHeight: &apos;100vh&apos;, border: &apos;1px solid gray&apos; }}&gt;
+        &lt;h1&gt;Global Theme Manager (Context + useReducer)&lt;/h1&gt;
+        &lt;ThemeDisplay /&gt;
+        &lt;ThemeControls /&gt;
+      &lt;/div&gt;
+    &lt;/ThemeProvider&gt;
+  );
+}
+export default App;</code></pre>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h3>Step 4: Create Consumer Components (Display and Controls)</h3>
+      <p>
+        Finally, we'll create components that consume the global theme state and
+        dispatch actions to change it.
+      </p>
+
+      <ol>
+        <li>
+          <strong
+            >Create <code>src/components/ThemeDisplay.jsx</code> (Consumes
+            State):</strong
+          >
+          <p>
+            This component will read the global theme state and apply it to its
+            own rendering.
+          </p>
+          <pre><code>// src/components/ThemeDisplay.jsx
+import { useContext } from 'react'; // Don't forget useContext!
+import { ThemeStateContext } from '../contexts/ThemeContexts'; // Import the state context
+
+function ThemeDisplay() {
+  const themeState = useContext(ThemeStateContext); // Get the current theme state from context
+
+  const displayStyle = {
+    background: themeState.mode === 'dark' ? '#444' : '#eee',
+    color: themeState.mode === 'dark' ? '#eee' : '#444',
+    fontSize:
+      themeState.fontSize === 'small'
+        ? '0.8em'
+        : themeState.fontSize === 'medium'
+        ? '1em'
+        : '1.2em',
+    padding: '15px',
+    borderRadius: '5px',
+    border: `2px solid ${themeState.primaryColor}`, // Apply primary color
+  };
+
+  return (
+    &lt;div style={displayStyle}&gt;
+      &lt;h2&gt;Current Theme Settings:&lt;/h2&gt;
+      &lt;p&gt;Mode: {themeState.mode}&lt;/p&gt;
+      &lt;p&gt;Primary Color: {themeState.primaryColor}&lt;/p&gt;
+      &lt;p&gt;Font Size: {themeState.fontSize}&lt;/p&gt; {/* Display font size */}
+    &lt;/div&gt;
+  );
+}
+export default ThemeDisplay;</code></pre>
+          <ul>
+            <li>
+              Note on <code>fontSize</code> Styling: The example above uses an
+              inline style for <code>fontSize</code> (e.g.,
+              <code>
+                fontSize: fontSize === &apos;small&apos; ? &apos;0.8em&apos; :
+                ... </code
+              >). While functional, using nested ternary operators like this can
+              become hard to read for complex logic. For styling like this, you
+              might also consider:
+              <ul>
+                <li>
+                  Mapping <code>fontSize</code> to a CSS class:
+                  <code>className={themeState.fontSize}</code> if you define
+                  classes like <code>.small-font</code>,
+                  <code>.medium-font</code>, etc.
+                </li>
+                <li>
+                  A helper function: A small function that takes
+                  <code>fontSize</code> and returns the appropriate pixel or em
+                  value.
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong
+            >Create <code>src/components/ThemeControls.jsx</code> (Consumes
+            Dispatch):</strong
+          >
+          <p>
+            This component will dispatch actions to change the global theme
+            state.
+          </p>
+          <pre><code>// src/components/ThemeControls.jsx
+import { useContext } from 'react'; // Don't forget useContext!
+import { ThemeDispatchContext } from '../contexts/ThemeContexts'; // Import the dispatch context
+
+function ThemeControls() {
+  const dispatch = useContext(ThemeDispatchContext); // Get the dispatch function from context
+
+  return (
+    &lt;div
+      style={{ marginTop: &apos;20px&apos;, padding: &apos;15px&apos;, border: &apos;1px dashed #ccc&apos; }}&gt;
+      &lt;h3&gt;Theme Controls:&lt;/h3&gt;
+      &lt;button
+        onClick={() =&gt; dispatch({ type: &apos;TOGGLE_MODE&apos; })}
+        style={{ margin: &apos;5px&apos; }}&gt;
+        Toggle Mode
+      &lt;/button&gt;
+      &lt;button
+        onClick={() =&gt; dispatch({ type: &apos;SET_PRIMARY_COLOR&apos;, payload: &apos;red&apos; })}
+        style={{ margin: &apos;5px&apos; }}&gt;
+        Set Primary: Red
+      &lt;/button&gt;
+      &lt;button
+        onClick={() =&gt;
+          dispatch({ type: &apos;SET_PRIMARY_COLOR&apos;, payload: &apos;green&apos; })
+        }
+        style={{ margin: &apos;5px&apos; }}&gt;
+        Set Primary: Green
+      &lt;/button&gt;
+      &lt;select
+        onChange={(e) =&gt;
+          dispatch({ type: &apos;SET_FONT_SIZE&apos;, payload: e.target.value })
+        }
+        value=&quot;medium&quot;
+        style={{ margin: &apos;5px&apos; }}&gt;
+        &lt;option value=&quot;small&quot;&gt;Small Font&lt;/option&gt;
+        &lt;option value=&quot;medium&quot;&gt;Medium Font&lt;/option&gt;
+        &lt;option value=&quot;large&quot;&gt;Large Font&lt;/option&gt;
+      &lt;/select&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default ThemeControls;
+</code></pre>
+        </li>
+      </ol>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Your Turn:</h2>
+
+      <ol>
+        <li>
+          Set up your project structure: Create
+          <code>src/reducers/themeReducer.js</code> (for reducer and initial
+          state), <code>src/contexts/ThemeContexts.jsx</code> (for Contexts),
+          and <code>src/components/ThemeProvider.jsx</code> (for Provider
+          component). Also, create
+          <code>src/components/ThemeDisplay.jsx</code> and
+          <code>src/components/ThemeControls.jsx</code>.
+        </li>
+        <li>
+          Implement the <code>themeReducer</code> and
+          <code>initialThemeState</code> in
+          <code>src/reducers/themeReducer.js</code>.
+        </li>
+        <li>
+          Implement <code>ThemeContexts.jsx</code> to create the two contexts
+          (<code>ThemeStateContext</code>, <code>ThemeDispatchContext</code>).
+        </li>
+        <li>
+          Implement <code>ThemeProvider.jsx</code> to use
+          <code>useReducer</code> and render the two Providers.
+        </li>
+        <li>Integrate <code>ThemeProvider</code> into <code>App.jsx</code>.</li>
+        <li>
+          Implement <code>ThemeDisplay.jsx</code> to consume
+          <code>ThemeStateContext</code> and display the current theme settings.
+        </li>
+        <li>
+          Implement <code>ThemeControls.jsx</code> to consume
+          <code>ThemeDispatchContext</code> and dispatch actions to change the
+          theme.
+        </li>
+        <li>
+          Run your app (<code>npm run dev</code>) and interact with the
+          controls. Observe how changes propagate globally!
+        </li>
+        <li>
+          Use React DevTools: Inspect <code>ThemeProvider</code> to see the
+          <code>useReducer</code> hook. Select <code>ThemeDisplay</code> and
+          <code>ThemeControls</code> to see how they consume context values
+          (state for display, dispatch for controls) without direct props.
+        </li>
+      </ol>
+      <p>
+        You've now built a powerful global state management solution using the
+        Context API and <code>useReducer</code>! This pattern is a robust choice
+        for managing complex state in your React applications.
+      </p>
+    </div>
+  </body>
+</html>

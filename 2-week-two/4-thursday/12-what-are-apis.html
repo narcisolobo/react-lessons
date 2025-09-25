@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>What Are APIs?</title>
+    <link rel="stylesheet" href="../../../css/pico.amber.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>What Are APIs?</h1>
+      <p>
+        Goal: Understand what Application Programming Interfaces (APIs) are and
+        why they are essential for modern web applications, and learn about
+        common API architectures like RESTful APIs.
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Introduction: Connecting Your Apps to the World</h2>
+      <p>
+        So far, all the data in your React applications (like your Moviedex or
+        Todo List) has lived directly within your JavaScript files. But what if
+        you want to display the current weather, pull in a list of products from
+        an online store, or show real-time stock prices? Your app needs a way to
+        "talk" to other services and databases across the internet.
+      </p>
+
+      <p>This is where <strong>APIs</strong> come in!</p>
+
+      <h3>What are APIs? (Application Programming Interfaces)</h3>
+      <p>
+        An API (Application Programming Interface) is essentially a set of rules
+        and protocols that allows different software applications to communicate
+        with each other. Think of it like this:
+      </p>
+
+      <ul>
+        <li>
+          <strong>You (the Client App)</strong> are a customer at a restaurant.
+        </li>
+        <li>
+          <strong>The Waiter (the API)</strong> is the intermediary. You tell
+          the waiter what you want (e.g., "I'd like the 'Chicken Adobo'
+          recipe"). The waiter then takes your request to the kitchen.
+        </li>
+        <li>
+          <strong>The Kitchen (the Server/Database)</strong> prepares your
+          order.
+        </li>
+        <li>The waiter then brings your order back to you.</li>
+      </ul>
+      <p>In web development:</p>
+
+      <ul>
+        <li>
+          Your React application (the <strong>client</strong>) sends a request
+          to an API.
+        </li>
+        <li>
+          The API acts as the messenger to a server (which might be connected to
+          a database).
+        </li>
+        <li>
+          The server processes the <strong>request</strong> and sends back a
+          response containing the data you asked for (or an error message).
+        </li>
+      </ul>
+      <p>
+        This client-server communication model, facilitated by APIs, is the
+        backbone of almost every dynamic web application you interact with
+        daily.
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h3>Common API Architectures</h3>
+      <p>
+        There are different ways APIs can be structured. For web development,
+        two architectures are particularly common:
+      </p>
+
+      <ol>
+        <li>
+          <strong
+            >RESTful APIs (Representational State Transfer) - Our Focus:</strong
+          >
+
+          <ul>
+            <li>
+              <strong>Concept:</strong> REST is an architectural style for
+              designing networked applications. RESTful APIs are stateless (each
+              request from client to server contains all information needed to
+              understand the request), and treat data as "resources" that can be
+              accessed and manipulated using standard HTTP methods.
+            </li>
+            <li>
+              <strong>Resources:</strong> Data is organized into logical
+              resources, identified by unique URLs (e.g., <code>/users</code>,
+              <code>/products/123</code>, <code>/posts</code>).
+            </li>
+            <li>
+              <strong>HTTP Methods:</strong> You interact with these resources
+              using standard HTTP verbs:
+              <ul>
+                <li>
+                  <code>GET</code>: Retrieve data (e.g., get all users, get a
+                  specific product).
+                </li>
+                <li>
+                  <code>POST</code>: Create new data (e.g., add a new user).
+                </li>
+                <li>
+                  <code>PUT/PATCH</code>: Update existing data (e.g., update a
+                  user's profile).
+                </li>
+                <li>
+                  <code>DELETE</code>: Remove data (e.g., delete a product).
+                </li>
+              </ul>
+            </li>
+            <li>
+              <strong>Why it's popular:</strong> RESTful APIs are widely used
+              because they are simple, flexible, and leverage existing web
+              standards (HTTP). This series will primarily focus on interacting
+              with RESTful APIs.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>GraphQL:</strong>
+
+          <ul>
+            <li>
+              <strong>Concept:</strong> GraphQL is a query language for your
+              API, and a server-side runtime for executing queries by using a
+              type system you define for your data.
+            </li>
+            <li>
+              <strong>Key difference from REST:</strong> With REST, you
+              typically hit different endpoints to get different sets of data.
+              With GraphQL, you send a single query to a single endpoint, asking
+              for exactly the data you need in one go.
+            </li>
+            <li>
+              <strong>Benefit:</strong> Clients can request precisely the data
+              they need, avoiding over-fetching (getting too much data) or
+              under-fetching (not getting enough and needing multiple requests).
+            </li>
+            <li>
+              <strong>Our Context:</strong> While GraphQL is gaining popularity,
+              RESTful APIs are still the most common you'll encounter for basic
+              data fetching, so we'll focus there.
+            </li>
+          </ul>
+        </li>
+      </ol>
+      <hr style="border-top: 1px solid darkgray" />
+      <p><strong>Your Turn:</strong></p>
+      <ul>
+        <li>
+          Take some time to absorb what APIs are and the concept of
+          client-server communication.
+        </li>
+        <li>
+          Be ready to explore how data is formatted in API responses in the next
+          lesson!
+        </li>
+      </ul>
+      <h2>Further Reading:</h2>
+      <ul>
+        <li>
+          <strong>MDN Web Docs (Mozilla Developer Network):</strong>
+          <ul>
+            <li>
+              <a
+                href="https://developer.mozilla.org/en-US/docs/Web/API/What_is_an_API"
+                >What is an API?</a
+              >: A great starting point for understanding the core concept of
+              APIs.
+            </li>
+            <li>
+              <a
+                href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON"
+                >Introduction to JSON</a
+              >: Explains JSON structure and usage.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>W3Schools:</strong>
+
+          <ul>
+            <li>
+              <a href="https://www.w3schools.com/whatis/whatis_api.asp"
+                >API Tutorial</a
+              >: Simple, straightforward introduction to APIs.
+            </li>
+
+            <li>
+              <a href="https://www.w3schools.com/js/js_json_intro.asp"
+                >JSON Tutorial</a
+              >: A quick and easy guide to JSON syntax.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Red Hat:</strong>
+
+          <ul>
+            <li>
+              <a href="https://www.redhat.com/en/topics/api/what-is-a-rest-api"
+                >What is a REST API?</a
+              >: Provides a good conceptual overview of REST principles.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Auth0:</strong>
+          <ul>
+            <li>
+              <a
+                href="https://auth0.com/docs/get-started/apis/api-authentication-authorization-flow/what-is-graphql"
+                >What is GraphQL?</a
+              >: A brief and clear explanation of GraphQL.
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </body>
+</html>

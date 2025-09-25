@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Arrow Functions</title>
+  </head>
+  <body>
+    <h1>➡️ Arrow Functions</h1>
+    <p>
+      <strong>Goal:</strong> Learn how to convert traditional functions into
+      arrow functions and understand where and how to use them effectively in
+      modern JavaScript and frameworks like React.
+    </p>
+
+    <h2>📚 Introduction</h2>
+    <p>
+      In previous lessons, you've likely encountered traditional function
+      declarations and expressions. As JavaScript evolved with ES6, arrow
+      functions were introduced to offer a more concise syntax for writing
+      functions. This lesson explores how arrow functions work, their syntax
+      variations, and when not to use them.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>📘 Traditional Function Declaration</h2>
+    <p>
+      Up to now, you've been creating functions using the function declaration
+      syntax:
+    </p>
+
+    <pre><code>function add1(num) &#123;
+  return num + 1;
+&#125;</code></pre>
+
+    <p>
+      In JavaScript, functions are first-class citizens. This means that
+      functions can be:
+    </p>
+    <ul>
+      <li>Assigned to variables</li>
+      <li>Passed as arguments to other functions</li>
+      <li>Returned from functions</li>
+    </ul>
+
+    <p>
+      Let's rewrite the function declaration above into a function expression:
+    </p>
+
+    <pre><code>const add1 = function(num) &#123;
+  return num + 1;
+&#125;;</code></pre>
+
+    <p>
+      This is slightly more robust than the declaration style. Using
+      <code>const</code> prevents reassignment and reduces issues with hoisting.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>⚡ Converting to an Arrow Function</h2>
+    <p>
+      <strong>Note:</strong> Each step below is a valid arrow function — we're
+      just simplifying it.
+    </p>
+
+    <ol>
+      <li>Remove the <code>function</code> keyword and add an arrow:</li>
+      <pre><code>const add1 = (num) => &#123;
+  return num + 1;
+&#125;;</code></pre>
+
+      <li>
+        <strong>✨ Implicit return:</strong> If the body is one line, you can
+        remove the braces and the <code>return</code> keyword:
+      </li>
+      <pre><code>const add1 = (num) => num + 1;</code></pre>
+
+      <li>If there's only one parameter, you can remove the parentheses:</li>
+      <pre><code>const add1 = num => num + 1;</code></pre>
+    </ol>
+
+    <p>
+      This is called <strong>syntactic sugar</strong> — a cleaner, more concise
+      way of writing something we already know how to do.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>📝 Rules and Examples</h2>
+    <ul>
+      <li>
+        <strong>Multiple lines?</strong> Use braces and <code>return</code>:
+      </li>
+      <pre><code>const add1 = num => &#123;
+  num += 1;
+  return num;
+&#125;;</code></pre>
+
+      <li><strong>One parameter?</strong> Parentheses are optional:</li>
+      <pre><code>const add1 = num => num + 1;
+// or
+const add1 = (num) => num + 1;</code></pre>
+
+      <li>
+        <strong>Zero or multiple parameters?</strong> Parentheses are required:
+      </li>
+      <pre><code>const add = (num1, num2) => num1 + num2;
+const theAnswer = () => 42;</code></pre>
+    </ul>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🚨 Watch Out: Arrow Functions and <code>this</code></h2>
+    <p>
+      Arrow functions do <strong>not</strong> have their own <code>this</code>.
+      This makes them unsuitable for use as object methods in many cases.
+    </p>
+
+    <pre><code>const dekku = &#123;
+  realName: "Izuku Midoriya",
+  display: () => console.log(this.realName)
+&#125;;
+
+dekku.display(); // undefined</code></pre>
+
+    <p>
+      In this case, <code>this</code> does not refer to <code>dekku</code>. Use
+      a regular function expression for object methods instead.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>⚛️ In React</h2>
+    <p>You'll often use arrow functions in React for event handlers:</p>
+    <pre><code>const handleClick = () => &#123;
+  console.log("Button clicked!");
+&#125;;</code></pre>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🎯 BONUS: Arrow Function Returning a Function</h2>
+    <pre><code>const makeMultiplier = (factor) => (number) => number * factor;
+
+const double = makeMultiplier(2);
+console.log(double(5)); // 10</code></pre>
+
+    <p>
+      This is a compact example of a <strong>higher-order function</strong>.
+    </p>
+
+    <hr style="border-top: 1px solid darkgray" />
+
+    <h2>🔁 Recap</h2>
+    <p>
+      Arrow functions are a modern, concise alternative to traditional function
+      expressions. They simplify syntax, especially for short functions, but
+      have limitations—especially around <code>this</code>. You should now
+      understand how to convert existing functions into arrow functions and know
+      when to use or avoid them.
+    </p>
+
+    <h2>🧪 Your Turn</h2>
+    <ul>
+      <li>Rewrite the following function as an arrow function:</li>
+      <pre><code>function multiply(x, y) &#123;
+  return x * y;
+&#125;</code></pre>
+
+      <li>
+        Write an arrow function called <code>sayHello</code> that takes no
+        parameters and logs "Hello!".
+      </li>
+
+      <li>
+        Write a multi-line arrow function that squares a number, then adds 10.
+      </li>
+    </ul>
+
+    <h2>📚 Optional Further Reading</h2>
+    <ul>
+      <li>
+        <a
+          href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions"
+          target="_blank"
+          >MDN: Arrow Functions</a
+        >
+      </li>
+      <li>
+        <a
+          href="https://exploringjs.com/es6/ch_arrow-functions.html"
+          target="_blank"
+          >Exploring JS: Arrow Functions</a
+        >
+      </li>
+    </ul>
+  </body>
+</html>

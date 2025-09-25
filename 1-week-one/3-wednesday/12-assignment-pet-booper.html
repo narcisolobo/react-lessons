@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Assignment: Pet Booper</title>
+</head>
+<body>
+  <h1>🐾 Assignment: Pet Booper</h1>
+  <p><strong>Goal: </strong>Create a reusable <code>PetCard</code> component that combines <strong>props</strong> and <strong>state</strong> to display and interact with different pets.</p>
+
+  <h2>📘 Intro</h2>
+  <p>In this assignment, you'll apply what you've learned about <code>props</code> and <code>useState</code> to build a dynamic component. You'll use props to customize each pet and state to track how many times a pet has been “booped.” This is a great step toward building interactive, reusable UI components.</p>
+
+  <h2>🧱 Component Requirements</h2>
+  <p>Create a <code>PetCard</code> component that:</p>
+  <ul>
+    <li>Accepts the following <strong>props</strong>:
+      <ul>
+        <li><code>name</code> – The name of the pet</li>
+        <li><code>type</code> – e.g. "dog", "cat", "capybara"</li>
+        <li><code>description</code> – A short sentence about the pet</li>
+        <li><code>initialBoops</code> – A number representing how many times the pet has already been booped</li>
+        <li><code>image</code> – A string representing the path to an image (see below)</li>
+      </ul>
+    </li>
+    <li>Displays the pet’s name, type, description, and image</li>
+    <li>Shows the current number of boops</li>
+    <li>Includes a <strong>“Boop!”</strong> button that increases the boop count using <code>useState</code></li>
+  </ul>
+
+  <h2>📸 Images</h2>
+  <p>Download a pet image from one of the following royalty-free sources:</p>
+  <ul>
+    <li><a href="https://unsplash.com/s/photos/pet" target="_blank">Unsplash</a></li>
+    <li><a href="https://www.pexels.com/search/pet/" target="_blank">Pexels</a></li>
+    <li><a href="https://pixabay.com/images/search/pets/" target="_blank">Pixabay</a></li>
+  </ul>
+  <p>Place the image in your project’s <code>public/</code> folder.</p>
+  <p>Then pass the image path as a prop like this:</p>
+  <pre><code>&lt;PetCard
+  name="Bubbles"
+  type="dog"
+  description="Loves long walks and peanut butter."
+  initialBoops=&#123;3&#125;
+  image="/bubbles.jpg"
+/&gt;</code></pre>
+
+  <p>In your component, display the image using the <code>src</code> prop:</p>
+  <pre><code>&lt;img src=&#123;image&#125; alt=&#123;name&#125; /&gt;</code></pre>
+
+  <h2>💪 Optional Challenges</h2>
+  <ul>
+    <li>💅 Style the component using CSS Modules or inline styles</li>
+    <li>📈 Add a prop to control how many boops each click is worth (e.g. <code>boopIncrement</code>)</li>
+    <li>💬 Display a message after 10 boops (e.g. “This pet is extremely booped!”)</li>
+  </ul>
+
+  <h2>🔁 Recap</h2>
+  <ul>
+    <li>Receiving props</li>
+    <li>Using <code>useState</code></li>
+    <li>Rendering dynamic content</li>
+    <li>Updating state in response to events</li>
+  </ul>
+
+  <h2>🧪 Your Turn</h2>
+  <p>Complete everything on the checklist!</p>
+  <h2>✅ Submission Checklist</h2>
+  <ul>
+    <li>[ ] <code>PetCard</code> component accepts and uses all props</li>
+    <li>[ ] Uses <code>useState</code> to track boops</li>
+    <li>[ ] Clicking “Boop!” updates the count</li>
+    <li>[ ] Image displays correctly from <code>public/</code> directory</li>
+    <li>[ ] No prop or state values are hard-coded inside the component</li>
+  </ul>
+
+  <h2>📚 Further Reading</h2>
+  <ul>
+    <li><a href="https://react.dev/learn/passing-props-to-a-component" target="_blank">React Docs – Passing Props to a Component</a></li>
+    <li><a href="https://react.dev/reference/react/useState" target="_blank">React Docs – useState</a></li>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img" target="_blank">MDN – &lt;img&gt; element</a></li>
+  </ul>
+</body>
+</html>

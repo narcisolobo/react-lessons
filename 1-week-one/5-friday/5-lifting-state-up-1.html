@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Interacting Upwards: Lifting State Up (Part 1 - Updating Data)
+    </title>
+    <link rel="stylesheet" href="../../css/pico.amber.min.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>
+        Lesson 4: Interacting Upwards: Lifting State Up (Part 1 - Updating Data)
+      </h1>
+      <p>
+        <strong>Goal: </strong>Learn the fundamental "Lifting State Up" pattern
+        to allow a child component to communicate changes back to its parent
+        component, specifically for updating data within a list.
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Intro</h2>
+      <p>
+        In the previous lessons, you learned how data flows from parent to child
+        in React using props. But what happens when a child component needs to
+        initiate a change in the parent? In this lesson, we’ll tackle that
+        question using the “Lifting State Up” pattern—a key technique for
+        enabling two-way interaction while preserving React's one-way data flow.
+      </p>
+
+      <h2>The Problem: When a Child Needs to Affect Parent Data</h2>
+      <p>
+        So far, data in our React apps has flowed beautifully downwards: from
+        parent to child via props. Our <code>PokemonList</code> holds the
+        <code>pokemonData</code>, and it passes individual
+        <code>pokemon</code> objects down to <code>PokemonCard</code> for
+        display.
+      </p>
+
+      <p>
+        But what if we want to add an interactive element inside our
+        <code>PokemonCard</code>? For example, a button that, when clicked,
+        marks that specific Pokemon as "caught" or "uncaught." The
+        <code>caught</code> status for all Pokemon is part of the
+        <code>pokemonData</code> array, which is currently managed (or just
+        imported) by the <code>PokemonList</code> parent component.
+      </p>
+
+      <p>
+        <strong>The Challenge</strong>: A child component
+        (<code>PokemonCard</code>) should not directly modify the data or state
+        that belongs to its parent (<code>PokemonList</code>). This breaks
+        React's core principle of unidirectional data flow, making your app
+        harder to understand and debug.
+      </p>
+
+      <p>
+        How can a child component tell its parent, "Hey, something happened!
+        Please update your data for this specific item!"?
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>The Solution: Pass a Callback Function as a Prop</h2>
+      <p>
+        The answer is simple, yet powerful:
+        <strong>
+          Pass a function (a "callback") from the parent to the child as a
+          prop.</strong
+        >
+      </p>
+
+      <p>Here's how this pattern works:</p>
+
+      <ol>
+        <li>
+          <strong>Parent Defines a Function</strong>: The parent component
+          (<code>PokemonList</code>) defines a function that knows how to update
+          its own state (e.g., <code>handleMarkAsCaught</code>). This function
+          will take arguments, like the id of the item to be updated.
+        </li>
+        <li>
+          <strong>Parent Passes Function as a Prop</strong>: The parent passes
+          this function down to the child component (<code>PokemonCard</code>)
+          as a prop (e.g., <code>onMarkAsCaught={handleMarkAsCaught}</code>).
+        </li>
+        <li>
+          <strong>Child Calls the Function</strong>: When an event occurs in the
+          child (e.g., a button is clicked), the child calls the function it
+          received via props. It typically passes back any necessary data (like
+          the id of the Pokemon to be updated).
+        </li>
+        <li>
+          <strong>Parent Updates Its State</strong>: The function (which runs in
+          the parent's context) then uses the data passed from the child to
+          update the parent's state immutably. React re-renders, and the changes
+          flow back down as new props, updating the UI.
+        </li>
+      </ol>
+      <p>This creates a clear "data down, events up" communication channel.</p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Visualizing Data Flow</h2>
+      <img
+        src="./images/lifting-state-up.png"
+        alt="Lifting State Up"
+        width="642"
+        height="445"
+        style="display: block; border-radius: 10px" />
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Practical Example: Marking a Pokemon as Caught</h2>
+      <p>
+        Let's implement this by adding a "Mark as Caught" button to each
+        <code>PokemonCard</code>.
+      </p>
+
+      <p>
+        <strong>First, a Crucial Step</strong>: Right now,
+        <code>pokemonData</code> is just an imported array, not state. To be
+        able to update the list, <code>PokemonList</code> needs to manage the
+        <code>pokemonData</code> as its own state.
+      </p>
+
+      <ol>
+        <li>
+          <strong>
+            Make <code>pokemonData</code> into State in
+            <code>PokemonList.jsx</code> </strong
+          >:
+          <pre><code>// src/PokemonList.jsx
+import { useState } from "react"; // Don't forget useState!
+import { pokemonData as initialPokemonData } from "./pokemonData"; // Renaming to clearly separate initial data from state
+import PokemonCard from "./PokemonCard";
+
+function PokemonList() {
+  // 1. Manage the list of Pokemon as state
+  const [pokemonList, setPokemonList] = useState(initialPokemonData);
+
+  // ... rest of your component (e.g., showOnlyCaught state and filter logic) ...
+  // Adjust 'displayedPokemon' to use 'pokemonList' instead of 'pokemonData'
+  const displayedPokemon = showOnlyCaught
+    ? pokemonList.filter((pokemon) => pokemon.caught === true)
+    : pokemonList;
+
+  return (
+    &lt;div&gt;
+      {/* ... filter button ... */}
+      &lt;div className=&quot;pokemon-grid&quot;&gt;
+        {displayedPokemon.map((pokemon) =&gt; (
+          &lt;PokemonCard
+            key={pokemon.id}
+            pokemon={pokemon}
+            // We&apos;ll pass the handleMarkAsCaught function here soon!
+          /&gt;
+        ))}
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default PokemonList;
+</code></pre>
+        </li>
+        <li>
+          <strong
+            >Define the Callback Function in
+            <code>PokemonList.jsx</code> (Parent):</strong
+          >
+          <p>
+            This function will be responsible for finding the correct Pokemon by
+            its <code>id</code> and toggling its <code>caught</code> status.
+            Remember to update state <strong>immutably</strong> (create a new
+            array/object, don't directly modify the existing one).
+          </p>
+          <pre><code>// Inside PokemonList.jsx, after your useState declarations:
+const handleMarkAsCaught = (idToMark) => {
+  setPokemonList((prevList) => {
+    // Create a new array where the matching Pokemon has its 'caught' status toggled
+    return prevList.map(
+      (pokemon) =>
+        pokemon.id === idToMark
+          ? { ...pokemon, caught: !pokemon.caught } // Create new object with toggled 'caught'
+          : pokemon // Keep other pokemon as they are
+    );
+  });
+};
+</code></pre>
+        </li>
+        <li>
+          <strong
+            >Pass the Function as a Prop to <code>PokemonCard</code>:</strong
+          >
+          <p>
+            Now, when you <code>map()</code> over <code>pokemonList</code> in
+            <code>PokemonList.jsx</code>, pass this new function down to each
+            <code>PokemonCard</code>.
+          </p>
+          <pre><code>// Inside PokemonList.jsx's return statement, when mapping:
+// ...
+&lt;PokemonCard
+  key={pokemon.id}
+  pokemon={pokemon}
+  onMarkAsCaught={handleMarkAsCaught} // Pass the function down!
+/&gt;
+// ...</code></pre>
+        </li>
+        <li>
+          <strong
+            >Receive and Call the Function in
+            <code>PokemonCard.jsx</code> (Child):</strong
+          >
+          <p>
+            In your <code>PokemonCard</code> component, you'll receive
+            <code>onMarkAsCaught</code> as a prop. Add a button that, when
+            clicked, calls this function and passes the
+            <code>pokemon.id</code> back up.
+          </p>
+          <pre><code>// src/PokemonCard.jsx (updated)
+
+// Receive the new onMarkAsCaught prop
+function PokemonCard({ pokemon, onMarkAsCaught }) {
+  return (
+    &lt;div
+      className=&quot;pokemon-card&quot;
+      style={{
+        border: &quot;1px solid #ccc&quot;,
+        padding: &quot;10px&quot;,
+        margin: &quot;10px&quot;,
+        borderRadius: &quot;8px&quot;,
+      }}&gt;
+      &lt;h3&gt;
+        {pokemon.name} - #{pokemon.id}
+      &lt;/h3&gt;
+      &lt;p&gt;Type(s): {pokemon.types.join(&quot;, &quot;)}&lt;/p&gt;
+      &lt;p&gt;Status: {pokemon.caught ? &quot;Caught!&quot; : &quot;Not Caught&quot;}&lt;/p&gt;
+      {!pokemon.caught &amp;&amp; ( // Conditionally show button if not caught
+        &lt;button
+          onClick={() =&gt; onMarkAsCaught(pokemon.id)} // Call the parent&apos;s function
+          style={{ padding: &quot;8px&quot;, cursor: &quot;pointer&quot; }}&gt;
+          Mark as Caught
+        &lt;/button&gt;
+      )}
+    &lt;/div&gt;
+  );
+}
+
+export default PokemonCard;
+</code></pre>
+          <ul>
+            <li>
+              <strong>Note on <code>onClick</code></strong
+              >: We use an arrow function
+              <code>() => onMarkAsCaught(pokemon.id)</code> so that the
+              <code>onMarkAsCaught</code> function is called only when the
+              button is clicked, not immediately when the component renders.
+            </li>
+          </ul>
+        </li>
+      </ol>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Recap</h2>
+      <p>
+        We solved the problem of upward communication by using the "Lifting
+        State Up" pattern. A parent provides a state-modifying function to the
+        child, which calls it during user interaction. This keeps state
+        management centralized and ensures React's unidirectional data flow
+        remains intact.
+      </p>
+
+      <h2>Your Turn</h2>
+
+      <ul>
+        <li>
+          Modify your <code>PokemonList.jsx</code> to manage
+          <code>pokemonData</code> as state.
+        </li>
+        <li>
+          Implement the <code>handleMarkAsCaught</code> function in
+          <code>PokemonList.jsx</code>.
+        </li>
+        <li>Pass this function down as a prop to <code>PokemonCard</code>.</li>
+        <li>
+          Update <code>PokemonCard.jsx</code> to receive the prop and add a
+          "Mark as Caught" button that calls this function.
+        </li>
+        <li>
+          Run your app! Click the "Mark as Caught" buttons and observe how the
+          status updates in the UI (and in React DevTools, where you can see the
+          parent's state changing!).
+        </li>
+      </ul>
+      <p>
+        This is a fundamental pattern for making your React applications truly
+        interactive and will be used constantly.
+      </p>
+
+      <h2>Optional Further Reading</h2>
+      <ul>
+        <li>
+          <a
+            href="https://reactjs.org/docs/lifting-state-up.html"
+            target="_blank"
+            rel="noopener"
+            >React Docs: Lifting State Up</a
+          >
+        </li>
+        <li>
+          <a
+            href="https://react.dev/learn/passing-data-deeply-with-context"
+            target="_blank"
+            rel="noopener"
+            >React Docs: Passing Data with Context (advanced)</a
+          >
+        </li>
+        <li>
+          <a
+            href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions"
+            target="_blank"
+            rel="noopener"
+            >MDN: Arrow Functions</a
+          >
+        </li>
+        <li>
+          <a
+            href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map"
+            target="_blank"
+            rel="noopener"
+            >MDN: Array.prototype.map()</a
+          >
+        </li>
+      </ul>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Handling Loading and Error States</title>
+    <link rel="stylesheet" href="../../../css/pico.amber.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Handling Loading and Error States During API Calls</h1>
+      <p>
+        Goal: Implement robust user feedback by managing the loading and error
+        states that occur during asynchronous API operations in your React
+        components.
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Introduction: Building User-Friendly Data Experiences</h2>
+      <p>
+        You've successfully fetched Pokémon data into your React app! That's a
+        huge step. However, real-world API requests don't happen instantly.
+        There's always a delay, and sometimes things go wrong (network issues,
+        server errors, invalid requests).
+      </p>
+
+      <p>For a good user experience, your application needs to:</p>
+
+      <ul>
+        <li>
+          Tell the user that something is happening (it's
+          <strong>loading</strong>).
+        </li>
+        <li>
+          Inform the user if something went wrong (there was an
+          <strong>error</strong>).
+        </li>
+        <li>
+          Finally, display the data when it's ready (it's
+          <strong>successful</strong>).
+        </li>
+      </ul>
+      <p>
+        Managing these different states ensures your UI is always responsive and
+        informative, preventing blank screens, old data, or confusing behavior
+        during asynchronous operations.
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>The Three States of an API Request (and Your UI)</h2>
+      <p>
+        When your application makes an API request, your UI can essentially be
+        in one of three states:
+      </p>
+
+      <ol>
+        <li>
+          <strong>Loading State:</strong>
+
+          <ul>
+            <li>
+              <strong>Description:</strong> The request has been sent, but the
+              response hasn't arrived yet.
+            </li>
+            <li>
+              <strong>User Feedback:</strong> Display a spinner, a "Loading..."
+              message, or skeleton UI.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Error State:</strong>
+
+          <ul>
+            <li>
+              <strong>Description:</strong> The request failed (e.g., network
+              disconnected, server returned a 404 or 500 error).
+            </li>
+            <li>
+              <strong>User Feedback:</strong> Display an error message, an
+              alert, or a retry button.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Success State:</strong>
+
+          <ul>
+            <li>
+              <strong>Description:</strong> The request completed successfully,
+              and you have the data.
+            </li>
+            <li><strong>User Feedback:</strong> Display the actual data.</li>
+          </ul>
+        </li>
+      </ol>
+      <p>
+        We manage these states using <code>useState</code> variables in our
+        component and then use conditional rendering to show the appropriate UI.
+      </p>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Step 1: Managing Loading State (<code>isLoading</code>)</h2>
+      <p>
+        Let's start by adding a loading indicator to our
+        <code>PokemonList</code> component.
+      </p>
+
+      <ol>
+        <li>
+          <strong>Add <code>isLoading</code> state:</strong>
+          <pre><code>// src/components/PokemonList.jsx
+import { useState, useEffect } from 'react';
+
+function PokemonList() {
+  const [pokemon, setPokemon] = useState([]);
+  const [isLoading, setIsLoading] = useState(true); // NEW: State for loading status
+
+  // ... useEffect hook ...
+}</code></pre>
+        </li>
+        <li>
+          <strong
+            >Update <code>isLoading</code> within
+            <code>useEffect</code>:</strong
+          >
+
+          <ul>
+            <li>
+              Set i<code>sLoading(true)</code> right before your
+              <code>fetch</code> call begins.
+            </li>
+            <li>
+              Set <code>isLoading(false)</code> in the
+              <code>finally</code> block of your <code>try...catch</code> (or
+              after <code>setPokemon</code> and <code>catch</code> block),
+              ensuring it's always set to false when the
+              <code>fetch</code> operation concludes, regardless of success or
+              failure.
+            </li>
+          </ul>
+          <pre><code>// Inside PokemonList.jsx's useEffect:
+useEffect(() => {
+  async function fetchPokemon() {
+    setIsLoading(true); // Set loading to true when fetch starts
+    try {
+      const response = await fetch('https://pokeapi.co/api/v2/pokemon?limit=20');
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+      const data = await response.json();
+      setPokemon(data.results);
+    } catch (error) {
+      console.error("Error fetching Pokémon:", error);
+      // Error handling will go here in the next step
+    } finally {
+      setIsLoading(false); // Set loading to false when fetch finishes (success or error)
+    }
+  }
+  fetchPokemon();
+}, []);</code></pre>
+        </li>
+        <li>
+          <strong>Conditionally render Loading message in JSX:</strong>
+          <pre><code>// Inside PokemonList.jsx's return statement:
+return (
+  &lt;div style={{ padding: &apos;20px&apos; }}&gt;
+    &lt;h1&gt;My Pok&eacute;dex&lt;/h1&gt;
+    &lt;h2&gt;First 20 Pok&eacute;mon:&lt;/h2&gt;
+    {isLoading ? ( // NEW: Conditional rendering for loading state
+      &lt;p&gt;Loading Pok&eacute;mon data...&lt;/p&gt;
+    ) : pokemon.length === 0 ? (
+      &lt;p&gt;No Pok&eacute;mon loaded yet. Check your console for errors or network activity.&lt;/p&gt;
+    ) : (
+      &lt;ul&gt;
+        {pokemon.map(p =&gt; (
+          &lt;li key={p.name}&gt;{p.name}&lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
+    )}
+  &lt;/div&gt;
+);</code></pre>
+        </li>
+      </ol>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Step 2: Managing Error State (error message)</h2>
+      <p>
+        Now, let's add error handling to inform the user if something goes
+        wrong.
+      </p>
+
+      <ol>
+        <li>
+          <strong>Add <code>error</code> state:</strong>
+          <pre><code>// src/components/PokemonList.jsx
+import { useState, useEffect } from 'react';
+
+function PokemonList() {
+  const [pokemon, setPokemon] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null); // NEW: State for error message
+
+  // ... useEffect hook ...
+}</code></pre>
+        </li>
+        <li>
+          <strong>Update error within <code>useEffect</code>:</strong>
+
+          <ul>
+            <li>
+              Set <code>error(null)</code> at the beginning of your
+              <code>fetch</code> operation to clear previous errors.
+            </li>
+            <li>
+              Catch errors (both network errors and HTTP errors) and set the
+              <code>error</code> state with a meaningful message.
+            </li>
+          </ul>
+          <pre><code>// Inside PokemonList.jsx's useEffect:
+useEffect(() => {
+  async function fetchPokemon() {
+    setIsLoading(true);
+    setError(null); // Clear any previous errors at the start of a new fetch
+    try {
+      const response = await fetch('https://pokeapi.co/api/v2/pokemon?limit=20');
+
+      // Check if the HTTP response was successful (status code 200-299)
+      if (!response.ok) {
+        // Throw an error if response is not OK, it will be caught by the catch block
+        throw new Error(`Failed to fetch Pokémon data: HTTP status ${response.status}`);
+      }
+
+      const data = await response.json();
+      setPokemon(data.results);
+
+    } catch (err) {
+      // Catch block handles both network errors and errors thrown from response.ok check
+      console.error("Error fetching Pokémon:", err);
+      setError(err.message); // Set the error message
+    } finally {
+      setIsLoading(false); // Always set loading to false
+    }
+  }
+  fetchPokemon();
+}, []);</code></pre>
+        </li>
+        <li>
+          <strong>Conditionally render Error message in JSX:</strong>
+          <p>
+            Place the error display logic before checking for the
+            <code>pokemon.length</code> or displaying the list.
+          </p>
+          <pre><code>// Inside PokemonList.jsx's return statement:
+return (
+  &lt;div style={{ padding: &apos;20px&apos; }}&gt;
+    &lt;h1&gt;My Pok&eacute;dex&lt;/h1&gt;
+    &lt;h2&gt;First 20 Pok&eacute;mon:&lt;/h2&gt;
+    {isLoading ? (
+      &lt;p&gt;Loading Pok&eacute;mon data...&lt;/p&gt;
+    ) : error ? ( // NEW: Conditional rendering for error state
+      &lt;p style={{ color: &apos;red&apos; }}&gt;Error: {error}&lt;/p&gt;
+    ) : pokemon.length === 0 ? (
+      &lt;p&gt;No Pok&eacute;mon loaded yet. Check your console for errors or network activity.&lt;/p&gt;
+    ) : (
+      &lt;ul&gt;
+        {pokemon.map(p =&gt; (
+          &lt;li key={p.name}&gt;{p.name}&lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
+    )}
+  &lt;/div&gt;
+);</code></pre>
+        </li>
+      </ol>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>
+        Step 3: Refining <code>useEffect</code> with Cleanup (Preventing State
+        Updates on Unmounted Components)
+      </h2>
+      <p>
+        This is a slightly more advanced concept, but it's good practice for
+        <code>useEffect</code> with asynchronous operations. Sometimes, a user
+        might navigate away from a component (causing it to "unmount") while an
+        API request is still in progress. If the request then finishes and tries
+        to <code>setPokemon</code> or <code>setError</code> on a component that
+        no longer exists, React will throw a warning (or even an error in strict
+        mode).
+      </p>
+
+      <p>
+        To prevent this, you can return a cleanup function from
+        <code>useEffect</code>. This function runs when the component unmounts
+        or before the effect re-runs (if dependencies change).
+      </p>
+
+      <p>
+        A common way to handle this for API calls is by using a flag that
+        indicates if the component (or the effect run) is still active. This
+        <code>ignore</code> flag pattern is often seen in official React
+        documentation.
+      </p>
+
+      <ol>
+        <li>Implement <code>ignore</code> flag in <code>useEffect</code>:</li>
+        <pre><code>// Inside PokemonList.jsx's useEffect:
+useEffect(() => {
+  let ignore = false; // Flag to track if we should ignore the fetch result
+
+  async function fetchPokemon() {
+    setIsLoading(true);
+    setError(null);
+    try {
+      const response = await fetch('https://pokeapi.co/api/v2/pokemon?limit=20');
+      if (!response.ok) {
+        throw new Error(`Failed to fetch Pokémon data: HTTP status ${response.status}`);
+      }
+      const data = await response.json();
+      if (!ignore) { // Only update state if we should NOT ignore the result
+        setPokemon(data.results);
+      }
+    } catch (err) {
+      if (!ignore) { // Only update state if we should NOT ignore the result
+        setError(err.message);
+      }
+    } finally {
+      if (!ignore) { // Only update state if we should NOT ignore the result
+        setIsLoading(false);
+      }
+    }
+  }
+
+  fetchPokemon();
+
+  // Cleanup function: runs when component unmounts or before effect re-runs
+  return () => {
+    ignore = true; // Set flag to true, indicating subsequent fetch results should be ignored
+  };
+}, []);</code></pre>
+      </ol>
+      <hr style="border-top: 1px solid darkgray" />
+
+      <h2>Your Turn:</h2>
+      <ol>
+        <li>
+          <strong>Update your <code>PokemonList.jsx</code> component</strong> to
+          include <code>isLoading</code> and <code>error</code>
+          state variables.
+        </li>
+        <li>
+          <strong>
+            Implement the <code>loading</code> and <code>error</code> handling
+            logic
+          </strong>
+          within your <code>useEffect</code>'s
+          <code>fetchPokemon</code> function.
+        </li>
+        <li>
+          <strong>Add conditional rendering</strong> in your JSX to display
+          "Loading...", an error message, or the Pokémon list based on the
+          component's state.
+        </li>
+        <li>
+          (Optional but Recommended):
+          <strong>
+            Implement the
+            <code>useEffect</code> cleanup
+          </strong>
+          using the <code>ignore</code> flag.
+        </li>
+        <li>
+          <strong>Test your loading state:</strong> You can temporarily add a
+          <code>setTimeout</code> around <code>setPokemon</code> inside
+          <code>fetchPokemon</code> to simulate a longer loading time (e.g.,
+          <code>setTimeout(() => setPokemon(data.results), 2000);</code>).
+        </li>
+        <li>
+          <strong>Test your error state:</strong> Temporarily change the API URL
+          to an invalid one (e.g.,
+          <code>https://pokeapi.co/api/v2/pokemon-invalid?limit=20</code>) to
+          trigger an error. Remember to change it back!
+        </li>
+      </ol>
+      <p>
+        Building robust loading and error states is crucial for any application
+        that relies on external data. This makes your app more reliable and
+        user-friendly!
+      </p>
+    </div>
+  </body>
+</html>
